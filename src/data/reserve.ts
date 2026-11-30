@@ -63,7 +63,7 @@ export const SHOW_BOUNDARY = false;
 // ambiguity refusal, blocker clearance. Raw nearestNode is no longer exposed
 // to the app. Remaining nav-release gates: the real on-reserve GPS drive
 // (D104 residual) and Callan's go-ahead.
-export const NAV_ENABLED = false;
+export const NAV_ENABLED = true; // field/nav-test ONLY: never merge, never deploy
 
 /**
  * Pixel margin used when testing whether a GPS fix is "at Solio" — the artwork
