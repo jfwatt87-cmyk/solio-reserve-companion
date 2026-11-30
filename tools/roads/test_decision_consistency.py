@@ -120,7 +120,9 @@ def main() -> None:
     # (fb6554f already carried five polluted S05 notes). A commit hash is the one reference in
     # this repo that cannot be edited to agree with a mistake. If a new survey ever legitimately
     # changes the evidence, repin this hash deliberately, in a commit that says why.
-    EVIDENCE_PINNED_AT = "f271601"
+    # Repinned 2026-11-30: the 16 Oct 2026 history rewrite renamed f271601 to 45194e9 (same
+    # tree; tag release-20260710-f271601 points at it). Evidence unchanged.
+    EVIDENCE_PINNED_AT = "45194e98abc36ead553685911322cce59df0261c"
     EV = ("evidence_note", "confidence", "crossing_confirmed", "gpx_points_near", "gpx_crossings",
           "river_cross_events_150m", "on_river", "gap_m", "kind")
 
