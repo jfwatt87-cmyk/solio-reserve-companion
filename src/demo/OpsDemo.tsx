@@ -402,7 +402,7 @@ export default function OpsDemo() {
           },
         },
         layers: [
-          { id: "bg", type: "background", paint: { "background-color": "#f2efe6" } },
+          { id: "bg", type: "background", paint: { "background-color": "#fffef9" } },
           { id: "solio", type: "raster", source: "solio", paint: { "raster-fade-duration": 0 } },
         ],
       },
