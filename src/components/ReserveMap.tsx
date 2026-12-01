@@ -92,7 +92,7 @@ const LAT_SPAN = H_PX * DEG_PER_PX; // same per-pixel step both axes -> poster s
 // (inverse georeference `merc2px`) -> fractional position within the box.
 const R_MERC = 6378137;
 const [IA, IB, IC, ID, IE, IF] = baseMeta.merc2px as number[];
-function toDisplay(lng: number, lat: number): [number, number] {
+export function toDisplay(lng: number, lat: number): [number, number] {
   const X = (R_MERC * lng * Math.PI) / 180;
   const Y = R_MERC * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
   const px = IA * X + IB * Y + IC;
@@ -106,8 +106,8 @@ const NORTH = ANCHOR_LAT;
 const SOUTH = ANCHOR_LAT - LAT_SPAN;
 const PAD_LNG = LNG_SPAN * 0.1;
 const PAD_LAT = LAT_SPAN * 0.1;
-const BOUNDS: LngLatBoundsLike = [WEST, SOUTH, EAST, NORTH];
-const MAX_BOUNDS: LngLatBoundsLike = [
+export const BOUNDS: LngLatBoundsLike = [WEST, SOUTH, EAST, NORTH];
+export const MAX_BOUNDS: LngLatBoundsLike = [
   [WEST - PAD_LNG, SOUTH - PAD_LAT],
   [EAST + PAD_LNG, NORTH + PAD_LAT],
 ];
