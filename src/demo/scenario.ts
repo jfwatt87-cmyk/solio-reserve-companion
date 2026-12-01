@@ -30,6 +30,8 @@ export interface Guest {
   plan?: { dueMin: number };
   sos?: { type: "stuck" | "emergency"; atMin: number; note: string; acked: boolean };
   returned?: boolean;
+  /** Staff vehicle sent to this party. */
+  helper?: string;
   linkCode?: string;
 }
 
@@ -69,7 +71,7 @@ export const GUESTS: Guest[] = [
   {
     id: "g7", party: "Dubois family", people: 4, vehicle: "normal", car: "Red hatchback", phone: "+254 700 000 107",
     checkedInMin: 12 * 60, gate: "Main Gate", checkIn: "auto", signal: "stale",
-    from: "lodge", to: "yellowthorn", frac: 0.5, lastSeenMin: 14 * 60 + 57, plan: { dueMin: 17 * 60 },
+    from: "lodge", to: "yellowthorn", frac: 0.5, lastSeenMin: 15 * 60 + 28, plan: { dueMin: 17 * 60 },
   },
   {
     id: "g8", party: "Nakamura party", people: 2, vehicle: "normal", car: "Grey saloon", phone: "+254 700 000 108",

@@ -38,6 +38,13 @@ const SPEED_M_PER_MIN = 420; // ~25 km/h
 const TICK_MS = 250;
 const MIN_PER_TICK = 0.125; // 30x: one real second = 30 demo seconds
 const ME = "Callan (manager)";
+const GATES_CLOSE_MIN = 17 * 60; // gate hours 06:30 to 17:00
+const PLAN_SPEED_M_PER_MIN = 250; // ~15 km/h, a typical game-drive pace, for "if still on plan" estimates
+/** Staff vehicles (made up), placed along real roads. */
+const RANGERS = [
+  { id: "r1", name: "Ranger 1", from: "gate", to: "choroa", frac: 0.5 },
+  { id: "r2", name: "Ranger 2", from: "rhinogate", to: "kingfisher", frac: 0.3 },
+];
 
 const [BW, BS, BE, BN] = BOUNDS as [number, number, number, number];
 const DEMO_MAX_BOUNDS: [[number, number], [number, number]] = [
@@ -54,6 +61,8 @@ const PAIR_TO_CROSSING = new Map<string, string>();
 for (const w of WATER_CROSSINGS) for (const [a, b] of w.edges) PAIR_TO_CROSSING.set(pairKey(a, b), w.key);
 const poiName = (nodeId?: string) => POIS.find((p) => p.nodeId === nodeId)?.name ?? "the reserve";
 const crossingName = (w: WaterCrossing) => (w.kind === "bridge" ? w.name : `Ford ${w.key}`);
+/** Until Solio gives the fords their own names, say roughly where each one is. */
+const crossingHint = (w: WaterCrossing) => (w.kind === "bridge" ? "" : `near ${nearestPoi(w.at)}`);
 
 const INITIAL_STATES: Record<string, CrossState> = Object.fromEntries(
   WATER_CROSSINGS.map((w) => [w.key, w.kind === "bridge" || CORE_FORDS.includes(w.key) ? "open" : "caution"]),
@@ -259,9 +268,9 @@ export default function OpsDemo() {
     if (g.plan && now > g.plan.dueMin + 15 && g.signal !== "live") {
       return { level: "alert", text: `Overdue by ${Math.round(now - g.plan.dueMin)} min · due back ${fmt(g.plan.dueMin)}` };
     }
+    if (g.sos?.acked) return { level: "warn", text: `Stuck · acknowledged ${g.helper ? `· ${g.helper} sent` : "· guest told Solio has seen it"}` };
     const near = nearRestricted(g);
     if (near) return { level: "warn", text: `Normal car last seen near ${crossingName(near)} (${STATE_LABEL[states[near.key] === "open" ? "caution" : states[near.key]].toLowerCase()})` };
-    if (g.sos?.acked) return { level: "warn", text: "Stuck · acknowledged, help on the way" };
     if (g.signal === "live") {
       const d = drives[g.id];
       const car = g.vehicle === "normal" ? "a normal car" : "any vehicle";
@@ -276,6 +285,7 @@ export default function OpsDemo() {
     return { level: "quiet", text: "Checked in · app not opened yet" };
   };
 
+  const out = guests.filter((g) => !g.returned);
   const order = { alert: 0, warn: 1, ok: 2, quiet: 3 };
   const sorted = [...guests].sort((a, b) => order[status(a).level] - order[status(b).level]);
   const attention = sorted.filter((g) => ["alert", "warn"].includes(status(g).level));
@@ -316,6 +326,25 @@ export default function OpsDemo() {
     log(`${r.label}: restriction lifted`);
   };
 
+  /** Before a restriction is applied: which places it would cut off from the main gate. */
+  const impact = (edgeIds: number[]): string => {
+    const lost = (vehicle: Vehicle, extra: number[]) => {
+      const before = netWithout(blockedFor(states, roads, vehicle, normalCarsBarred));
+      const after = netWithout([...blockedFor(states, roads, vehicle, normalCarsBarred), ...extra]);
+      return POIS.filter((p) => p.nodeId !== "gate" && before.route("gate", p.nodeId) && !after.route("gate", p.nodeId)).map((p) => p.name);
+    };
+    const all = lost("4x4", edgeIds);
+    const normal = lost("normal", edgeIds).filter((n) => !all.includes(n));
+    const onRoute = guests.filter((g) => g.signal === "live" && drives[g.id]?.path.some((pt) => edgeIds.some((id) => pointToPathMeters(pt, EDGES.get(id)!.geom) < 15))).map((g) => g.party);
+    const parts = [
+      all.length ? `If blocked, nobody can reach ${all.join(", ")} from the Main Gate.` : "",
+      normal.length ? `If 4×4 only, normal cars can't reach ${normal.join(", ")}.` : "",
+      !all.length && !normal.length ? "Every place stays reachable another way." : "",
+      onRoute.length ? `On their route right now: ${onRoute.join(", ")}.` : "No vehicle is routed through it right now.",
+    ];
+    return parts.filter(Boolean).join(" ");
+  };
+
   const toggleWet = () => {
     if (beforeWet) {
       setStates(beforeWet);
@@ -346,6 +375,7 @@ export default function OpsDemo() {
   const mapEl = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
   const [mapReady, setMapReady] = useState(false);
+  const extraMarkers = useRef<maplibregl.Marker[]>([]);
   const guestMarkers = useRef(new Map<string, { marker: maplibregl.Marker; el: HTMLButtonElement }>());
   const crossMarkers = useRef(new Map<string, HTMLButtonElement>());
   const pick = useRef({ guest: (_: string) => {}, crossing: (_: string) => {}, road: (_: number) => {}, point: (_: LatLng) => {} });
@@ -419,6 +449,12 @@ export default function OpsDemo() {
       }
       map.resize(); // the layout settles after the map is created; fit the whole reserve once it has
       map.fitBounds(BOUNDS, { padding: 24, duration: 0 });
+      for (const r of RANGERS) {
+        const el = document.createElement("div");
+        el.className = "r-mark"; el.textContent = r.name.replace("Ranger ", "R"); el.title = `${r.name} (staff vehicle)`;
+        const at = rangerPos(r);
+        new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat(toDisplay(at.lng, at.lat)).addTo(map);
+      }
       setMapReady(true);
     });
     return () => {
@@ -486,6 +522,31 @@ export default function OpsDemo() {
     }
   });
 
+  const rangerPos = (r: (typeof RANGERS)[number]): LatLng => {
+    const route = BASE_NET.route(r.from, r.to)!;
+    return poseAlong(route.path, r.frac * route.totalM).pos;
+  };
+  /** By road from each ranger to a point; nearest first. */
+  const rangersTo = (at: LatLng) => RANGERS.map((r) => {
+    const snap = BASE_NET.nearestRoadPoint(rangerPos(r));
+    const route = snap ? BASE_NET.routeFrom(snap, BASE_NET.nearestNode(at).id) : null;
+    return { ...r, m: route ? route.totalM : distanceMeters(rangerPos(r), at) };
+  }).sort((x, y) => x.m - y.m);
+
+  /** For a guest who is not reporting: the rest of their planned route from where they were last
+   *  known, and an honest estimate of where they would be now if they simply kept driving it. */
+  const planOf = (g: Guest) => {
+    if (g.signal === "live" || !g.to || g.returned) return null;
+    const at = pos[g.id];
+    if (!at) return null;
+    const r = strictRoute(at, g.to, blockedFor(states, roads, g.vehicle, normalCarsBarred)) ?? strictRoute(at, g.to, []);
+    if (!r) return null;
+    const since = now - (g.lastSeenMin ?? g.checkedInMin);
+    const doneM = since * PLAN_SPEED_M_PER_MIN;
+    const arriveMin = (g.lastSeenMin ?? g.checkedInMin) + r.totalM / PLAN_SPEED_M_PER_MIN;
+    return { path: r.path, totalM: r.totalM, arriveMin, estimate: g.sos || doneM >= r.totalM ? null : poseAlong(r.path, doneM).pos };
+  };
+
   // Selected guest: draw their drive (live) or their planned route (quiet).
   const sel = guests.find((g) => g.id === selGuest) ?? null;
   useEffect(() => {
@@ -496,9 +557,8 @@ export default function OpsDemo() {
     if (sel && sel.to) {
       const d = drives[sel.id];
       if (d) path = d.path;
-      else if (sel.from) {
-        const r = netWithout(blockedFor(states, roads, sel.vehicle, normalCarsBarred)).route(sel.from, sel.to) ?? netWithout([]).route(sel.from, sel.to);
-        path = r?.path ?? null;
+      else {
+        path = planOf(sel)?.path ?? null;
         planned = true;
       }
     }
@@ -506,7 +566,18 @@ export default function OpsDemo() {
       type: "FeatureCollection",
       features: path ? [{ type: "Feature", properties: { planned }, geometry: { type: "LineString", coordinates: path.map((p) => toDisplay(p.lng, p.lat)) } }] : [],
     });
-  }, [mapReady, selGuest, drives[selGuest ?? ""]?.path, states, restrictions, normalCarsBarred]); // eslint-disable-line react-hooks/exhaustive-deps
+    // Destination flag, and the "if still on plan" estimate for a guest who isn't reporting.
+    extraMarkers.current.forEach((m) => m.remove());
+    extraMarkers.current = [];
+    const mark = (at: LatLng, cls: string, text: string) => {
+      const el = document.createElement("div");
+      el.className = cls; el.textContent = text;
+      extraMarkers.current.push(new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat(toDisplay(at.lng, at.lat)).addTo(map));
+    };
+    if (sel && path && path.length > 1) mark(path[path.length - 1], "flag", drives[sel.id]?.mode === "back" ? `Turned back to ${poiName(sel.from)}` : `Heading to ${poiName(sel.to)}`);
+    const est = sel ? planOf(sel)?.estimate : null;
+    if (est) mark(est, "flag flag-est", "About here now, if still on plan");
+  }, [mapReady, selGuest, drives[selGuest ?? ""]?.path, states, restrictions, normalCarsBarred, Math.floor(now)]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const at = selGuest ? posRef.current[selGuest] : null;
@@ -551,6 +622,23 @@ export default function OpsDemo() {
           <dt>Checked in</dt>
           <dd>{fmt(sel.checkedInMin)}, {sel.gate}{sel.checkIn === "auto" ? " · recorded automatically at the gate" : ` · link code ${sel.linkCode}`}</dd>
           {sel.plan && <><dt>Trip plan</dt><dd>{poiName(sel.to)} · due back {fmt(sel.plan.dueMin)}</dd></>}
+          {sel.to && !sel.returned && (
+            <><dt>On the map</dt>
+            <dd>{live
+              ? "Solid line: the route their sat nav is giving them now"
+              : (() => {
+                  const pl = planOf(sel);
+                  if (!pl) return "No route to show";
+                  if (sel.sos) return "Dashed line: where they were heading. The marker is where the alert was sent from";
+                  return pl.estimate
+                    ? "Dashed line: the route they planned. The second marker is an estimate of where they would be now if still driving it"
+                    : `Dashed line: the route they planned. At a normal pace they would have reached ${poiName(sel.to)} by about ${fmt(pl.arriveMin)}`;
+                })()}</dd></>
+          )}
+          {!sel.returned && pos[sel.id] && st.level !== "ok" && st.level !== "quiet" && (() => {
+            const [r] = rangersTo(pos[sel.id]);
+            return <><dt>Nearest staff</dt><dd>{r.name} · {formatDistance(r.m)} by road</dd></>;
+          })()}
           {d && live && <><dt>Drive</dt><dd>{d.mode === "held" ? "Waiting where they are" : `${formatDistance(Math.max(0, d.totalM - d.doneM))} to go${d.mode === "back" ? `, back to ${poiName(sel.from)}` : ""}`}</dd></>}
           {sel.sos && <><dt>Alert</dt><dd>“{sel.sos.note}”</dd></>}
         </dl>
@@ -564,8 +652,16 @@ export default function OpsDemo() {
         )}
         {sel.signal === "unopened" && <p className="note">Checked in at the desk. The phone links itself when the guest scans the code; until then they are listed here with no position.</p>}
         <div className="actions">
+          {!sel.returned && !sel.helper && pos[sel.id] && (st.level === "alert" || st.level === "warn") && (() => {
+            const [r] = rangersTo(pos[sel.id]);
+            return (
+              <button type="button" className="btn primary" onClick={() => { patchGuest(sel.id, { helper: r.name }); log(`${r.name} sent to ${sel.party}`); }}>
+                Send {r.name}
+              </button>
+            );
+          })()}
           {sel.sos && !sel.sos.acked && (
-            <button type="button" className="btn primary" onClick={() => { patchGuest(sel.id, { sos: { ...sel.sos!, acked: true } }); log(`${sel.party}: alert acknowledged`); }}>
+            <button type="button" className="btn" onClick={() => { patchGuest(sel.id, { sos: { ...sel.sos!, acked: true } }); log(`${sel.party}: alert acknowledged`); }}>
               Acknowledge alert
             </button>
           )}
@@ -575,6 +671,8 @@ export default function OpsDemo() {
             </button>
           )}
         </div>
+        {sel.helper && <p className="note" role="status">{sel.helper} sent to this party. The guest is told help is coming as soon as their phone has signal.</p>}
+        {sel.sos?.acked && !sel.helper && <p className="note" role="status">Acknowledged. The guest's phone shows “Solio has seen your alert” as soon as it has signal.</p>}
         <form className="composer" onSubmit={(e: FormEvent<HTMLFormElement>) => {
           e.preventDefault();
           const f = e.currentTarget; const text = (new FormData(f).get("text") as string).trim();
@@ -614,6 +712,7 @@ export default function OpsDemo() {
         <div className="head-right">
           {beforeWet && <span className="pill pill-wet">Wet conditions on</span>}
           {normalCarsBarred && <span className="pill pill-wet">Normal cars: no fords</span>}
+          <span className="who">Signed in: Callan · manager</span>
           <span className="clock" aria-label="Demo time">{fmt(now)}</span>
           <button type="button" className="btn" onClick={() => setPaused((p) => !p)}>{paused ? "Resume" : "Pause"}</button>
         </div>
@@ -630,6 +729,7 @@ export default function OpsDemo() {
             <span><i className="lg g-live" />Live</span>
             <span><i className="lg g-stale" />Last seen</span>
             <span><i className="lg g-alert" />Needs attention</span>
+            <span><i className="lg lg-ranger" />Staff vehicle</span>
           </div>
         </section>
 
@@ -645,6 +745,10 @@ export default function OpsDemo() {
               <>
                 {attention.length > 0 && <><h3>Needs attention</h3><ul className="rows">{attention.map(guestRow)}</ul></>}
                 <h3>On the reserve</h3>
+                <p className="faint">
+                  {out.length} parties, {out.reduce((t, g) => t + g.people, 0)} people still out · gates close {fmt(GATES_CLOSE_MIN)}
+                  {now < GATES_CLOSE_MIN ? `, in ${Math.floor((GATES_CLOSE_MIN - now) / 60)} h ${Math.round((GATES_CLOSE_MIN - now) % 60)} min` : " (closed)"}
+                </p>
                 <ul className="rows">{others.map(guestRow)}</ul>
               </>
             ))}
@@ -678,6 +782,7 @@ export default function OpsDemo() {
                   )}
                   {selection.length > 0 && (
                     <>
+                      <p className="note">{impact(selection)}</p>
                       <p className="picked">{roadMode === "area" ? `${selection.length} road sections selected, ${formatDistance(selection.reduce((t, id) => t + EDGES.get(id)!.lengthM, 0))} of road` : "1 road section selected"}</p>
                       <label htmlFor="reason">Reason</label>
                       <select id="reason" defaultValue={ROAD_REASONS[0]}>{ROAD_REASONS.map((r) => <option key={r}>{r}</option>)}</select>
@@ -707,7 +812,7 @@ export default function OpsDemo() {
                     <ul className="rows">
                       {list.map((w) => (
                         <li key={w.key} id={`row-${w.key}`} className={`xrow${selCrossing === w.key ? " sel" : ""}`}>
-                          <button type="button" className="xname" onClick={() => setSelCrossing(w.key)}>{crossingName(w)}</button>
+                          <button type="button" className="xname" onClick={() => setSelCrossing(w.key)}>{crossingName(w)}{crossingHint(w) && <span className="hint">{crossingHint(w)}</span>}</button>
                           <div className="seg" role="group" aria-label={`${crossingName(w)} status`}>
                             {(["open", "caution", "closed"] as CrossState[]).map((s) => (
                               <button key={s} type="button" className={`seg-b seg-${s}${states[w.key] === s ? " on" : ""}`} aria-pressed={states[w.key] === s} onClick={() => setCrossing(w, s)}>
@@ -742,7 +847,7 @@ export default function OpsDemo() {
                   {notices.map((n) => (
                     <li key={n.id}>
                       <span>{n.urgent && <strong>Urgent · </strong>}{n.text}</span>
-                      <span className="faint">{fmt(n.atMin)} · received by {reachable} of {reachable + unreached} phones · {unreached} waiting for signal</span>
+                      <span className="faint">{fmt(n.atMin)} · received by {reachable} phones · {unreached} waiting for signal · {out.length - reachable - unreached} not using the app or not sharing (tell them in person)</span>
                     </li>
                   ))}
                 </ul>
