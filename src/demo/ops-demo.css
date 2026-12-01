@@ -148,3 +148,16 @@ body { background: var(--bone); font-family: var(--ui); }
   .ops-head h1 { font-size: 18px; }
   .legend { display: none; }
 }
+
+.road-card { display: grid; gap: 8px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 16px; }
+.road-card label { font-weight: 600; font-size: 13px; }
+.road-card p { margin: 0; }
+.road-card select { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; color: inherit; }
+.road-card .seg-b { flex: 1; }
+.road-card .actions { margin: 4px 0 0; }
+.seg-pick.on { background: var(--green-900); color: var(--bone); }
+.picked { font-weight: 600; }
+.badge-caution { background: var(--ochre); color: #1f1a0e; }
+.badge-closed { background: var(--clay); color: #fff; }
+.xlabel { padding: 8px 0; font-weight: 600; line-height: 1.6; }
+.xrow > .btn { margin: 4px; }
