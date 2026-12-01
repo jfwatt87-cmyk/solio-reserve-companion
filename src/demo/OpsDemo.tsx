@@ -16,7 +16,7 @@ import { WATER_CROSSINGS, type WaterCrossing } from "../data/waterCrossings";
 import { distanceMeters, formatDistance, insidePolygon, pointToPathMeters, type LatLng } from "../lib/geo";
 import { poseAlong } from "../lib/sim";
 import type { RoadNetwork } from "../lib/routing";
-import { CORE_FORDS, GUESTS, SEED_HISTORY, START_MIN, type Guest, type Vehicle } from "./scenario";
+import { CORE_FORDS, GUESTS, SEED_HISTORY, START_MIN, type Guest } from "./scenario";
 import "./ops-demo.css";
 
 type CrossState = "open" | "caution" | "closed";
@@ -34,7 +34,9 @@ interface Log { min: number; who: string; text: string }
 
 const ROAD_REASONS = ["Soft ground", "Flooded", "Fallen tree", "Stuck vehicle", "Works", "Other"];
 const RADII = [500, 1000, 2000, 3000];
-const STATE_LABEL: Record<CrossState, string> = { open: "Normal cars OK", caution: "4×4 only", closed: "Fully blocked" };
+// Solio admits 4×4s only (1 Dec 2026), so there is no vehicle rule: a crossing or road is open,
+// open with a "take care" warning, or fully blocked.
+const STATE_LABEL: Record<CrossState, string> = { open: "Open", caution: "Take care", closed: "Fully blocked" };
 const SPEED_M_PER_MIN = 420; // ~25 km/h
 const PLAN_SPEED_M_PER_MIN = 250; // ~15 km/h, a typical game-drive pace, for "if still on plan" estimates
 const TICK_MS = 250;
@@ -77,7 +79,7 @@ for (const w of WATER_CROSSINGS) for (const [a, b] of w.edges) PAIR_TO_CROSSING.
 const poiName = (nodeId?: string) => POIS.find((p) => p.nodeId === nodeId)?.name ?? "the reserve";
 
 const INITIAL_STATES: Record<string, CrossState> = Object.fromEntries(
-  WATER_CROSSINGS.map((w) => [w.key, w.kind === "bridge" || CORE_FORDS.includes(w.key) ? "open" : "caution"]),
+  WATER_CROSSINGS.map((w) => [w.key, "open"]),
 );
 
 // shortcut: reads and masks the network's private adjacency, fine for a demo; the real build
@@ -139,17 +141,11 @@ const roadsOf = (rs: Restriction[]): Record<number, Restricted> => {
   return out;
 };
 
-function blockedFor(states: Record<string, CrossState>, roads: Record<number, Restricted>, vehicle: Vehicle, normalCarsBarred: boolean): number[] {
+/** Road sections nobody may drive: blocked crossings and blocked roads. "Take care" stays drivable. */
+function blockedFor(states: Record<string, CrossState>, roads: Record<number, Restricted>): number[] {
   const out: number[] = [];
-  for (const w of WATER_CROSSINGS) {
-    const st = states[w.key];
-    if (st === "closed" || (vehicle === "normal" && (st === "caution" || (normalCarsBarred && w.kind === "ford")))) {
-      out.push(...(CROSSING_EDGES.get(w.key) ?? []));
-    }
-  }
-  for (const [id, st] of Object.entries(roads)) {
-    if (st === "closed" || vehicle === "normal") out.push(Number(id));
-  }
+  for (const w of WATER_CROSSINGS) if (states[w.key] === "closed") out.push(...(CROSSING_EDGES.get(w.key) ?? []));
+  for (const [id, st] of Object.entries(roads)) if (st === "closed") out.push(Number(id));
   return out;
 }
 
@@ -235,16 +231,10 @@ export default function OpsDemo() {
   const [areaRadius, setAreaRadius] = useState(1000);
   const [outline, setOutline] = useState<LatLng[]>([]);
   const [savedSel, setSavedSel] = useState<number | null>(null);
-  const [trustH, setTrustH] = useState(24);
-  const [allowNormal, setAllowNormal] = useState(true);
-  const [season, setSeason] = useState<{ from: string; to: string } | null>(null);
   const [escalateMin, setEscalateMin] = useState(5);
   const [dayClosed, setDayClosed] = useState<number | null>(null);
 
   const me = role === "manager" ? "Callan (manager)" : "Guide";
-  const today = new Date().toISOString().slice(0, 10);
-  const seasonActive = !!season && season.from <= today && today <= season.to;
-  const normalCarsBarred = !allowNormal || seasonActive;
 
   const crossingName = (w: WaterCrossing) => names[w.key] ?? (w.kind === "bridge" ? w.name : `Ford ${w.key}`);
   /** Until Solio gives a ford its own name, say roughly where it is. */
@@ -274,7 +264,7 @@ export default function OpsDemo() {
   const send = (...items: Omit<Sent, "min">[]) => setSent((s) => [...s, ...items.map((i) => ({ ...i, min: now }))]);
 
   /** Re-plan every live guest under the given rules. Returns the guests whose drive changed. */
-  const replan = (st: Record<string, CrossState>, rd: Record<number, Restricted>, barred: boolean): Guest[] => {
+  const replan = (st: Record<string, CrossState>, rd: Record<number, Restricted>): Guest[] => {
     const changed: Guest[] = [];
     const next: Record<string, Drive & { doneM: number }> = {};
     for (const g of guests) {
@@ -283,7 +273,7 @@ export default function OpsDemo() {
       if (!at) continue;
       const dest = BASE_NET.node(g.to);
       const arrived = !!dest && distanceMeters(at, dest) < 60;
-      const d: Drive = arrived ? { path: [at, at], totalM: 0, mode: "ok" } : driveFrom(at, g.to, g.from, blockedFor(st, rd, g.vehicle, barred));
+      const d: Drive = arrived ? { path: [at, at], totalM: 0, mode: "ok" } : driveFrom(at, g.to, g.from, blockedFor(st, rd));
       const old = drivesRef.current[g.id];
       if (old && (old.mode !== d.mode || Math.abs(old.totalM - old.doneM - d.totalM) > 150)) changed.push(g);
       next[g.id] = { ...d, doneM: 0 };
@@ -291,7 +281,7 @@ export default function OpsDemo() {
     setDrives(next);
     return changed;
   };
-  useEffect(() => { replan(states, roads, normalCarsBarred); /* first plan */ }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { replan(states, roads); /* first plan */ }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The demo clock.
   useEffect(() => {
@@ -318,14 +308,14 @@ export default function OpsDemo() {
   const reachable = out.filter((g) => g.signal === "live").length;
   const lastContact = (g: Guest) => g.lastSeenMin ?? g.checkedInMin;
 
-  const nearRestricted = (g: Guest): WaterCrossing | null => {
-    if (g.vehicle !== "normal" || g.signal !== "stale") return null;
+  const nearBlocked = (g: Guest): WaterCrossing | null => {
+    if (g.signal !== "stale") return null;
     const at = pos[g.id];
     if (!at) return null;
     let best: WaterCrossing | null = null;
     let bestD = 800;
     for (const w of WATER_CROSSINGS) {
-      if (states[w.key] === "open" && !(normalCarsBarred && w.kind === "ford")) continue;
+      if (states[w.key] !== "closed") continue;
       const d = distanceMeters(at, w.at);
       if (d < bestD) { bestD = d; best = w; }
     }
@@ -350,14 +340,13 @@ export default function OpsDemo() {
       return g.overdueAck ? { level: "warn", text: `${late} · being handled${g.helper ? `, ${g.helper} sent` : ""}` } : { level: "alert", text: late };
     }
     if (g.sos?.acked) return { level: "warn", text: `Stuck · acknowledged ${g.helper ? `· ${g.helper} sent` : "· guest told Solio has seen it"}` };
-    const near = nearRestricted(g);
-    if (near) return { level: "warn", text: `Normal car last seen near ${crossingName(near)} (${STATE_LABEL[states[near.key] === "open" ? "caution" : states[near.key]].toLowerCase()})` };
+    const near = nearBlocked(g);
+    if (near) return { level: "warn", text: `Last seen near ${crossingName(near)}, which is now blocked · their phone may not know` };
     if (g.signal === "live") {
       const d = drives[g.id];
-      const car = g.vehicle === "normal" ? "a normal car" : "any vehicle";
-      if (d?.mode === "held") return { level: "alert", text: `Live · shut in: no way out for ${car} without crossing a restriction · told to wait and call the lodge` };
+      if (d?.mode === "held") return { level: "alert", text: "Live · shut in: no way out without crossing a block · told to wait and call the lodge" };
       if (d?.mode === "exit" && d.doneM < d.totalM) return { level: "warn", text: `Live · was inside the area when it was restricted · being guided out the shortest way, then ${d.then === "on" ? `on to ${poiName(g.to)}` : `back to ${poiName(g.from)}`}` };
-      if (d?.mode === "back") return { level: "warn", text: `Live · no way to ${poiName(g.to)} for ${car} now · sat nav has turned them back to ${poiName(g.from)}` };
+      if (d?.mode === "back") return { level: "warn", text: `Live · no way to ${poiName(g.to)} now · sat nav has turned them back to ${poiName(g.from)}` };
       if (d && d.doneM >= d.totalM) return { level: "ok", text: `Live · at ${poiName(d.then === "back" ? g.from : g.to)}` };
       return { level: "ok", text: `Live · heading to ${poiName(g.to)}` };
     }
@@ -369,7 +358,7 @@ export default function OpsDemo() {
 
   const order = { alert: 0, warn: 1, ok: 2, quiet: 3 };
   const q = search.trim().toLowerCase();
-  const matches = (g: Guest) => !q || [g.party, g.car, g.phone, g.vehicle === "normal" ? "normal car" : "4x4"].some((t) => t.toLowerCase().includes(q));
+  const matches = (g: Guest) => !q || [g.party, g.car, g.phone].some((t) => t.toLowerCase().includes(q));
   const sorted = out.filter(matches).sort((a, b) => order[status(a).level] - order[status(b).level]);
   const attention = sorted.filter((g) => ["alert", "warn"].includes(status(g).level));
   const others = sorted.filter((g) => !["alert", "warn"].includes(status(g).level));
@@ -380,7 +369,7 @@ export default function OpsDemo() {
     if (g.signal === "live" || !g.to || g.returned) return null;
     const at = pos[g.id];
     if (!at) return null;
-    const r = strictRoute(at, g.to, blockedFor(states, roads, g.vehicle, normalCarsBarred)) ?? strictRoute(at, g.to, []);
+    const r = strictRoute(at, g.to, blockedFor(states, roads)) ?? strictRoute(at, g.to, []);
     if (!r) return null;
     const doneM = (now - lastContact(g)) * PLAN_SPEED_M_PER_MIN;
     return { path: r.path, arriveMin: lastContact(g) + r.totalM / PLAN_SPEED_M_PER_MIN, estimate: g.sos || doneM >= r.totalM ? null : poseAlong(r.path, doneM).pos };
@@ -388,10 +377,10 @@ export default function OpsDemo() {
 
   // ---- actions -------------------------------------------------------------
   /** One road-rules change: apply it, re-plan live guests, tell their phones, record it. */
-  const change = (short: string, next: { states?: Record<string, CrossState>; restrictions?: Restriction[]; barred?: boolean }, reroute = true) => {
+  const change = (short: string, next: { states?: Record<string, CrossState>; restrictions?: Restriction[] }, reroute = true) => {
     if (next.states) setStates(next.states);
     if (next.restrictions) setRestrictions(next.restrictions);
-    const changed = reroute ? replan(next.states ?? states, roadsOf(next.restrictions ?? restrictions), next.barred ?? normalCarsBarred) : [];
+    const changed = reroute ? replan(next.states ?? states, roadsOf(next.restrictions ?? restrictions)) : [];
     send({ kind: "road", text: short }, ...changed.map((g) => ({ kind: "reroute" as const, to: g.id, text: `Route changed. ${short}.` })));
     const n = changed.length;
     setLastChange(`${short} at ${fmt(now)}. ${reroute ? `${n} ${n === 1 ? "vehicle" : "vehicles"} re-routed${n ? ` (${changed.map((g) => g.party).join(", ")})` : ""}` : "Guests are offered shorter routes; nobody is re-routed automatically"} · ${unreached} ${unreached === 1 ? "phone has" : "phones have"} not received it yet (no signal).`);
@@ -400,7 +389,7 @@ export default function OpsDemo() {
 
   const setCrossing = (w: WaterCrossing, s: CrossState) => {
     if (states[w.key] === s) return;
-    change(`${crossingName(w)} is now ${STATE_LABEL[s].toLowerCase()}`, { states: { ...states, [w.key]: s } }, s !== "open");
+    change(`${crossingName(w)} is now ${s === "caution" ? "open, take care" : STATE_LABEL[s].toLowerCase()}`, { states: { ...states, [w.key]: s } }, s === "closed");
   };
 
   const restrict = (state: Restricted, reason: string) => {
@@ -410,27 +399,21 @@ export default function OpsDemo() {
       : picked.ring ? `Area near ${nearestPoi(picked.at!)} · ${picked.edgeIds.length} road sections, ${km}`
       : `Road near ${nearestPoi(picked.at!)} · ${km}`;
     const r: Restriction = { id: Date.now(), label, state, reason, edgeIds: picked.edgeIds, ring: picked.ring };
-    change(`${label}: ${STATE_LABEL[state].toLowerCase()} (${reason.toLowerCase()})`, { restrictions: [...restrictions, r] });
+    change(`${label}: ${state === "caution" ? "take care" : "fully blocked"} (${reason.toLowerCase()})`, { restrictions: [...restrictions, r] }, state === "closed");
     clearPick();
   };
   const lift = (r: Restriction) => change(`${r.label}: restriction lifted`, { restrictions: restrictions.filter((x) => x.id !== r.id) }, false);
 
-  /** Before a restriction is applied: which places it would cut off from the main gate. */
+  /** Before a restriction is applied: which places blocking it would cut off from the main gate. */
   const impact = (edgeIds: number[]): string => {
-    const lost = (vehicle: Vehicle, extra: number[]) => {
-      const base = blockedFor(states, roads, vehicle, normalCarsBarred);
-      const before = netWithout(base); const after = netWithout([...base, ...extra]);
-      return POIS.filter((p) => p.nodeId !== "gate" && before.route("gate", p.nodeId) && !after.route("gate", p.nodeId)).map((p) => p.name);
-    };
-    const all = lost("4x4", edgeIds);
-    const normal = lost("normal", edgeIds).filter((n) => !all.includes(n));
+    const base = blockedFor(states, roads);
+    const before = netWithout(base); const after = netWithout([...base, ...edgeIds]);
+    const lost = POIS.filter((p) => p.nodeId !== "gate" && before.route("gate", p.nodeId) && !after.route("gate", p.nodeId)).map((p) => p.name);
     const ids = new Set(edgeIds);
     const inside = out.filter((g) => g.signal === "live" && pos[g.id] && ids.has(BASE_NET.nearestRoadPoint(pos[g.id])?.edgeId ?? -1)).map((g) => g.party);
     const onRoute = out.filter((g) => g.signal === "live" && !inside.includes(g.party) && drives[g.id]?.path.some((pt) => edgeIds.some((id) => pointToPathMeters(pt, EDGES.get(id)!.geom) < 15))).map((g) => g.party);
     return [
-      all.length ? `Blocked for everyone, nobody can reach ${all.join(", ")} from the Main Gate.` : "",
-      normal.length ? `Blocked or 4×4 only, normal cars ${all.length ? "also " : ""}lose ${normal.join(", ")}.` : "",
-      !all.length && !normal.length ? "Every place stays reachable another way." : "",
+      lost.length ? `If blocked, nobody can reach ${lost.join(", ")} from the Main Gate.` : "If blocked, every place stays reachable another way.",
       inside.length ? `Inside it right now: ${inside.join(", ")} (they will be guided out).` : "",
       onRoute.length ? `Heading through it: ${onRoute.join(", ")}.` : "",
       !inside.length && !onRoute.length ? "No vehicle is in it or heading through it right now." : "",
@@ -445,14 +428,8 @@ export default function OpsDemo() {
       const next = { ...states };
       for (const w of WATER_CROSSINGS) if (w.kind === "ford" && next[w.key] === "open") next[w.key] = "caution";
       setBeforeWet(states);
-      change("Wet conditions on: every ford is 4×4 only", { states: next });
+      change("Wet conditions on: take care at every ford", { states: next }, false);
     }
-  };
-
-  const setNormalRule = (allow: boolean, s: typeof season, text: string) => {
-    setAllowNormal(allow); setSeason(s);
-    const barred = !allow || (!!s && s.from <= today && today <= s.to);
-    change(text, { barred }, barred);
   };
 
   const patchGuest = (id: string, patch: Partial<Guest>) =>
@@ -631,7 +608,7 @@ export default function OpsDemo() {
     };
     if (show && path) mark(path[path.length - 1], "flag", d?.mode === "back" || d?.then === "back" ? `Turned back to ${poiName(show.from)}` : `Heading to ${poiName(show.to)}`);
     if (plan?.estimate) mark(plan.estimate, "flag flag-est", "About here now, if still on plan");
-  }, [mapReady, tab, selGuest, drives[selGuest ?? ""]?.path, states, restrictions, normalCarsBarred, Math.floor(now)]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mapReady, tab, selGuest, drives[selGuest ?? ""]?.path, states, restrictions, Math.floor(now)]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const at = selGuest ? posRef.current[selGuest] : null;
@@ -651,7 +628,7 @@ export default function OpsDemo() {
         <button type="button" className={`row row-${st.level}${selGuest === g.id ? " sel" : ""}`} onClick={() => { setSelGuest(g.id); setTab("guests"); }}>
           <span className="row-main">
             <span className="row-title">{g.party}</span>
-            <span className={`badge badge-${g.vehicle}`}>{g.vehicle === "normal" ? "Normal car" : "4×4"}</span>
+            <span className="badge">{g.stay === "lodge" ? "Lodge guest" : "Day visitor"}</span>
           </span>
           <span className="row-sub">{st.text}</span>
         </button>
@@ -663,22 +640,27 @@ export default function OpsDemo() {
   const phoneOf = (g: Guest) => {
     const live = g.signal === "live";
     const d = drives[g.id];
-    const car = g.vehicle === "normal" ? "a normal car" : "any vehicle";
     if (g.signal === "unopened") return { head: "App not opened yet", nav: "Nothing on their phone. Tell them in person.", banners: [] as string[], pending: [] as string[] };
     const left = d ? formatDistance(Math.max(0, d.totalM - d.doneM)) : "";
     const nav = !live ? `Showing what it had at ${fmt(lastContact(g))}`
       : !d ? "Map open, no route"
       : d.mode === "held" ? "Stay where you are and call the lodge. Every way out is closed."
       : d.mode === "exit" && d.doneM < d.totalM ? `This area is now closed. Follow the route out, then ${d.then === "back" ? `back to ${poiName(g.from)}` : `on to ${poiName(g.to)}`} (${left} in all)`
-      : d.mode === "back" ? `There is no way to ${poiName(g.to)} for ${car} now. Turn back: ${left} to ${poiName(g.from)}`
+      : d.mode === "back" ? `There is no way to ${poiName(g.to)} now. Turn back: ${left} to ${poiName(g.from)}`
       : d.doneM >= d.totalM ? "You have arrived"
       : `${left} to ${poiName(g.to)}`;
     const mine = sent.filter((s) => s.kind !== "road" && (!s.to || s.to === g.id));
     const since = sent.filter((s) => s.min > lastContact(g) && s.kind !== "reroute" && (!s.to || s.to === g.id));
     const banners = live ? mine.slice(-3).reverse().map((s) => (s.kind === "notice" ? `${s.urgent ? "Urgent notice" : "Notice"}: ${s.text}` : s.kind === "msg" ? `From Solio: ${s.text}` : s.text)) : [];
+    if (live && d) {
+      // "Take care" crossings and roads on the route ahead: warned, still driven.
+      for (const w of WATER_CROSSINGS) if (states[w.key] === "caution" && pointToPathMeters(w.at, d.path) < 20) { banners.push(`Take care ahead: ${crossingName(w)}`); break; }
+      const care = restrictions.find((r) => r.state === "caution" && r.edgeIds.some((id) => d.path.some((pt) => pointToPathMeters(pt, EDGES.get(id)!.geom) < 15)));
+      if (care) banners.push(`Take care ahead: ${care.label.split(" · ")[0]} (${care.reason.toLowerCase()})`);
+    }
     if (g.sos) banners.unshift(g.sos.acked && live ? "Solio has seen your alert" : g.sos.acked ? "Alert sent. (Acknowledgement waiting for signal)" : "Alert sent. Waiting for Solio");
     return {
-      head: `${g.vehicle === "normal" ? "Normal car" : "4×4"} · road status ${live ? "just updated" : `from ${fmt(lastContact(g))}`}`,
+      head: `Road status ${live ? "just updated" : `from ${fmt(lastContact(g))}`}`,
       nav, banners, pending: live ? [] : since.map((s) => s.text),
     };
   };
@@ -705,7 +687,7 @@ export default function OpsDemo() {
           </p>
         )}
         <dl>
-          <dt>Vehicle</dt><dd>{sel.car} · {sel.vehicle === "normal" ? "normal car" : "4×4"} · {sel.people} people · {sel.stay === "lodge" ? "staying at the lodge" : "day visitor"}</dd>
+          <dt>Vehicle</dt><dd>{sel.car} · {sel.people} people · {sel.stay === "lodge" ? "staying at the lodge" : "day visitor"}</dd>
           <dt>Phone</dt><dd>{role === "manager" ? <a href={`tel:${sel.phone.replace(/\s/g, "")}`}>{sel.phone}</a> : "Shown to managers only"}</dd>
           <dt>Checked in</dt>
           <dd>{fmt(sel.checkedInMin)}, {sel.gate}{sel.checkIn === "auto" ? " · recorded automatically at the gate" : ` · link code ${sel.linkCode}`}</dd>
@@ -740,8 +722,8 @@ export default function OpsDemo() {
                 <ul>{phone.pending.map((t, i) => <li key={i}>{t}</li>)}</ul>
               </div>
             )}
-            {!live && sel.vehicle === "normal" && sel.signal !== "unshared" && sel.signal !== "unopened" && (
-              <p className="phone-foot">Until it reconnects it trusts “normal cars OK” for {trustH} h, then treats every ford as 4×4 only.</p>
+            {!live && sel.signal !== "unshared" && sel.signal !== "unopened" && (
+              <p className="phone-foot">Until it reconnects it warns on the approach to every ford, because it can't know what has changed.</p>
             )}
             {sel.signal === "unshared" && <p className="phone-foot">Location sharing is off. Road status and notices still arrive.</p>}
           </div>
@@ -781,7 +763,7 @@ export default function OpsDemo() {
   })();
 
   const crossingGroups: [string, WaterCrossing[]][] = [
-    ["Core crossings", WATER_CROSSINGS.filter((w) => CORE_FORDS.includes(w.key))],
+    ["Main route fords", WATER_CROSSINGS.filter((w) => CORE_FORDS.includes(w.key))],
     ["Other fords", WATER_CROSSINGS.filter((w) => w.kind === "ford" && !CORE_FORDS.includes(w.key))],
     ["Bridges", WATER_CROSSINGS.filter((w) => w.kind === "bridge")],
   ];
@@ -802,7 +784,6 @@ export default function OpsDemo() {
         </div>
         <div className="head-right">
           {beforeWet && <span className="pill pill-wet">Wet conditions on</span>}
-          {normalCarsBarred && <span className="pill pill-wet">Normal cars: no fords</span>}
           <label className="who">Signed in as{" "}
             <select value={role} onChange={(e) => { setRole(e.target.value as Role); setTab("guests"); }}>
               <option value="manager">Callan · manager</option>
@@ -826,8 +807,8 @@ export default function OpsDemo() {
           <div ref={mapEl} className="map-gl" />
           <button type="button" className="btn whole" onClick={() => mapRef.current?.fitBounds(BOUNDS, { padding: 24, duration: 250 })}>Whole map</button>
           <div className="legend">
-            <span><i className="lg x-open" />Normal cars OK</span>
-            <span><i className="lg x-caution" />4×4 only</span>
+            <span><i className="lg x-open" />Open</span>
+            <span><i className="lg x-caution" />Take care</span>
             <span><i className="lg x-closed" />Fully blocked</span>
             <span><i className="lg g-live" />Live</span>
             <span><i className="lg g-stale" />Last seen</span>
@@ -865,7 +846,7 @@ export default function OpsDemo() {
                 <div className="wet">
                   <div>
                     <strong>Wet conditions</strong>
-                    <p className="faint">One switch: every ford becomes 4×4 only until you switch it off.</p>
+                    <p className="faint">One switch: every ford shows “take care” and guests are warned as they approach, until you switch it off.</p>
                   </div>
                   <button type="button" className={beforeWet ? "btn primary" : "btn"} aria-pressed={!!beforeWet} onClick={toggleWet}>{beforeWet ? "Switch off" : "Switch on"}</button>
                 </div>
@@ -913,7 +894,7 @@ export default function OpsDemo() {
                       <select id="reason" defaultValue={ROAD_REASONS[0]}>{ROAD_REASONS.map((r) => <option key={r}>{r}</option>)}</select>
                       <div className="actions">
                         <button type="button" className="btn primary" onClick={() => restrict("closed", (document.getElementById("reason") as HTMLSelectElement).value)}>Block for everyone</button>
-                        <button type="button" className="btn" onClick={() => restrict("caution", (document.getElementById("reason") as HTMLSelectElement).value)}>4×4 only</button>
+                        <button type="button" className="btn" onClick={() => restrict("caution", (document.getElementById("reason") as HTMLSelectElement).value)}>Open, take care</button>
                       </div>
                       {picked.ring && !picked.saved && role === "manager" && (
                         <form className="composer-row" onSubmit={(e: FormEvent<HTMLFormElement>) => {
@@ -969,7 +950,7 @@ export default function OpsDemo() {
                               <div className="seg" role="group" aria-label={`${crossingName(w)} status`}>
                                 {(["open", "caution", "closed"] as CrossState[]).map((s) => (
                                   <button key={s} type="button" className={`seg-b seg-${s}${states[w.key] === s ? " on" : ""}`} aria-pressed={states[w.key] === s} onClick={() => setCrossing(w, s)}>
-                                    {s === "open" ? "Normal" : s === "caution" ? "4×4" : "Blocked"}
+                                    {s === "open" ? "Open" : s === "caution" ? "Care" : "Blocked"}
                                   </button>
                                 ))}
                               </div>
@@ -1015,7 +996,7 @@ export default function OpsDemo() {
                 if (!party) return;
                 const code = `SOL-${String(1000 + ((guests.length * 2371) % 9000))}`;
                 setGuests((gs) => [...gs, {
-                  id: `n${gs.length}`, party, people: Number(fd.get("people")) || 2, vehicle: fd.get("vehicle") as Vehicle, stay: fd.get("stay") as Guest["stay"],
+                  id: `n${gs.length}`, party, people: Number(fd.get("people")) || 2, vehicle: "4x4", stay: fd.get("stay") as Guest["stay"],
                   car: (fd.get("car") as string) || "Vehicle not described", phone: (fd.get("phone") as string) || "No number given",
                   checkedInMin: now, gate: "Front desk", checkIn: "desk", signal: "unopened", linkCode: code,
                 }]);
@@ -1029,12 +1010,8 @@ export default function OpsDemo() {
                 <label htmlFor="phone">Phone number</label>
                 <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="off" placeholder="+254 700 000 000" />
                 <label htmlFor="car">Vehicle</label>
-                <input id="car" name="car" type="text" autoComplete="off" placeholder="White saloon" />
-                <fieldset>
-                  <legend>Vehicle type, set by Solio</legend>
-                  <label className="check"><input type="radio" name="vehicle" value="normal" defaultChecked /> Normal car</label>
-                  <label className="check"><input type="radio" name="vehicle" value="4x4" /> 4×4</label>
-                </fieldset>
+                <input id="car" name="car" type="text" autoComplete="off" placeholder="White Land Cruiser" />
+                <p className="note">Solio is 4×4 only. A normal car is turned away at the gate, so there is nothing to choose here.</p>
                 <fieldset>
                   <legend>Visit</legend>
                   <label className="check"><input type="radio" name="stay" value="day" defaultChecked /> Day visitor, out by gate closing</label>
@@ -1065,34 +1042,6 @@ export default function OpsDemo() {
 
             {tab === "settings" && (
               <div className="composer">
-                <h3>Rules Solio sets</h3>
-                <label htmlFor="trust">How long an offline phone trusts “normal cars OK”</label>
-                <select id="trust" value={trustH} onChange={(e) => { setTrustH(Number(e.target.value)); log(`Offline trust window set to ${e.target.selectedOptions[0].text}`); }}>
-                  <option value={1}>1 hour</option><option value={6}>6 hours</option><option value={24}>24 hours</option><option value={72}>3 days</option><option value={168}>7 days</option>
-                </select>
-                <label className="check">
-                  <input type="checkbox" checked={allowNormal} onChange={(e) => setNormalRule(e.target.checked, season, e.target.checked ? "Normal cars may use fords marked normal cars OK" : "Normal cars: no fords at all")} />
-                  Normal cars may use fords marked “normal cars OK”
-                </label>
-                <fieldset>
-                  <legend>Season rule: no fords for normal cars between these dates</legend>
-                  <form className="season" onSubmit={(e: FormEvent<HTMLFormElement>) => {
-                    e.preventDefault();
-                    const fd = new FormData(e.currentTarget); const s = { from: fd.get("from") as string, to: fd.get("to") as string };
-                    if (!s.from || !s.to) return;
-                    setNormalRule(allowNormal, s, `Season rule set: no fords for normal cars, ${s.from} to ${s.to}`);
-                  }}>
-                    <label htmlFor="from">From</label><input id="from" name="from" type="date" defaultValue={today} />
-                    <label htmlFor="to">To</label><input id="to" name="to" type="date" />
-                    <button type="submit" className="btn">Set rule</button>
-                  </form>
-                  {season && (
-                    <p className="note">
-                      {season.from} to {season.to} · {seasonActive ? "active now" : "not active today"}. It starts by itself; ending it needs a manager.
-                      {" "}<button type="button" className="link" onClick={() => setNormalRule(allowNormal, null, "Season rule ended")}>End rule</button>
-                    </p>
-                  )}
-                </fieldset>
                 <h3>When nobody is watching this screen</h3>
                 <p className="faint">An alert (stuck, emergency, overdue) goes straight to the duty phone as a push notification with a sound. If nobody acknowledges it, it goes on to every manager by push and WhatsApp.</p>
                 <label htmlFor="esc">Send on to every manager after</label>
