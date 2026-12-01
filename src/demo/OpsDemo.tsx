@@ -9,7 +9,7 @@ import maplibregl from "maplibre-gl";
 import type { GeoJSONSource, Map as MLMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import tilesMeta from "../assets/tiles-meta.json";
-import { BOUNDS, MAX_BOUNDS, toDisplay } from "../components/ReserveMap";
+import { BOUNDS, toDisplay } from "../components/ReserveMap";
 import { createRoadNetwork } from "../data/roadSource";
 import { POIS } from "../data/pois";
 import { WATER_CROSSINGS, type WaterCrossing } from "../data/waterCrossings";
@@ -38,6 +38,12 @@ const SPEED_M_PER_MIN = 420; // ~25 km/h
 const TICK_MS = 250;
 const MIN_PER_TICK = 0.125; // 30x: one real second = 30 demo seconds
 const ME = "Callan (manager)";
+
+const [BW, BS, BE, BN] = BOUNDS as [number, number, number, number];
+const DEMO_MAX_BOUNDS: [[number, number], [number, number]] = [
+  [BW - (BE - BW) * 2, BS - (BN - BS) * 0.15],
+  [BE + (BE - BW) * 2, BN + (BN - BS) * 0.15],
+];
 
 const fmt = (min: number) => {
   const m = Math.floor(min);
@@ -370,7 +376,7 @@ export default function OpsDemo() {
           { id: "solio", type: "raster", source: "solio", paint: { "raster-fade-duration": 0 } },
         ],
       },
-      bounds: BOUNDS, fitBoundsOptions: { padding: 16 }, maxBounds: MAX_BOUNDS, minZoom: 11.5, maxZoom: 18,
+      bounds: BOUNDS, fitBoundsOptions: { padding: 24 }, maxBounds: DEMO_MAX_BOUNDS, minZoom: 9, maxZoom: 18,
       attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, renderWorldCopies: false,
     });
     mapRef.current = map;
@@ -411,6 +417,8 @@ export default function OpsDemo() {
         wrap.appendChild(el);
         new maplibregl.Marker({ element: wrap, anchor: "center" }).setLngLat(toDisplay(w.at.lng, w.at.lat)).addTo(map);
       }
+      map.resize(); // the layout settles after the map is created; fit the whole reserve once it has
+      map.fitBounds(BOUNDS, { padding: 24, duration: 0 });
       setMapReady(true);
     });
     return () => {
@@ -470,7 +478,9 @@ export default function OpsDemo() {
       }
       m.marker.setLngLat(toDisplay(at.lng, at.lat));
       const st = status(g);
-      m.el.className = `g-mark g-${g.signal} g-${st.level}${selGuest === g.id ? " sel" : ""}`;
+      m.el.className = `g-mark g-${g.signal} g-${st.level}${selGuest === g.id ? " sel" : selGuest ? " dim" : ""}`;
+      m.el.dataset.name = g.party;
+      if (m.el.parentElement) m.el.parentElement.style.zIndex = selGuest === g.id ? "5" : "2";
       m.el.textContent = g.party.split(" ")[0].slice(0, 2);
       m.el.setAttribute("aria-label", `${g.party}: ${st.text}`);
     }
@@ -612,6 +622,7 @@ export default function OpsDemo() {
       <div className="ops-body">
         <section className="ops-map" aria-label="Reserve map">
           <div ref={mapEl} className="map-gl" />
+          <button type="button" className="btn whole" onClick={() => mapRef.current?.fitBounds(BOUNDS, { padding: 24, duration: 250 })}>Whole map</button>
           <div className="legend">
             <span><i className="lg x-open" />Normal cars OK</span>
             <span><i className="lg x-caution" />4×4 only</span>

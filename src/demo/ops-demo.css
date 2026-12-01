@@ -129,7 +129,14 @@ body { background: var(--bone); font-family: var(--ui); }
 .g-mark.g-none { background: #fff; color: var(--ink); border-color: var(--muted); border-style: dashed; }
 .g-mark.g-alert { background: var(--clay); }
 .g-mark.g-warn { background: var(--ochre-600); }
-.g-mark.sel { outline: 3px solid var(--ink); outline-offset: 2px; }
+/* The selected guest: larger, a heavy double ring, a name tag; everyone else steps back. */
+.g-mark { position: relative; transition: opacity 150ms; }
+.g-mark.sel { width: 48px; height: 48px; font-size: 15px; border-width: 4px; outline: 5px solid var(--ink); outline-offset: 0; }
+.g-mark.sel::after {
+  content: attr(data-name); position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%);
+  padding: 4px 10px; border-radius: 6px; background: var(--ink); color: #fff; font: 600 13px var(--ui); white-space: nowrap;
+}
+.g-mark.dim { opacity: 0.45; }
 
 .legend {
   position: absolute; left: 12px; bottom: 36px; display: grid; gap: 4px; padding: 8px 12px;
@@ -161,3 +168,5 @@ body { background: var(--bone); font-family: var(--ui); }
 .badge-closed { background: var(--clay); color: #fff; }
 .xlabel { padding: 8px 0; font-weight: 600; line-height: 1.6; }
 .xrow > .btn { margin: 4px; }
+
+.whole { position: absolute; top: 12px; left: 12px; }
