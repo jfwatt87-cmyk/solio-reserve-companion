@@ -373,7 +373,7 @@ const RAW_NODES: RawNode[] = [
   { id: "g355", pixel: { x: 1152.3, y: 1818.3 } },
   { id: "gate", pixel: { x: 618.5, y: 2658.5 } },
   { id: "lodge", pixel: { x: 853.6, y: 2383.2 } },
-  { id: "orphanage", pixel: { x: 773.2, y: 2491.6 } },
+  { id: "orphanage", pixel: { x: 752.8, y: 2580.7 } },
   { id: "kingfisher", pixel: { x: 958.4, y: 1047.5 } },
   { id: "yellowthorn", pixel: { x: 1584.0, y: 1247.6 } },
   { id: "toilet-middlebridge", pixel: { x: 1307.2, y: 1556.1 } },
@@ -3024,7 +3024,7 @@ const RAW_EDGES: RawEdge[] = [
   },
   {
     a: "g200",
-    b: "orphanage",
+    b: "g29",
     name: "",
     type: "dirt",
     via: [{ x: 714.2, y: 2475.9 }, { x: 750.7, y: 2484.9 }, { x: 761.0, y: 2482.8 }],
@@ -3507,7 +3507,7 @@ const RAW_EDGES: RawEdge[] = [
   },
   {
     a: "gate",
-    b: "g21",
+    b: "orphanage",
     name: "",
     type: "dirt",
     via: [{ x: 619.1, y: 2659.5 }, { x: 625.0, y: 2662.1 }, { x: 643.9, y: 2656.2 }, { x: 657.1, y: 2644.2 }, { x: 670.9, y: 2643.4 }, { x: 674.2, y: 2640.7 }, { x: 688.7, y: 2637.9 }, { x: 693.8, y: 2632.3 }, { x: 699.4, y: 2632.3 }, { x: 709.7, y: 2636.8 }, { x: 712.8, y: 2636.6 }, { x: 724.2, y: 2615.7 }, { x: 733.4, y: 2608.9 }, { x: 741.7, y: 2607.6 }, { x: 747.9, y: 2599.5 }, { x: 746.6, y: 2584.1 }],
@@ -3521,7 +3521,7 @@ const RAW_EDGES: RawEdge[] = [
   },
   {
     a: "orphanage",
-    b: "g29",
+    b: "g21",
     name: "",
     type: "dirt",
     via: [],

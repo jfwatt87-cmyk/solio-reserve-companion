@@ -31,7 +31,7 @@ const RAW_NODES: RawNode[] = [
   { id: "gate", pixel: { x: 601, y: 2671 } },
   { id: "airstrip", pixel: { x: 485, y: 2666 } },
   { id: "lodge", pixel: { x: 869, y: 2406 } },
-  { id: "orphanage", pixel: { x: 759, y: 2514 } },
+  { id: "orphanage", pixel: { x: 751, y: 2577 } },
   { id: "jw", pixel: { x: 778, y: 1900 } },
   { id: "kingfisher", pixel: { x: 952, y: 1055 } },
   { id: "yellowthorn", pixel: { x: 1594, y: 1237 } },

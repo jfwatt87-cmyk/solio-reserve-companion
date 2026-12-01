@@ -72,7 +72,7 @@ export const POIS: Poi[] = [
     id: "orphanage",
     name: "Solio Rhino Orphanage",
     kind: "orphanage",
-    pixel: { x: 759, y: 2514 },
+    pixel: { x: 751, y: 2577 },
     nodeId: "orphanage",
     blurb: "Rescues and rewilds orphaned rhino.",
   },
