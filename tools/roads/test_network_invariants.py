@@ -58,10 +58,10 @@ def main() -> None:
         via = [(float(x), float(y)) for x, y in re.findall(r"\{ x: ([\d.]+), y: ([\d.]+) \}", m.group(3))]
         edges.append((m.group(1), m.group(2), via))
 
-    # 1. POI binding: every POI binds except the airstrip (no road within reach)
+    # 1. POI binding: every POI binds (the airstrip sits at its gate on the boundary road)
     pois = poi_ids()
     missing = [p for p in pois if p not in nodes]
-    check("POI binding", missing == ["airstrip"], f"{len(pois)-len(missing)}/{len(pois)} bound, missing={missing}")
+    check("POI binding", missing == [], f"{len(pois)-len(missing)}/{len(pois)} bound, missing={missing}")
 
     # 2. size bands (update deliberately when the network genuinely changes)
     check("node count", 330 <= len(nodes) <= 400, f"{len(nodes)} nodes")

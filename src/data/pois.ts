@@ -48,7 +48,7 @@ export const POIS: Poi[] = [
     id: "airstrip",
     name: "Airstrip",
     kind: "airstrip",
-    pixel: { x: 485, y: 2666 },
+    pixel: { x: 592, y: 2614 },
     nodeId: "airstrip",
     blurb: "Fly-in arrivals and departures.",
   },

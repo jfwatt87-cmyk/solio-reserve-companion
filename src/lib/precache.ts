@@ -40,7 +40,7 @@ type Manifest = {
 // The Cache Storage bucket the tiles live in. MUST equal TILE_CACHE in
 // public/sw.js — the prebuild step fails the build if they diverge. Bump both
 // ONLY when the tile pyramid changes, so phones re-pull it.
-export const TILE_CACHE_TAG = "solio-tiles-v6";
+export const TILE_CACHE_TAG = "solio-tiles-v7";
 
 const CACHED_KEY = "solio-tiles-cached";
 // Expected tile count, stored at save time so verification can compare the

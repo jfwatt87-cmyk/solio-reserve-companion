@@ -830,8 +830,8 @@ export default function App() {
       ? [multiStopFrom(res.snap, [...stops, destPoiId])].filter((r): r is Route => !!r)
       : network.alternativesFrom(res.snap, dest.nodeId, 3);
     if (!opts.length || opts[0].path.length < 2) {
-      // No route can also mean the POI isn't bound to a road (e.g. the airstrip
-      // until Callan adds its track) — don't tell a guest 10 km away they've
+      // No route can also mean the POI isn't bound to a road (no road
+      // within reach of it) — don't tell a guest 10 km away they've
       // "arrived"; be honest about the missing road instead.
       const near = distanceMeters(from, poiWorld(dest)) < 250;
       setToast(near ? `You're already at ${dest.name}` : `No drivable route to ${dest.name} yet`);
