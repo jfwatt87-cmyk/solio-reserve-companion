@@ -17,7 +17,7 @@
    response is rejected when replayed for a navigation, so every cached
    navigation response is normalised (re-wrapped) before it enters the cache. */
 const SHELL_CACHE = "solio-shell-v14";
-const TILE_CACHE = "solio-tiles-v7";
+const TILE_CACHE = "solio-tiles-v8";
 const TILE_PREFIX = "solio-tiles-";
 
 const SHELL_ASSETS = [

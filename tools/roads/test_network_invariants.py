@@ -175,7 +175,7 @@ def main() -> None:
     # to connectors.bridges.geojson imported clean, cut gate->jw from 6.64 to 6.43 km through
     # the private drive, and left this entire suite green (D90 F1). The importer now refuses a
     # line marked `access=private`; this catches the one that arrives unmarked.
-    ALLOWED_CONNECTORS = {"tharua-bridge", "browns-bridge"}
+    ALLOWED_CONNECTORS = {"tharua-bridge", "browns-bridge", "reception-track", "gate-main-road"}
     active = set(re.search(r"active connectors: (.*)", proc.stdout).group(1).split())
     check("only allow-listed connectors are in the graph", active == ALLOWED_CONNECTORS,
           f"active={sorted(active)}" + ("" if active == ALLOWED_CONNECTORS

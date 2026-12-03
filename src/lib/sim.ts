@@ -38,6 +38,21 @@ export function atPathEnd(pos: LatLng, path: LatLng[], alongM: number, radiusM: 
   );
 }
 
+/**
+ * Real-GPS arrival: at the END of the route, or within ARRIVE_M of the POI on
+ * the final approach. The POI radius only counts once the remaining route is no
+ * longer than ARRIVE_M, or the POI's own distance from the route's end if that
+ * is more. A POI
+ * close to the road (the airstrip entrance, 25 m) is otherwise "reached" when a
+ * multi-stop route merely drives past it on the way to a stop beyond it.
+ */
+export function arrivedAt(pos: LatLng, poi: LatLng, path: LatLng[], alongM: number): boolean {
+  if (atPathEnd(pos, path, alongM, ARRIVE_M)) return true;
+  if (distanceMeters(pos, poi) >= ARRIVE_M) return false;
+  if (path.length < 2) return true;
+  return pathLength(path) - alongM <= Math.max(ARRIVE_M, distanceMeters(poi, path[path.length - 1]));
+}
+
 /** Interpolate a pose at `distM` metres along `path` (clamped to its ends). */
 export function poseAlong(path: LatLng[], distM: number): Pose {
   if (path.length === 0) return { pos: { lat: 0, lng: 0 }, heading: 0 };

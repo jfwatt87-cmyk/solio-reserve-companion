@@ -9,6 +9,7 @@ import type { Pixel } from "../lib/georef";
 
 export type PoiKind =
   | "gate"
+  | "reception"
   | "lodge"
   | "orphanage"
   | "airstrip"
@@ -32,7 +33,7 @@ export const POIS: Poi[] = [
     id: "gate",
     name: "Main Gate",
     kind: "gate",
-    pixel: { x: 601, y: 2671 },
+    pixel: { x: 601, y: 2614 },
     nodeId: "gate",
     blurb: "Reception, check-in and conservation fees.",
   },
@@ -45,10 +46,18 @@ export const POIS: Poi[] = [
     blurb: "North-eastern entrance to the reserve.",
   },
   {
+    id: "reception",
+    name: "Reception",
+    kind: "reception",
+    pixel: { x: 481, y: 2668 },
+    nodeId: "reception",
+    blurb: "Main office, where your visit starts.",
+  },
+  {
     id: "airstrip",
     name: "Airstrip",
     kind: "airstrip",
-    pixel: { x: 592, y: 2614 },
+    pixel: { x: 568, y: 2600 },
     nodeId: "airstrip",
     blurb: "Fly-in arrivals and departures.",
   },

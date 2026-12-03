@@ -5,7 +5,7 @@
  *
  * Drives every route the app can build — POI to POI, and multi-stop routes that
  * pass their own destination on the way out to a stop — in small steps, through
- * the same functions App.tsx uses (projectOnPathFrom, atPathEnd, ARRIVE_M), and
+ * the same functions App.tsx uses (projectOnPathFrom, arrivedAt, ARRIVE_M), and
  * asserts that progress tracks the true distance driven and that arrival fires
  * at the end of the route, never before it. Run after ANY change to routing,
  * geo, sim or a regenerated roads.gis.ts.
@@ -19,7 +19,7 @@
 
 import { createRoadNetwork } from "../../src/data/roads.gis";
 import { POIS, poiWorld, type Poi } from "../../src/data/pois";
-import { ARRIVE_M, atPathEnd, pathLength, poseAlong } from "../../src/lib/sim";
+import { ARRIVE_M, arrivedAt, pathLength, poseAlong } from "../../src/lib/sim";
 import { destinationPoint, distanceMeters, projectOnPath, projectOnPathFrom, type LatLng } from "../../src/lib/geo";
 
 // Runs under node; declared here rather than adding @types/node to the app.
@@ -56,7 +56,7 @@ function drive(d: Drive, offsetM = 0, global = false): { firstFire: number; maxE
       run = err > 2 ? run + 1 : 0;
       maxRun = Math.max(maxRun, run);
     }
-    if (distanceMeters(pos, poiWorld(d.dest)) < ARRIVE_M || atPathEnd(pos, d.path, along, ARRIVE_M)) {
+    if (arrivedAt(pos, poiWorld(d.dest), d.path, along)) {
       return { firstFire: s, maxErr, maxRun, len };
     }
     if (s >= len) return { firstFire: Infinity, maxErr, maxRun, len };

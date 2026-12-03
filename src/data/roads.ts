@@ -28,8 +28,9 @@ interface RawNode {
 // (base-image pixels). POI pixels are the verified ones; junction pixels sit on
 // drawn road junctions located during tracing.
 const RAW_NODES: RawNode[] = [
-  { id: "gate", pixel: { x: 601, y: 2671 } },
-  { id: "airstrip", pixel: { x: 592, y: 2614 } },
+  { id: "gate", pixel: { x: 601, y: 2614 } },
+  { id: "airstrip", pixel: { x: 568, y: 2600 } },
+  { id: "reception", pixel: { x: 481, y: 2668 } },
   { id: "lodge", pixel: { x: 869, y: 2406 } },
   { id: "orphanage", pixel: { x: 751, y: 2577 } },
   { id: "jw", pixel: { x: 778, y: 1900 } },
@@ -90,9 +91,11 @@ interface RawEdge {
 // Traced centrelines. Vertices are authored pixels (~26 px apart, denser on
 // bends); pixelWorld() lifts them to GPS when the graph is built.
 const RAW_EDGES: RawEdge[] = [
-  // The airstrip pin is at the airstrip gate, 350 m north of Main Gate; a short
+  // The airstrip pin is on the runway, 235 m west of Main Gate (clear of its pin); a short
   // graded spur (not a drawn road on the poster).
   { a: "gate", b: "airstrip", name: "Airstrip Road", type: "graded" },
+  // Reception (main office) is outside the boundary; the track runs to the airstrip entrance.
+  { a: "airstrip", b: "reception", name: "Reception Road", type: "graded" },
   {
     a: "gate",
     b: "j13",

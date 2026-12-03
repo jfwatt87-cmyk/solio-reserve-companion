@@ -23,7 +23,7 @@ import {
   originFailureMessage,
   type Fix,
 } from "./lib/navOrigin";
-import { ARRIVE_M, atPathEnd, pathLength, poseAlong } from "./lib/sim";
+import { ARRIVE_M, arrivedAt, pathLength, poseAlong } from "./lib/sim";
 import { precacheTiles, tilesAlreadyCached, verifyTilesCached, invalidateTileCache, requestPersistentStorage } from "./lib/precache";
 import { navAuthCached, refreshNavAuth } from "./lib/navAuth";
 import { detectInApp, type InAppInfo } from "./lib/inapp";
@@ -508,6 +508,8 @@ export default function App() {
   // sits 67–282 m off the POI itself (pois bind to the nearest road), so a POI
   // radius alone never fires for most destinations. Route-end arrival needs the
   // fix both near the end node AND progress inside the final ARRIVE_M of the path.
+  // The POI radius counts only on the final approach (arrivedAt): the airstrip sits
+  // 25 m off a through track, and driving past it to a stop must not "arrive".
   // Progress is anchored to the last known value (projectOnPathFrom), so a route
   // that passes its own end on the way out to a stop and back can't "arrive" on
   // the outbound pass (Fable review, MAJOR 1).
@@ -522,9 +524,8 @@ export default function App() {
     const arrived =
       source === "sim"
         ? simPath.length >= 2 && simDist >= pathLength(simPath)
-        : !!(gpsPos && dest && (distanceMeters(gpsPos, poiWorld(dest)) < ARRIVE_M
-            || atPathEnd(gpsPos, activeRoute.path,
-              projectOnPathFrom(gpsPos, activeRoute.path, simDist).along, ARRIVE_M)));
+        : !!(gpsPos && dest && arrivedAt(gpsPos, poiWorld(dest), activeRoute.path,
+            projectOnPathFrom(gpsPos, activeRoute.path, simDist).along));
     if (!arrived) return;
     drivingNav.current = false;
     setDriving(false);

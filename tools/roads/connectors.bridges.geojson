@@ -46,6 +46,144 @@
      ]
     ]
    }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "",
+    "surface": "dirt",
+    "source": "satellite-trace",
+    "fix": "reception-track",
+    "evidence": "Reception to airstrip entrance: track traced off satellite imagery 2 Dec 2026; reception and entrance pinned on site by James. Not GPS-driven yet."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      36.879993,
+      -0.249477
+     ],
+     [
+      36.8801272,
+      -0.2491013
+     ],
+     [
+      36.8803418,
+      -0.2487258
+     ],
+     [
+      36.8815756,
+      -0.2482967
+     ],
+     [
+      36.8826485,
+      -0.2479212
+     ],
+     [
+      36.8839359,
+      -0.247492
+     ],
+     [
+      36.8850088,
+      -0.2471165
+     ],
+     [
+      36.8860817,
+      -0.2468268
+     ],
+     [
+      36.8868327,
+      -0.2465801
+     ],
+     [
+      36.8873692,
+      -0.2463333
+     ],
+     [
+      36.8877447,
+      -0.2462046
+     ],
+     [
+      36.88837684410787,
+      -0.24655560738851853
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "",
+    "surface": "dirt",
+    "source": "satellite-trace",
+    "fix": "gate-main-road",
+    "evidence": "Main road from the Main Gate north-east towards Solio Lodge: traced off satellite imagery 2 Dec 2026, drawn as a road by Google Maps, pointed out on site by James. Missing from the painted map. Not GPS-driven yet."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      36.8877447,
+      -0.2462046
+     ],
+     [
+      36.8880665,
+      -0.2459364
+     ],
+     [
+      36.8891394,
+      -0.2452068
+     ],
+     [
+      36.8902123,
+      -0.244488
+     ],
+     [
+      36.8910706,
+      -0.2438979
+     ],
+     [
+      36.8920362,
+      -0.2432327
+     ],
+     [
+      36.8930018,
+      -0.2425246
+     ],
+     [
+      36.8940747,
+      -0.2419131
+     ],
+     [
+      36.8951476,
+      -0.241323
+     ],
+     [
+      36.8960059,
+      -0.2408402
+     ],
+     [
+      36.8966496,
+      -0.2400892
+     ],
+     [
+      36.8972397,
+      -0.2392309
+     ],
+     [
+      36.897842672305195,
+      -0.23841063315377947
+     ],
+     [
+      36.8983662,
+      -0.2377289
+     ],
+     [
+      36.89883631340087,
+      -0.23709389360195582
+     ]
+    ]
+   }
   }
  ]
 }

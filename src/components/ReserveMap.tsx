@@ -48,6 +48,7 @@ interface LayerState {
 
 const POI_COLOR: Record<string, string> = {
   gate: "#A6442E",
+  reception: "#6b4a2f",
   lodge: "#C8932F",
   orphanage: "#9b59b6",
   airstrip: "#5a6b8c",
@@ -59,6 +60,7 @@ const POI_COLOR: Record<string, string> = {
 
 const POI_GLYPH: Record<string, string> = {
   gate: "⛩",
+  reception: "⌂",
   lodge: "★",
   orphanage: "♥",
   airstrip: "✈",
