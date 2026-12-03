@@ -1,0 +1,14 @@
+{
+  // Test copy of the guest map app for checking work in progress on a phone. NOT the live app:
+  // production is map.soliogamereserve.org on Solio's own Cloudflare account (see DEPLOY.md).
+  // Mettux Cloudflare account, custom domain only: never workers.dev or Cloudflare Pages.
+  // Kept out of the repo root so `wrangler pages deploy` (deploy:prod) never reads it.
+  // Deploy: bash tools/preview/deploy.sh
+  "name": "solio-app-preview",
+  "account_id": "62520bdff58371f41105e4f1abd02cef",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "../../dist", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "solio-app.mettux.com", "custom_domain": true }]
+}
