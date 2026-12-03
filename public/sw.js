@@ -79,23 +79,25 @@ self.addEventListener("fetch", (e) => {
   // fetch fails and the app's stored verdict expires on its own TTL.
   if (url.pathname.endsWith("/nav-auth.json")) return;
 
-  // Navigations: network first (fresh releases), cached app shell when offline.
+  // Navigations: the saved app shell first, refreshed from the network in the background (so a new version
+  // shows on the next open). Waiting on the network first left a blank screen for as long as a weak signal
+  // took to answer (on site, 3 Dec 2026). No saved shell yet (first visit): the network.
   if (req.mode === "navigate") {
+    const fresh = fetch(req).then((resp) => {
+      if (resp.ok) {
+        const copy = resp.clone();
+        e.waitUntil(
+          caches
+            .open(SHELL_CACHE)
+            .then(async (c) => c.put("./index.html", await normalised(copy)))
+            .catch(() => {}),
+        );
+      }
+      return resp;
+    });
+    e.waitUntil(fresh.catch(() => {}));
     e.respondWith(
-      fetch(req)
-        .then((resp) => {
-          if (resp.ok) {
-            const copy = resp.clone();
-            e.waitUntil(
-              caches
-                .open(SHELL_CACHE)
-                .then(async (c) => c.put("./index.html", await normalised(copy)))
-                .catch(() => {}),
-            );
-          }
-          return resp;
-        })
-        .catch(() => caches.match("./index.html").then((r) => r || caches.match("./"))),
+      caches.match("./index.html").then((r) => r || caches.match("./")).then((hit) => hit || fresh),
     );
     return;
   }

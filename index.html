@@ -15,9 +15,16 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Solio" />
+    <!-- Shown while the app itself downloads (slow on a weak signal); the app replaces it when it starts. -->
+    <style>
+      html, body { margin: 0; height: 100%; background: #4a533b; }
+      #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+        color: #f4efe6; font: 600 20px Georgia, serif; text-align: center; padding: 0 24px; }
+      #boot small { color: rgba(244, 239, 230, 0.7); font: 13px -apple-system, system-ui, sans-serif; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div id="boot">Solio Game Reserve<small>Loading the map. This can take a minute on a weak signal.</small></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
