@@ -455,31 +455,13 @@ export default function App() {
     return () => clearTimeout(t);
   }, [precache.state]);
 
-  // Reveal the app (dismiss the "preparing" splash) once the map is interactive
-  // AND the offline save has SETTLED: saved, not possible now (offline), or never
-  // going to start (no controlling service worker). While a save is actively
-  // running we hold the splash so preparing genuinely includes the download; the
-  // Continue button and the failsafe below ensure a guest is never trapped.
+  // Reveal the app as soon as the map is interactive. The offline save carries on behind it, with its own
+  // progress bar and status chip. Holding the splash for the save cost up to 30 s on every open over a weak
+  // signal, until the save finally finished (on site, 3 Dec 2026).
   const [revealed, setRevealed] = useState(false);
   useEffect(() => {
-    if (revealed || !mapLoaded) return;
-    if (precache.state === "saved" || !online) { setRevealed(true); return; }
-    if (precache.state === "idle" || precache.state === "checking") {
-      // idle: no save has started shortly after the map is ready → none will
-      // (no SW). checking: the launch verify normally resolves in milliseconds;
-      // the timer is only a backstop against a stalled Cache API.
-      const t = setTimeout(() => setRevealed(true), 6000);
-      return () => clearTimeout(t);
-    }
-    // precache.state === "saving": hold the splash until it saves (or the user
-    // taps Continue / the failsafe fires).
-  }, [revealed, mapLoaded, precache.state, online]);
-  // Failsafe: never hold the splash indefinitely on a slow or stuck save.
-  useEffect(() => {
-    if (!mapLoaded || revealed) return;
-    const t = setTimeout(() => setRevealed(true), 30000);
-    return () => clearTimeout(t);
-  }, [mapLoaded, revealed]);
+    if (mapLoaded) setRevealed(true);
+  }, [mapLoaded]);
 
   // Reset the panel scroll to the top whenever the tab changes.
   useEffect(() => { panelBodyRef.current?.scrollTo({ top: 0 }); }, [tab]);
@@ -1184,8 +1166,7 @@ export default function App() {
 
       <div className="device">
         <div className="app">
-          {/* Loading gate — hold until the map is interactive AND the offline map
-              has saved (or settled), so opening the app leads with the download. */}
+          {/* Loading gate: held until the map is interactive. Shows the offline save's progress meanwhile. */}
           <div className={`app-splash${revealed ? " done" : ""}`} aria-hidden={revealed}>
             <img className="splash-logo" src={coverLogo} alt="" />
             <div className="splash-title">Solio Game Reserve</div>

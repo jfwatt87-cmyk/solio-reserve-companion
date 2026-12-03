@@ -21,8 +21,7 @@ const TILE_CACHE = "solio-tiles-v8";
 const TILE_PREFIX = "solio-tiles-";
 
 const SHELL_ASSETS = [
-  "./",
-  "./index.html",
+  "./", // also stored as ./index.html below
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
@@ -46,7 +45,11 @@ self.addEventListener("install", (e) => {
       for (const asset of SHELL_ASSETS) {
         const resp = await fetch(asset, { cache: "no-cache" });
         if (!resp.ok) throw new Error(`shell precache ${asset}: ${resp.status}`);
-        await cache.put(asset, await normalised(resp));
+        const clean = await normalised(resp);
+        // The page is one file under two names and is nearly all of the shell (about 400 KB sent, and the
+        // host gives it no ETag, so each fetch is a full download): fetch it once.
+        if (asset === "./") await cache.put("./index.html", clean.clone());
+        await cache.put(asset, clean);
       }
       await self.skipWaiting();
     })(),
@@ -139,7 +142,9 @@ self.addEventListener("fetch", (e) => {
                   // Never cache query-keyed tile requests (the precacher's
                   // cache-busting fetches) — only canonical URLs may enter the
                   // cache, so strays can't mask or shadow real entries.
-                  if (resp.ok && resp.type === "basic" && type.startsWith("image/") && !url.search) {
+                  // Nor the precacher's own downloads (cache: "no-cache"): it stores each tile itself, marked
+                  // as checked, and a second copy written here would land on top and wipe that mark.
+                  if (resp.ok && resp.type === "basic" && type.startsWith("image/") && !url.search && req.cache !== "no-cache") {
                     const copy = resp.clone();
                     e.waitUntil(caches.open(TILE_CACHE).then((c) => c.put(req, copy)).catch(() => {}));
                   }

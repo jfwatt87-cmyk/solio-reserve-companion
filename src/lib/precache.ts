@@ -42,6 +42,28 @@ type Manifest = {
 // ONLY when the tile pyramid changes, so phones re-pull it.
 export const TILE_CACHE_TAG = "solio-tiles-v8";
 
+// Set on a tile this code wrote after its bytes matched the manifest digest (value = that digest).
+const VERIFIED_HEADER = "x-solio-verified";
+// Longest one download (answer and body) may take. A signal that shows bars but carries nothing never
+// fails a request by itself: without a limit all six downloads hang and the save freezes. Tiles are under
+// 40 KB and the manifest about 100 KB, so a working EDGE link finishes well inside this.
+const FETCH_LIMIT_MS = 30_000;
+
+/** Run one download with FETCH_LIMIT_MS on the whole exchange; the caller's abort still stops it at once. */
+async function timed<T>(signal: AbortSignal | undefined, run: (s: AbortSignal) => Promise<T>): Promise<T> {
+  const ac = new AbortController();
+  const stop = () => ac.abort();
+  if (signal?.aborted) stop();
+  signal?.addEventListener("abort", stop, { once: true });
+  const t = setTimeout(stop, FETCH_LIMIT_MS);
+  try {
+    return await run(ac.signal);
+  } finally {
+    clearTimeout(t);
+    signal?.removeEventListener("abort", stop);
+  }
+}
+
 const CACHED_KEY = "solio-tiles-cached";
 // Expected tile count, stored at save time so verification can compare the
 // NAMED cache's contents against the full pyramid — even offline.
@@ -173,9 +195,11 @@ export async function precacheTiles(
   onProgress: (p: PrecacheProgress) => void,
   signal?: AbortSignal,
 ): Promise<PrecacheResult> {
-  const res = await fetch(base + "tiles-manifest.json", { cache: "no-cache", signal });
-  if (!res.ok) throw new Error("tile manifest unavailable");
-  const manifest = (await res.json()) as Manifest;
+  const manifest = await timed(signal, async (s) => {
+    const res = await fetch(base + "tiles-manifest.json", { cache: "no-cache", signal: s });
+    if (!res.ok) throw new Error("tile manifest unavailable");
+    return (await res.json()) as Manifest;
+  });
   // Release-bind the manifest: digests alone are not enough — on a future
   // upgrade a controlling older SW could serve ITS digest-bearing manifest
   // (network-first fetch failed), and the old pyramid would verify cleanly
@@ -230,7 +254,15 @@ export async function precacheTiles(
     // older-cache fallback means a same-URL hit can be a previous generation.
     const hit = await cache.match(url);
     if (hit) {
-      if ((await sha256hex16(await hit.clone().arrayBuffer())) === want) return true;
+      // Stamped by this code after a digest match: no need to read and hash the bytes again on every
+      // resumed save (that was the whole saved map, on the main thread, at each open).
+      if (hit.headers.get(VERIFIED_HEADER) === want) return true;
+      const type = hit.headers.get("content-type") || "";
+      const buf = await hit.arrayBuffer();
+      if (type.startsWith("image/") && (await sha256hex16(buf)) === want) {
+        await cache.put(url, new Response(buf, { headers: { "content-type": type, [VERIFIED_HEADER]: want } }));
+        return true;
+      }
       await cache.delete(url);
     }
     // First try the plain URL; if the bytes are stale (an older SW generation
@@ -243,14 +275,17 @@ export async function precacheTiles(
         ? crypto.randomUUID()
         : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
     for (const attempt of [url, `${url}?v=${want}&r=${nonce()}`]) {
-      const resp = await fetch(attempt, { cache: "no-cache", signal });
-      const type = resp.headers.get("content-type") || "";
-      // Only a real image may enter the cache — an SPA-fallback/error page that
-      // returns 200 text/html must count as a FAILURE, not a saved tile.
-      if (!resp.ok || !type.startsWith("image/")) return false;
-      const buf = await resp.arrayBuffer();
-      if ((await sha256hex16(buf)) !== want) continue; // stale bytes
-      await cache.put(url, new Response(buf, { headers: { "content-type": type } }));
+      const got = await timed(signal, async (s) => {
+        const resp = await fetch(attempt, { cache: "no-cache", signal: s });
+        const type = resp.headers.get("content-type") || "";
+        // Only a real image may enter the cache — an SPA-fallback/error page that
+        // returns 200 text/html must count as a FAILURE, not a saved tile.
+        if (!resp.ok || !type.startsWith("image/")) return null;
+        return { type, buf: await resp.arrayBuffer() };
+      });
+      if (!got) return false;
+      if ((await sha256hex16(got.buf)) !== want) continue; // stale bytes
+      await cache.put(url, new Response(got.buf, { headers: { "content-type": got.type, [VERIFIED_HEADER]: want } }));
       return true;
     }
     return false;
@@ -268,8 +303,8 @@ export async function precacheTiles(
         try {
           ok = await fetchInto(url);
         } catch (err) {
-          if ((err as Error).name === "AbortError") return;
-          ok = false;
+          if (signal?.aborted) return;
+          ok = false; // includes a tile that timed out: retried on the next pass
         }
         if (ok) {
           done++;
