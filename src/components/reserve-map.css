@@ -132,6 +132,15 @@
 }
 
 /* ---- POI teardrop pins (anchor: bottom) --------------------------------- */
+/* The tap target on a painted number circle: nothing to see until it is chosen. */
+.mk-num {
+  width: max(30px, var(--num, 30px));
+  height: max(30px, var(--num, 30px));
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 1; /* under the pins */
+}
+.mk-num.sel { box-shadow: 0 0 0 3px #c8932f, 0 0 0 5px #fff; }
 .mk-poi {
   cursor: pointer;
   text-align: center;

@@ -4,7 +4,7 @@ import coverLogo from "./assets/solio-logo.png";
 import { createGeoReference, pixelWorld, MAP_MARGIN, NAV_ENABLED } from "./data/reserve";
 import { insideReserveBuffered } from "./data/boundary";
 import { createRoadNetwork, NODE_PIXEL } from "./data/roadSource";
-import { POIS, poiWorld, type Poi } from "./data/pois";
+import { PLACES, POIS, poiWorld, type Poi } from "./data/pois";
 import { type Tour } from "./data/tours";
 import { CHECKLIST, CHECKLIST_IDS, matches, type ChecklistItem } from "./data/checklist";
 import { COLOURS, SIZES, type Colour, type Size } from "./data/birdTraits";
@@ -723,7 +723,9 @@ export default function App() {
   // The boundary notice persists (it's a standing safety state) until the guest
   // dismisses it or a new crossing replaces it — no auto-timeout.
 
-  const openPoi = openPoiId ? POIS.find((p) => p.id === openPoiId) ?? null : null;
+  const openPoi = openPoiId ? PLACES.find((p) => p.id === openPoiId) ?? null : null;
+  // Navigation knows POIS only; the other numbered places (a bridge, a plain) show their name and distance.
+  const openNav = navOn && !!openPoi && POIS.includes(openPoi);
 
   // Approximate drive distance for the open popup — a read-only A* query over
   // the same road graph navigation uses, with nav itself still OFF
@@ -735,7 +737,7 @@ export default function App() {
   // before. Off/far from the road network (>2 km) falls back to the direct
   // readout.
   const openPoiDriveM = useMemo(() => {
-    if (!openPoi || !user) return null;
+    if (!openPoi || !user || !openPoi.nodeId) return null;
     try {
       // All four safety rules (accuracy gate · edge projection · plausible-
       // candidate set · blocker clearance) live in lib/navOrigin — the SAME
@@ -1444,7 +1446,7 @@ export default function App() {
               <div className="poi-pop-note">{openPoi.blurb}</div>
               {/* Distance is always shown; the navigate/drive actions are held for
                   Phase 1 (NAV_ENABLED + runtime navAuth) — see reserve.ts. */}
-              {(user || navOn) && (
+              {(user || openNav) && (
                 <div className="poi-pop-actions">
                   {user && (
                     <span className="poi-pop-dist">
@@ -1453,7 +1455,7 @@ export default function App() {
                         : `${formatDistance(distanceMeters(user, poiWorld(openPoi)))} direct`}
                     </span>
                   )}
-                  {navOn &&
+                  {openNav &&
                     (destPoiId && destPoiId !== openPoi.id && !stops.includes(openPoi.id) ? (
                       <>
                         <button

@@ -23,7 +23,7 @@ import tilesMeta from "../assets/tiles-meta.json";
 import { SHOW_ROADS, SHOW_ROUTE, SHOW_POIS, SHOW_BOUNDARY, pixelWorld } from "../data/reserve";
 import { ROAD_GEOMS } from "../data/roadSource";
 import { RESERVE_BOUNDARY } from "../data/boundary";
-import { POIS, type Poi } from "../data/pois";
+import { PLACES, type Poi } from "../data/pois";
 import { type LatLng } from "../lib/geo";
 import type { Route } from "../lib/routing";
 
@@ -56,6 +56,9 @@ const POI_COLOR: Record<string, string> = {
   waterhole: "#4f8aa0",
   picnic: "#7a6a3d",
   toilet: "#5f6b73",
+  bridge: "#7a5230",
+  hide: "#3d7a5a",
+  plain: "#7d8c3a",
 };
 
 const POI_GLYPH: Record<string, string> = {
@@ -68,6 +71,9 @@ const POI_GLYPH: Record<string, string> = {
   waterhole: "≈",
   picnic: "⛺",
   toilet: "🚻",
+  bridge: "∩",
+  hide: "◉",
+  plain: "ψ",
 };
 
 // The georeferenced "true-north" poster (Callan's straightened illustration with the
@@ -275,7 +281,27 @@ export function ReserveMap(props: Props) {
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map || !SHOW_POIS) return;
-    for (const p of POIS) {
+    // The painted number circles (1 to 28) are tap targets too. They are painted on the map, so they grow with the
+    // zoom: --num is one circle's width on screen (about 320 m on the ground), kept in step below.
+    const c0 = pixelWorld(0, 0), c1 = pixelWorld(45, 0); // 45 poster pixels is about 320 m
+    const size = () => map.getContainer().style.setProperty("--num", `${Math.round(Math.abs(map.project(toDisplay(c1.lng, c1.lat)).x - map.project(toDisplay(c0.lng, c0.lat)).x))}px`);
+    size();
+    map.on("zoom", size);
+    for (const p of PLACES) {
+      if (!p.circle || poiMarkers.current.has("#" + p.id)) continue;
+      const el = document.createElement("div");
+      el.className = "mk-num";
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        propsRef.current.onSelectPoi(p);
+      });
+      const world = pixelWorld(p.circle.x, p.circle.y);
+      const marker = new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat(toDisplay(world.lng, world.lat)).addTo(map);
+      el.setAttribute("role", "button"); // after .addTo(), as for the pins below
+      el.setAttribute("aria-label", `${p.num}, ${p.name}`);
+      poiMarkers.current.set("#" + p.id, { marker, el });
+    }
+    for (const p of PLACES) {
       if (poiMarkers.current.has(p.id)) continue;
       const el = document.createElement("div");
       el.className = "mk-poi";
@@ -295,6 +321,7 @@ export function ReserveMap(props: Props) {
       el.setAttribute("aria-label", p.name);
       poiMarkers.current.set(p.id, { marker, el });
     }
+    return () => { map.off("zoom", size); };
   }, [ready]);
 
   // ---- User "you are here" marker ----------------------------------------
@@ -373,7 +400,7 @@ export function ReserveMap(props: Props) {
 
   // ---- Selection styling --------------------------------------------------
   useEffect(() => {
-    poiMarkers.current.forEach(({ el }, id) => el.classList.toggle("sel", id === props.selectedPoiId));
+    poiMarkers.current.forEach(({ el }, id) => el.classList.toggle("sel", id === props.selectedPoiId || id === "#" + props.selectedPoiId));
   }, [props.selectedPoiId, ready]);
 
   // ---- Layer visibility + base opacity (driven by the layers panel) -------
