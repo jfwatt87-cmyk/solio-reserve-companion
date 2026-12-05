@@ -24,4 +24,7 @@ solio-map-dist.zip
 # Regenerate locally via tools/gis/export_layers.sh; hash pinned in layers/MANIFEST.sha256
 tools/gis/layers/SolioMappingedited_GPXtoFeatures.geojson
 __pycache__/
+
+# proof of concept: local database and test PINs (this computer only)
+tools/poc/data/
 tools/birds/.progress.json

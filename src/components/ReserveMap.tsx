@@ -530,7 +530,7 @@ function boundaryFC(): GeoJSON.FeatureCollection {
 }
 
 /** SVG teardrop pin for a POI, coloured + glyphed by kind. */
-function poiPinSVG(kind: string): string {
+export function poiPinSVG(kind: string): string {
   const color = POI_COLOR[kind] ?? "#A6442E";
   const glyph = POI_GLYPH[kind] ?? "◉";
   return (

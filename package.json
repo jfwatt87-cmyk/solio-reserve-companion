@@ -13,7 +13,14 @@
     "postbuild": "node tools/gen-version.mjs",
     "test:roads": "python3 tools/roads/test_network_invariants.py && python3 tools/roads/test_decision_consistency.py && python3 tools/roads/build_water_crossings.py --check",
     "test:nav": "esbuild tools/nav/test_arrival.ts --bundle --platform=node --format=esm --log-level=warning | node --input-type=module",
-    "test:checklist": "esbuild tools/checklist/test_checklist.ts --bundle --platform=node --format=esm --log-level=warning | node --input-type=module"
+    "test:checklist": "esbuild tools/checklist/test_checklist.ts --bundle --platform=node --format=esm --log-level=warning | node --input-type=module",
+    "poc": "bash tools/poc/run.sh",
+    "poc:scenario": "esbuild tools/poc/scenario.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/poc/scenario.mjs && node node_modules/.cache/poc/scenario.mjs",
+    "poc:week": "esbuild tools/poc/week.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/poc/week.mjs && node --disable-warning=ExperimentalWarning node_modules/.cache/poc/week.mjs",
+    "test:poc": "bash tools/poc/test.sh",
+    "db:geo": "esbuild tools/db/make_geo_seed.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/db/make_geo_seed.mjs && node node_modules/.cache/db/make_geo_seed.mjs",
+    "test:db": "bash tools/db/test.sh",
+    "test:ops": "esbuild tools/ops/health-worker/test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/ops/health_test.mjs && node node_modules/.cache/ops/health_test.mjs && bash tools/ops/test_backup.sh"
   },
   "dependencies": {
     "@fontsource/fraunces": "^5.2.9",

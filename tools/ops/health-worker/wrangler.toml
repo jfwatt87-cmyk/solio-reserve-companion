@@ -1,0 +1,20 @@
+# Solio health check. NOT deployed yet. It belongs on Solio's Cloudflare account, on a Solio address.
+#   cd tools/ops/health-worker
+#   env -u CLOUDFLARE_API_TOKEN npx wrangler secret put SUPABASE_ANON_KEY
+#   env -u CLOUDFLARE_API_TOKEN npx wrangler secret put ALERT_URL
+#   env -u CLOUDFLARE_API_TOKEN npx wrangler deploy
+name = "solio-health"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+SUPABASE_URL = "https://REPLACE-ME.supabase.co"
+
+# Optional, so an alert is sent when something changes and not every 5 minutes:
+# [[kv_namespaces]]
+# binding = "STATE"
+# id = "REPLACE-ME"

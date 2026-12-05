@@ -10,7 +10,8 @@
 -- retention schedule. Verify with `get_advisors` after applying.
 -- =============================================================================
 
-create extension if not exists postgis;   -- geofence geometry / geography
+-- (4 Dec 2026: the PostGIS geofence that was here was never run. It is replaced by plain tables and
+--  arithmetic in 20261204121000_phase2_core.sql, so the project needs no PostGIS.)
 
 -- ---------------------------------------------------------------------------
 -- 1. positions: bounds + a server-clock receipt column
@@ -29,32 +30,6 @@ alter table public.positions
   add constraint positions_lat_range      check (lat between -90 and 90),
   add constraint positions_lng_range      check (lng between -180 and 180),
   add constraint positions_accuracy_nonneg check (accuracy_m is null or accuracy_m >= 0);
-
--- ---------------------------------------------------------------------------
--- 2. Geofence — guests are tracked only inside the reserve (+ modest buffer)
---    The boundary polygon is loaded later from Callan's GIS data. Until an
---    ACTIVE row exists the trigger is a no-op (documented gap in the backlog).
--- ---------------------------------------------------------------------------
-create table if not exists public.reserve_geofence (
-  id       uuid primary key default gen_random_uuid(),
-  name     text not null,
-  geom     geometry(MultiPolygon, 4326) not null,
-  buffer_m integer not null default 250,   -- D8: very modest
-  active   boolean not null default true,
-  created_at timestamptz not null default now()
-);
-alter table public.reserve_geofence enable row level security;
-
-create policy "geofence_staff_read"
-on public.reserve_geofence for select to authenticated
-using ( (select private.current_role()) in ('guide', 'ranger', 'manager') );
-
-create policy "geofence_manager_manage"
-on public.reserve_geofence for all to authenticated
-using      ( (select private.current_role()) = 'manager' )
-with check ( (select private.current_role()) = 'manager' );
-
-grant select, insert, update, delete on public.reserve_geofence to authenticated;
 
 -- ---------------------------------------------------------------------------
 -- 3. Position validation trigger — timestamp sanity, rate limit, geofence,
@@ -86,22 +61,6 @@ begin
       and p.inserted_at > now() - interval '1 second'
   ) then
     raise exception 'rate limit: position updates too frequent';
-  end if;
-
-  -- Geofence: if an active boundary is configured, the point must be inside it
-  -- (or within buffer_m outside). No active boundary => not yet enforced.
-  if exists (select 1 from public.reserve_geofence g where g.active) then
-    if not exists (
-      select 1 from public.reserve_geofence g
-      where g.active
-        and extensions.st_dwithin(
-              (g.geom)::extensions.geography,
-              (extensions.st_setsrid(extensions.st_makepoint(new.lng, new.lat), 4326))::extensions.geography,
-              g.buffer_m
-            )
-    ) then
-      raise exception 'position is outside the reserve geofence';
-    end if;
   end if;
 
   return new;
@@ -205,12 +164,14 @@ revoke all on function private.purge_old_positions(interval) from public, anon, 
 
 do $do$
 begin
-  if exists (select 1 from pg_extension where extname = 'pg_cron')
-     and not exists (select 1 from cron.job where jobname = 'purge-old-positions') then
-    perform cron.schedule(
-      'purge-old-positions', '0 3 * * *',
-      $cron$ select private.purge_old_positions(interval '14 days'); $cron$
-    );
+  -- nested, not "and": the whole condition is planned at once, and cron.job does not exist without pg_cron
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    if not exists (select 1 from cron.job where jobname = 'purge-old-positions') then
+      perform cron.schedule(
+        'purge-old-positions', '0 3 * * *',
+        $cron$ select private.purge_old_positions(interval '14 days'); $cron$
+      );
+    end if;
   end if;
 end
 $do$;
