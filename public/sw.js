@@ -20,7 +20,7 @@ const SHELL_CACHE = "solio-shell-v15";
 const TILE_CACHE = "solio-tiles-v9";
 const TILE_PREFIX = "solio-tiles-";
 // Bird photos and calls (public/birds/). Kept across releases; bump only when those files change.
-const BIRD_CACHE = "solio-birds-v1";
+const BIRD_CACHE = "solio-birds-v2";
 
 const SHELL_ASSETS = [
   "./", // also stored as ./index.html below

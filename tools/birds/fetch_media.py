@@ -5,6 +5,7 @@
     python3 tools/birds/fetch_media.py --dry      # resolve only: print what each name matched
     python3 tools/birds/fetch_media.py --search-calls   # also search Commons for calls (slow, throttled)
     python3 tools/birds/fetch_media.py --test-nc        # testing only: fill gaps with non-commercial calls
+    python3 tools/birds/fetch_media.py --redo-photos    # save the tall and square photos again, whole
 
 Each printed name -> its English Wikipedia article -> the Wikidata species -> a Commons photo and sound.
 Only freely reusable files are taken (CC BY, CC BY-SA, CC0, public domain; never NC or ND), and the
@@ -28,6 +29,7 @@ XC_KEY = KEY_FILE.read_text().strip() if KEY_FILE.exists() else ""
 PROGRESS = ROOT / "tools" / "birds" / ".progress.json"
 SURVEY = ROOT / "tools" / "birds" / "xeno_canto_survey.tsv"
 DRY = "--dry" in sys.argv
+REDO_PHOTOS = "--redo-photos" in sys.argv
 # Fill the gaps with non-commercial (CC BY-NC-SA) recordings so the feature can be tried with a full set.
 # FOR TESTING ONLY: tools/deploy-prod.sh refuses to release while any of these are in birdMedia.json.
 TEST_NC = "--test-nc" in sys.argv
@@ -170,7 +172,7 @@ def commons_info(files):
     for group in chunks(files, 40):
         q = get("https://commons.wikimedia.org/w/api.php", {
             "action": "query", "format": "json", "titles": "|".join("File:" + f for f in group),
-            "prop": "imageinfo", "iiprop": "url|extmetadata|mime", "iiurlwidth": 500})["query"]
+            "prop": "imageinfo", "iiprop": "url|extmetadata|mime|size", "iiurlwidth": 500})["query"]
         back = {m["to"]: m["from"] for m in q.get("normalized", [])}
         for p in q.get("pages", {}).values():
             ii = (p.get("imageinfo") or [None])[0]
@@ -180,6 +182,7 @@ def commons_info(files):
             by = re.sub(r"<[^>]+>", "", html.unescape(em.get("Artist", {}).get("value", ""))).strip()
             name = back.get(p["title"], p["title"])[5:]
             out[name] = {"url": ii["url"], "thumb": ii.get("thumburl"), "mime": ii.get("mime", ""),
+                         "shape": ii.get("width", 4) / (ii.get("height") or 3),  # width over height
                          "licence": em.get("LicenseShortName", {}).get("value", ""),
                          "by": tidy_by(by, name), "page": ii.get("descriptionurl", "")}
     return out
@@ -236,11 +239,22 @@ def xeno_canto(sci):
             "page": "https:" + r["url"] if r["url"].startswith("//") else r["url"]}, note
 
 
+WIDE = 1.25  # width over height; a photo narrower than this is shown whole
+
+
 def save_photo(info, dest):
-    from PIL import Image, ImageOps
+    from PIL import Image, ImageFilter, ImageOps
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(get(info["thumb"], raw=True)))).convert("RGB")
-    # 4:3 card; tall photos are cut from nearer the top, where the head usually is.
-    im = ImageOps.fit(im, (360, 270), Image.LANCZOS, centering=(0.5, 0.35))
+    card = (360, 270)  # 4:3
+    if im.width / im.height >= WIDE:
+        im = ImageOps.fit(im, card, Image.LANCZOS, centering=(0.5, 0.35))  # trimmed a little at the sides
+    else:
+        # Tall or square: cutting it to the card took the bird's head off (5 Dec 2026). The whole photo goes
+        # in the middle, over a blurred copy of itself so the card has no blank bars.
+        back = ImageOps.fit(im, card, Image.LANCZOS).filter(ImageFilter.GaussianBlur(16)).point(lambda v: v * 0.82)
+        whole = ImageOps.contain(im, card, Image.LANCZOS)
+        back.paste(whole, ((card[0] - whole.width) // 2, (card[1] - whole.height) // 2))
+        im = back
     im.save(dest, "JPEG", quality=68, optimize=True, progressive=True)
 
 
@@ -301,7 +315,29 @@ def save_clip(info, dest):
     return True
 
 
+def redo_photos():
+    """Same photos, same credits: download the tall and square ones again from the Commons file named in
+    birdMedia.json and save them whole. Wide photos are left alone."""
+    meta = json.loads(META.read_text(encoding="utf-8"))
+    files = {k: urllib.parse.unquote(m["photo"]["src"].split("/wiki/File:", 1)[1]) for k, m in meta.items() if m.get("photo")}
+    info = commons_info(set(files.values()))
+    files = {k: f for k, f in files.items() if info[f]["shape"] < WIDE}
+    failed = []
+    for i, (key, f) in enumerate(sorted(files.items()), 1):
+        try:
+            save_photo(info[f], OUT / f"{key}.jpg")
+            time.sleep(2.5)  # Wikimedia's file server throttles bursts hard
+        except Exception as e:
+            failed.append(key)
+            print(f"  photo failed for {key}: {e}")
+        if i % 20 == 0:
+            print(f"{i}/{len(files)}", flush=True)
+    print(f"{len(files) - len(failed)} tall or square photos saved again whole; failed: {', '.join(failed) or 'none'}")
+
+
 def main():
+    if REDO_PHOTOS:
+        return redo_photos()
     names = sheet_names()
     wp = wikipedia(names)
     wd = wikidata({q for _, q, _ in wp.values() if q}, {wp[n][1] for n in TITLE if n in wp})

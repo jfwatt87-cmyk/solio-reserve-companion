@@ -2106,8 +2106,8 @@ function BirdsTab(props: { online: boolean; save: BirdSave | null }) {
       <details className="bird-credits">
         <summary>Photo and sound credits</summary>
         <p>
-          Photos are from Wikimedia Commons, cropped to fit. Calls are from xeno-canto, shortened and evened in
-          volume. Each belongs to the person named and is shared under the licence shown; these cropped and
+          Photos are from Wikimedia Commons, cropped or resized to fit. Calls are from xeno-canto, shortened and evened in
+          volume. Each belongs to the person named and is shared under the licence shown; these fitted and
           shortened versions are offered under the same licences.
         </p>
         <ul>
