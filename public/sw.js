@@ -19,6 +19,8 @@
 const SHELL_CACHE = "solio-shell-v14";
 const TILE_CACHE = "solio-tiles-v8";
 const TILE_PREFIX = "solio-tiles-";
+// Bird photos and calls (public/birds/). Kept across releases; bump only when those files change.
+const BIRD_CACHE = "solio-birds-v1";
 
 const SHELL_ASSETS = [
   "./", // also stored as ./index.html below
@@ -62,7 +64,7 @@ self.addEventListener("activate", (e) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => k !== SHELL_CACHE && !k.startsWith(TILE_PREFIX))
+            .filter((k) => k !== SHELL_CACHE && k !== BIRD_CACHE && !k.startsWith(TILE_PREFIX))
             .map((k) => caches.delete(k)),
         ),
       )
@@ -152,6 +154,39 @@ self.addEventListener("fetch", (e) => {
                 }),
             ),
         ),
+    );
+    return;
+  }
+
+  // Bird photos and calls: the saved copy first, else the network, keeping what arrives. Never keep an HTML
+  // error page as a photo. Safari asks for sound in byte ranges and refuses a whole-file answer, so a saved
+  // clip is cut down to the range asked for; without that the calls are silent offline on iPhones.
+  if (url.pathname.includes("/birds/")) {
+    e.respondWith(
+      (async () => {
+        const cache = await caches.open(BIRD_CACHE);
+        let full = await cache.match(url.href);
+        if (!full) {
+          full = await fetch(url.href);
+          const type = full.headers.get("content-type") || "";
+          if (!full.ok || !(type.startsWith("image/") || type.startsWith("audio/"))) return full;
+          await cache.put(url.href, full.clone());
+        }
+        if (!req.headers.has("range")) return full;
+        const bytes = await full.arrayBuffer();
+        const asked = /bytes=(\d+)-(\d*)/.exec(req.headers.get("range")) || [];
+        const start = Math.min(Number(asked[1] || 0), bytes.byteLength - 1);
+        const end = Math.min(asked[2] ? Number(asked[2]) : bytes.byteLength - 1, bytes.byteLength - 1);
+        return new Response(bytes.slice(start, end + 1), {
+          status: 206,
+          headers: {
+            "Content-Type": full.headers.get("content-type") || "audio/mpeg",
+            "Content-Range": `bytes ${start}-${end}/${bytes.byteLength}`,
+            "Content-Length": String(end - start + 1),
+            "Accept-Ranges": "bytes",
+          },
+        });
+      })(),
     );
     return;
   }

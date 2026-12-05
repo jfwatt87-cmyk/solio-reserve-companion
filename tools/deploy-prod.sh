@@ -32,6 +32,16 @@ npm run test:roads
 echo "deploy:prod: navigation progress + arrival tests…"
 npm run test:nav
 
+echo "deploy:prod: bird checklist tests…"
+npm run test:checklist
+
+# Some bird calls were added for testing under "non-commercial" licences (fetch_media.py --test-nc).
+# They must not reach guests until Solio has agreed the licence position or they are replaced.
+if grep -q '"licence": "CC BY-NC' src/data/birdMedia.json; then
+  echo "deploy:prod: STOP. birdMedia.json holds non-commercial test recordings ($(grep -c '"licence": "CC BY-NC' src/data/birdMedia.json)). Remove or replace them first." >&2
+  exit 1
+fi
+
 echo "deploy:prod: building clean main ($(git rev-parse --short HEAD))…"
 npm run build
 

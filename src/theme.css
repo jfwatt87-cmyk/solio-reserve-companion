@@ -178,6 +178,10 @@ body {
 /* Full-screen map: the map takes the whole stage, the panel is hidden. */
 .layout.map-full .map-pane { flex: 1 1 auto; }
 .layout.map-full .panel { display: none; }
+/* Birds tab: the panel covers the map. The map keeps its size (no resize, no redraw) and is only hidden. */
+.layout { position: relative; }
+.layout.list-full .map-pane { visibility: hidden; }
+.layout.list-full .panel { position: absolute; inset: 0; border-top: 0; }
 
 /* ------------------------------------------------------------------- Map */
 .map-wrap { position: absolute; inset: 0; overflow: hidden; contain: strict; }
@@ -288,10 +292,6 @@ body {
 .card-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
 .card-sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
 .card-sub.mono { font-variant-numeric: tabular-nums; color: var(--brown); margin-top: 4px; }
-.card.coming-soon { flex-direction: column; align-items: flex-start; gap: 8px; cursor: default; text-align: left; padding: 18px; }
-.card.coming-soon:hover { border-color: var(--line); }
-.card.coming-soon:active { transform: none; }
-.coming-soon-tag { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ochre); background: rgba(200, 147, 47, 0.12); border: 1px solid rgba(200, 147, 47, 0.3); border-radius: 999px; padding: 3px 10px; }
 .card-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: 0 0 auto; }
 .dist { font-weight: 700; color: var(--green); font-variant-numeric: tabular-nums; }
 .tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; background: var(--bone-2); color: var(--brown); padding: 2px 7px; border-radius: 999px; font-weight: 700; }
@@ -536,6 +536,49 @@ body {
 .tour-card-row:hover { border-color: var(--line); }
 .tour-card-row.sel { border-color: var(--ochre); box-shadow: 0 0 0 2px rgba(200, 147, 47, 0.25); }
 .tour-row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+/* Bird checklist */
+.chk-search { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; /* 16px stops iOS zooming the page on focus */ padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); }
+.chk-bar { display: flex; align-items: center; justify-content: space-between; }
+.chk-bar .btn.on { background: var(--green); color: var(--bone); }
+.chk-group { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.chk-group summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 12px; cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--green); }
+.chk-count { font-family: var(--ui); font-weight: 400; font-size: 13px; color: var(--brown); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bird-pick { display: flex; flex-direction: column; gap: 8px; }
+.bird-q { font-weight: 700; font-size: 13px; color: var(--brown); margin: 2px 2px 0; }
+.bird-fold > summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; }
+.bird-fold > summary::-webkit-details-marker { display: none; }
+.bird-fold > summary::after { content: "+"; font-size: 20px; line-height: 1; }
+.bird-fold[open] > summary::after { content: "–"; }
+.bird-picked { flex: 1; text-align: right; font-weight: 400; }
+.bird-picked::first-letter { text-transform: uppercase; }
+.bird-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bird-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.bird-chip small { font-weight: 400; color: var(--muted); }
+.bird-chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--bone); }
+.bird-chip[aria-pressed="true"] small { color: var(--bone); }
+.bird-dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line); flex: 0 0 auto; }
+.bird-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.chk-group .bird-grid { padding: 0 8px 8px; }
+.bird-card { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.bird-card.seen { outline: 2px solid var(--green); outline-offset: -2px; }
+.bird-card label { display: block; cursor: pointer; }
+.bird-card img, .bird-nophoto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--bone-2); }
+.bird-nophoto { display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+.bird-cap { display: flex; align-items: flex-start; gap: 8px; padding: 8px; min-height: 44px; }
+.bird-cap input { width: 22px; height: 22px; margin: 0; flex: 0 0 auto; accent-color: var(--green); }
+.bird-name { font-size: 13.5px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.bird-sci { display: block; font-weight: 400; font-style: italic; font-size: 11.5px; color: var(--muted); }
+.bird-play { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--green); color: var(--bone); font-size: 15px; cursor: pointer; display: grid; place-items: center; }
+.bird-by { margin: 0; padding: 0 8px 8px; font-size: 11px; line-height: 1.3; color: var(--muted); overflow-wrap: anywhere; }
+.bird-by span { display: block; }
+.bird-credits { font-size: 12px; color: var(--muted); margin: 0 2px; }
+.bird-credits summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.bird-credits ul { margin: 6px 0 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+.bird-credits a { color: inherit; overflow-wrap: anywhere; }
+.chk-row { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 12px; border-top: 1px solid var(--line); font-size: 15px; cursor: pointer; }
+.chk-row input { width: 22px; height: 22px; margin: 0; flex: 0 0 auto; accent-color: var(--green); }
+.chk-row:has(input:checked) { font-weight: 700; }
+
 .tour-stops { list-style: none; margin: 10px 0 12px; padding: 0; display: flex; flex-direction: column; gap: 5px; }
 .tour-stops li {
   position: relative; padding-left: 20px; font-size: 13px; color: var(--brown);

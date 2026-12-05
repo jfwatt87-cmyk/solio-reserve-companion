@@ -6,6 +6,8 @@ cd "$(dirname "$0")/../.."
 
 npm run test:roads
 npm run test:nav
+npm run test:checklist
+python3 tools/birds/verify_media.py  # every bird has a photo; calls are whole and credited
 npm run build
 
 # Keep the test copy out of search engines, and never let a phone hold on to an old shell.

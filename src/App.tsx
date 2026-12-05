@@ -5,7 +5,11 @@ import { createGeoReference, pixelWorld, MAP_MARGIN, NAV_ENABLED } from "./data/
 import { insideReserveBuffered } from "./data/boundary";
 import { createRoadNetwork, NODE_PIXEL } from "./data/roadSource";
 import { POIS, poiWorld, type Poi } from "./data/pois";
-import { TOURS, type Tour } from "./data/tours";
+import { type Tour } from "./data/tours";
+import { CHECKLIST, CHECKLIST_IDS, matches, type ChecklistItem } from "./data/checklist";
+import { COLOURS, SIZES, type Colour, type Size } from "./data/birdTraits";
+import birdMedia from "./data/birdMedia.json";
+import { loadSeen, saveSeen, seenStorage } from "./lib/seenLog";
 import {
   distanceMeters,
   destinationPoint,
@@ -28,7 +32,7 @@ import { precacheTiles, tilesAlreadyCached, verifyTilesCached, invalidateTileCac
 import { navAuthCached, refreshNavAuth } from "./lib/navAuth";
 import { detectInApp, type InAppInfo } from "./lib/inapp";
 
-type Tab = "explore" | "drives" | "about";
+type Tab = "explore" | "birds" | "about";
 type Source = "sim" | "gps";
 // A guest-friendly rendering of a GeolocationPositionError: a short headline plus
 // (for permission-denied) the exact per-OS steps to switch location back on.
@@ -107,7 +111,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>(() => {
     if (typeof window === "undefined") return "explore";
     const t = new URLSearchParams(window.location.search).get("tab");
-    return t === "drives" || t === "about" ? t : "explore";
+    return t === "birds" || t === "about" ? t : "explore";
   });
   const [source, setSource] = useState<Source>(IS_DEMO ? "sim" : "gps");
   // Start with the camera NOT chasing the demo dot, so the map is immediately
@@ -454,6 +458,13 @@ export default function App() {
     const t = setTimeout(() => setJustSaved(false), 3000);
     return () => clearTimeout(t);
   }, [precache.state]);
+
+  // Bird photos and calls are saved after the map, never alongside it: on a weak signal the map comes first.
+  const [birdSave, setBirdSave] = useState<BirdSave | null>(null);
+  useEffect(() => {
+    if (precache.state !== "saved" || !online || !swControlled) return;
+    return saveBirdMediaForOffline(setBirdSave);
+  }, [precache.state, online, swControlled]);
 
   // Reveal the app as soon as the map is interactive. The offline save carries on behind it, with its own
   // progress bar and status chip. Holding the splash for the save cost up to 30 s on every open over a weak
@@ -1113,14 +1124,6 @@ export default function App() {
       setPlaying(true);
     }
   }
-  function startTour(t: Tour) {
-    if (!navOn) return; // tours drive the nav/sim engine — held with navigation
-    if (!user) { setToast("Waiting for your location…"); return; }
-    setStops([]); // a tour is its own itinerary — drop any custom waypoints
-    setTour(t);
-    setTab("drives");
-    driveToStop(t, 0);
-  }
   function nextTourStop() {
     if (!tour) return;
     const next = tourStop + 1;
@@ -1159,7 +1162,6 @@ export default function App() {
         <ul className="pitch-points">
           <li><span>◎</span><div><b>You-are-here</b><br />on Solio's own map, even offline.</div></li>
           <li><span>↱</span><div><b>Guided navigation</b><br />turn-by-turn along the reserve roads.</div></li>
-          <li><span>◈</span><div><b>Self-guided drives</b><br />guided reserve tours — coming soon.</div></li>
         </ul>
         <div className="pitch-foot">Solio Game Reserve · the reserve's own map, in your pocket</div>
       </aside>
@@ -1253,7 +1255,8 @@ export default function App() {
             </div>
           </header>
 
-          <main className={`layout${mapFull ? " map-full" : ""}`}>
+          {/* The bird list needs no map, so its list takes the whole screen. */}
+          <main className={`layout${mapFull ? " map-full" : tab === "birds" ? " list-full" : ""}`}>
             <section className="map-pane">
           <ReserveMap
             user={user}
@@ -1484,12 +1487,12 @@ export default function App() {
         <aside className="panel">
           <nav className="tabs">
             <button className={tab === "explore" ? "active" : ""} onClick={() => setTab("explore")}>Explore</button>
-            <button className={tab === "drives" ? "active" : ""} onClick={() => setTab("drives")}>Drives</button>
+            <button className={tab === "birds" ? "active" : ""} onClick={() => setTab("birds")}>Birds</button>
             <button className={tab === "about" ? "active" : ""} onClick={() => setTab("about")}>About</button>
           </nav>
 
           {/* Location source + status (only where the live map matters) */}
-          {(tab === "explore" || tab === "drives") && (
+          {tab === "explore" && (
             IS_DEMO ? (
               <div className="status-row">
                 <div className="seg">
@@ -1540,7 +1543,8 @@ export default function App() {
               )
             )
           )}
-          {gpsError && (
+          {/* Not on the Birds tab: it needs no location, and the steps would push the list off the screen. */}
+          {gpsError && tab !== "birds" && (
             <div className="gps-error">
               <div className="gps-error-title">⚠ {gpsError.title}</div>
               <div className="gps-error-detail">{gpsError.detail}</div>
@@ -1563,17 +1567,7 @@ export default function App() {
                 onNavigate={navigateTo}
               />
             )}
-            {tab === "drives" && (
-              // Shows "Coming soon" while TOURS is empty. Real, Solio-authored
-              // rhino-safe drives drop into TOURS later as a pure data swap.
-              <DrivesTab
-                tours={TOURS}
-                activeTourId={tour?.id ?? null}
-                tourStop={tourStop}
-                onStart={startTour}
-                onEnd={endTour}
-              />
-            )}
+            {tab === "birds" && <BirdsTab online={online} save={birdSave} />}
             {tab === "about" && <AboutTab cpCount={4} />}
           </div>
         </aside>
@@ -1863,64 +1857,273 @@ function ExploreTab(props: {
   );
 }
 
-/* ------------------------------------------------------------------ Drives */
+/* ------------------------------------------------------------------ Birds */
 
-function DrivesTab(props: {
-  tours: Tour[];
-  activeTourId: string | null;
-  tourStop: number;
-  onStart: (t: Tour) => void;
-  onEnd: () => void;
-}) {
-  if (props.tours.length === 0) return <DrivesComingSoon />;
+type BirdCredit = { by: string; licence: string; src: string };
+// Where a photo or call came from. xeno-canto asks for the recording's catalogue number (XC…) to be quoted.
+const birdSource = (src: string) =>
+  src.includes("xeno-canto.org") ? `xeno-canto XC${src.split("/").pop()}` : "Wikimedia Commons";
+// The licences ask for a link to their own text.
+const licenceUrl = (l: string) =>
+  l === "CC0"
+    ? "https://creativecommons.org/publicdomain/zero/1.0/"
+    : l.startsWith("CC ")
+      ? `https://creativecommons.org/licenses/${l.split(" ")[1].toLowerCase()}/${l.split(" ")[2]}/`
+      : null;
+const creditLine = (what: string, c: BirdCredit) => {
+  const lic = licenceUrl(c.licence);
   return (
-    <div className="list">
-      <p className="hint">
-        Curated self-guided game drives along the reserve tracks. Start one and
-        the app guides you stop to stop, with commentary on what to look for.
-      </p>
-      {props.tours.map((t) => {
-        const active = props.activeTourId === t.id;
-        return (
-          <div key={t.id} className={`card tour-card-row ${active ? "sel" : ""}`}>
-            <div className="tour-row-head">
-              <div className="card-title">{t.name}</div>
-              <span className={`tag diff-${t.difficulty === "4x4" ? "rough" : t.difficulty.toLowerCase()}`}>{t.difficulty}</span>
-            </div>
-            <div className="card-sub">{t.summary}</div>
-            <div className="card-sub mono">~{t.durationMin} min · {t.stops.length} stops · {t.bestTime}</div>
-            <ol className="tour-stops">
-              {t.stops.map((s, i) => (
-                <li key={i} className={active && i < props.tourStop ? "done" : active && i === props.tourStop ? "current" : ""}>
-                  {s.title}
-                </li>
-              ))}
-            </ol>
-            {active ? (
-              <button className="btn btn-ghost-dark sm block" onClick={props.onEnd}>End tour</button>
-            ) : (
-              <button className="btn btn-accent sm block" onClick={() => props.onStart(t)}>▶ Start drive</button>
-            )}
-          </div>
-        );
-      })}
-    </div>
+    <>
+      {what} by {c.by}, <a href={c.src} target="_blank" rel="noreferrer">{birdSource(c.src)}</a>,{" "}
+      {lic ? <a href={lic} target="_blank" rel="noreferrer">{c.licence}</a> : c.licence}
+    </>
   );
+};
+const BIRD_MEDIA = birdMedia as Record<string, { sci: string | null; photo: BirdCredit | null; audio: BirdCredit | null }>;
+const BIRDS = CHECKLIST.flatMap((g) => g.items);
+// Short chip labels for Solio's 13 groups, in the sheet's order.
+const KINDS = [
+  "Ostrich, crane, bustard", "Waterbird", "Bird of prey", "Gamebird", "Wader", "Dove or parrot",
+  "Owl, cuckoo, nightjar", "Kingfisher, bee-eater, hornbill", "Swallow or lark", "Thrush, chat, warbler",
+  "Flycatcher or sunbird", "Shrike, starling, crow", "Weaver or finch",
+];
+const birdFile = (id: string, ext: "jpg" | "mp3") => `${import.meta.env.BASE_URL}birds/${id}.${ext}`;
+const SWATCH: Record<Colour, string> = {
+  black: "#1d1d1b", white: "#ffffff", grey: "#8e9399", brown: "#7a5230", red: "#c0392b",
+  orange: "#d9772b", yellow: "#e6b800", green: "#4f8a3c", blue: "#2f6fb5",
+};
+
+type BirdSave = { done: number; total: number };
+
+// Fetch every bird photo and call once, so the service worker keeps them (in their own cache, which a new
+// release leaves alone) for use with no signal. A file counts only if it arrived, so "saved" is never claimed
+// over a gap. Files already kept answer from the phone, so running this again costs almost nothing.
+function saveBirdMediaForOffline(report: (s: BirdSave) => void) {
+  const urls = BIRDS.flatMap((b) => {
+    const m = BIRD_MEDIA[b.id];
+    return [m?.photo && birdFile(b.id, "jpg"), m?.audio && birdFile(b.id, "mp3")].filter((u): u is string => !!u);
+  });
+  let stop = false;
+  (async () => {
+    let done = 0;
+    for (const url of urls) {
+      if (stop) return;
+      const ok = await fetch(url).then((r) => r.ok && !(r.headers.get("content-type") || "").includes("html"), () => false);
+      if (ok) done++;
+      if (!stop) report({ done, total: urls.length });
+    }
+  })();
+  return () => { stop = true; };
 }
 
-/* Placeholder for the guest build until Solio's own guides author the drives. */
-function DrivesComingSoon() {
+function BirdsTab(props: { online: boolean; save: BirdSave | null }) {
+  const store = useMemo(() => seenStorage(), []);
+  const [seen, setSeen] = useState(() => loadSeen(store, CHECKLIST_IDS));
+  const [saved, setSaved] = useState(store !== null);
+  const [query, setQuery] = useState("");
+  const [size, setSize] = useState<Size | null>(null);
+  const [colours, setColours] = useState<Colour[]>([]);
+  const [kind, setKind] = useState<number | null>(null);
+  const [onlySeen, setOnlySeen] = useState(false);
+  // The list as it was before "Clear my list", so one tap puts it back.
+  const [cleared, setCleared] = useState<Set<string> | null>(null);
+  // One player for the whole tab, so starting a call stops the one before.
+  const player = useRef<HTMLAudioElement | null>(null);
+  const [playing, setPlaying] = useState<string | null>(null);
+
+  useEffect(() => () => player.current?.pause(), []);
+
+  function commit(next: Set<string>) {
+    setSeen(next);
+    setSaved(saveSeen(store, next));
+  }
+  function toggle(id: string) {
+    const next = new Set(seen);
+    if (!next.delete(id)) next.add(id);
+    setCleared(null);
+    commit(next);
+  }
+  function play(id: string) {
+    const a = (player.current ??= new Audio());
+    a.pause();
+    if (playing === id) { setPlaying(null); return; }
+    a.onended = a.onerror = () => setPlaying(null);
+    a.src = birdFile(id, "mp3");
+    setPlaying(id);
+    a.play().catch(() => setPlaying(null));
+  }
+
+  const picking = size !== null || colours.length > 0 || kind !== null;
+  const filtering = picking || onlySeen || query.trim() !== "";
+  const shown = (b: ChecklistItem) =>
+    (!onlySeen || seen.has(b.id)) &&
+    (!size || b.size === size) &&
+    colours.every((c) => b.colours.includes(c)) &&
+    matches(b, query);
+  const found = filtering ? (kind === null ? BIRDS : CHECKLIST[kind].items).filter(shown) : [];
+
+  const card = (b: ChecklistItem) => {
+    const m = BIRD_MEDIA[b.id];
+    return (
+      <div className={`bird-card${seen.has(b.id) ? " seen" : ""}`} key={b.id}>
+        <label>
+          {m?.photo ? (
+            <img src={birdFile(b.id, "jpg")} alt="" loading="lazy" width={360} height={270} />
+          ) : (
+            <span className="bird-nophoto">No photo yet</span>
+          )}
+          <span className="bird-cap">
+            <input type="checkbox" checked={seen.has(b.id)} onChange={() => toggle(b.id)} />
+            <span className="bird-name">
+              {b.name}
+              {m?.sci && <span className="bird-sci">{m.sci}</span>}
+            </span>
+          </span>
+        </label>
+        {m?.audio && (
+          <button className="bird-play" onClick={() => play(b.id)} aria-label={`${playing === b.id ? "Stop" : "Play"} the call of the ${b.name}`}>
+            {playing === b.id ? "■" : "▶"}
+          </button>
+        )}
+        {(m?.photo || m?.audio) && (
+          <p className="bird-by">
+            {m.photo && <span>Photo: {m.photo.by}, {birdSource(m.photo.src)}, {m.photo.licence}</span>}
+            {m.audio && <span>Call: {m.audio.by}, {birdSource(m.audio.src)}, {m.audio.licence}</span>}
+          </p>
+        )}
+      </div>
+    );
+  };
+
   return (
     <div className="list">
-      <div className="card coming-soon">
-        <div className="coming-soon-tag">Coming soon</div>
-        <div className="card-title">Self-guided game drives</div>
-        <div className="card-sub">
-          Curated drives along the reserve tracks, with commentary from Solio's
-          guides on what to look for and where. We're putting these together with
-          the team — check back soon.
+      <div className="bird-pick">
+        <details className="bird-fold" open>
+          <summary className="bird-q"><span>How big was it?</span><span className="bird-picked">{size ? SIZES.find((x) => x.id === size)?.label : ""}</span></summary>
+        <div className="bird-chips">
+          {SIZES.map((s) => (
+            <button key={s.id} className="bird-chip" aria-pressed={size === s.id} onClick={() => setSize(size === s.id ? null : s.id)}>
+              {s.label} <small>{s.like}</small>
+            </button>
+          ))}
+        </div>
+        </details>
+        <details className="bird-fold" open>
+          <summary className="bird-q"><span>Which colours?</span><span className="bird-picked">{colours.join(", ")}</span></summary>
+        <div className="bird-chips">
+          {COLOURS.map((c) => (
+            <button
+              key={c}
+              className="bird-chip"
+              aria-pressed={colours.includes(c)}
+              onClick={() => setColours(colours.includes(c) ? colours.filter((x) => x !== c) : colours.concat(c))}
+            >
+              <i className="bird-dot" style={{ background: SWATCH[c] }} />
+              {c[0].toUpperCase() + c.slice(1)}
+            </button>
+          ))}
+        </div>
+        </details>
+        <details className="bird-fold">
+          <summary className="bird-q"><span>What kind of bird?</span><span className="bird-picked">{kind !== null ? KINDS[kind] : ""}</span></summary>
+        <div className="bird-chips">
+          {KINDS.map((k, i) => (
+            <button key={k} className="bird-chip" aria-pressed={kind === i} onClick={() => setKind(kind === i ? null : i)}>
+              {k}
+            </button>
+          ))}
+        </div>
+        </details>
+        <input
+          className="chk-search"
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Or search by name"
+          aria-label="Search birds by name"
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+        />
+        <div className="chk-bar">
+          <span className="card-sub mono" role="status">
+            {filtering ? `${found.length} ${found.length === 1 ? "bird" : "birds"} · ` : ""}{seen.size} seen
+          </span>
+          <span className="bird-chips">
+            {picking && <button className="btn sm" onClick={() => { setSize(null); setColours([]); setKind(null); }}>Start again</button>}
+            <button className={`btn sm${onlySeen ? " on" : ""}`} aria-pressed={onlySeen} onClick={() => setOnlySeen((v) => !v)}>
+              {onlySeen ? "Show all" : "Show my list"}
+            </button>
+          </span>
         </div>
       </div>
+      {!saved && (
+        <p className="hint">
+          Your ticks can't be saved on this phone (private browsing?). They will reset when you close the page.
+        </p>
+      )}
+      {props.save && props.save.done === props.save.total ? (
+        <p className="hint">✓ Photos and calls saved. They work with no signal.</p>
+      ) : props.save && props.online ? (
+        <p className="hint" role="status">
+          Saving photos and calls for use with no signal: {props.save.done} of {props.save.total}
+        </p>
+      ) : !props.online ? (
+        <p className="hint">You're offline and not every photo and call is saved on this phone, so some may not show.</p>
+      ) : null}
+      {filtering && found.length === 0 && (
+        <p className="hint">
+          {onlySeen && !picking && query.trim() === ""
+            ? "Nothing ticked yet. Tick a bird when you spot it."
+            : "No bird on Solio's list fits that. Try one colour fewer, or another size."}
+        </p>
+      )}
+      {filtering ? (
+        <div className="bird-grid">{found.map(card)}</div>
+      ) : (
+        CHECKLIST.map((g) => (
+          <details className="chk-group" key={g.title}>
+            <summary>
+              <span>{g.title}</span>
+              <span className="chk-count">{g.items.filter((i) => seen.has(i.id)).length} of {g.items.length}</span>
+            </summary>
+            <div className="bird-grid">{g.items.map(card)}</div>
+          </details>
+        ))
+      )}
+      {seen.size > 0 && (
+        <button className="btn sm" onClick={() => { setCleared(seen); commit(new Set()); }}>Clear my list</button>
+      )}
+      {cleared && (
+        <button className="btn sm" onClick={() => { commit(cleared); setCleared(null); }}>
+          Undo: put back {cleared.size} {cleared.size === 1 ? "tick" : "ticks"}
+        </button>
+      )}
+      <p className="hint">
+        Solio's own bird list. Names follow Stevenson &amp; Fanshawe, Birds of East Africa (2024). Your list stays
+        on this phone.
+      </p>
+      <details className="bird-credits">
+        <summary>Photo and sound credits</summary>
+        <p>
+          Photos are from Wikimedia Commons, cropped to fit. Calls are from xeno-canto, shortened and evened in
+          volume. Each belongs to the person named and is shared under the licence shown; these cropped and
+          shortened versions are offered under the same licences.
+        </p>
+        <ul>
+          {BIRDS.filter((b) => BIRD_MEDIA[b.id]?.photo || BIRD_MEDIA[b.id]?.audio).map((b) => {
+            const m = BIRD_MEDIA[b.id];
+            return (
+              <li key={b.id}>
+                {b.name}:{" "}
+                {m.photo && creditLine("photo", m.photo)}
+                {m.photo && m.audio && "; "}
+                {m.audio && creditLine("call", m.audio)}
+              </li>
+            );
+          })}
+        </ul>
+      </details>
     </div>
   );
 }
@@ -1949,7 +2152,7 @@ function AboutTab(props: { cpCount: number }) {
       <ul>
         <li><b>You-are-here</b> on Solio's real map, online or offline.</li>
         <li><b>Navigation &amp; points of interest</b> — turn-by-turn along the reserve's drawn roads.</li>
-        <li><b>Self-guided drives</b> — guided reserve tours, coming soon.</li>
+        <li><b>Bird checklist</b>: tick off the birds you spot, from Solio's own list.</li>
       </ul>
       <h3 className="danger">Rhino safety by design</h3>
       <p>

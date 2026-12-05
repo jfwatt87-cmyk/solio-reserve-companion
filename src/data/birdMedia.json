@@ -1,0 +1,4062 @@
+{
+ "common-ostrich": {
+  "sci": "Struthio camelus",
+  "photo": {
+   "by": "Yathin S Krishnappa",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Struthio_camelus_-_Etosha_2014_(3).jpg"
+  },
+  "audio": {
+   "by": "Michael Chiappone",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/845942"
+  }
+ },
+ "grey-crowned-crane": {
+  "sci": "Balearica regulorum",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Grey_crowned_crane_(Balearica_regulorum_gibbericeps).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/982990"
+  }
+ },
+ "denhams-bustard": {
+  "sci": "Neotis denhami",
+  "photo": {
+   "by": "Bernard DUPONT",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Denham%27s_Bustard_(Neotis_denhami)_(7083219537).jpg"
+  },
+  "audio": null
+ },
+ "kori-bustard": {
+  "sci": "Ardeotis kori",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Kori_bustard_(Ardeotis_kori_kori)_male.jpg"
+  },
+  "audio": {
+   "by": "Andrew Spencer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/209987"
+  }
+ },
+ "white-bellied-bustard": {
+  "sci": "Eupodotis senegalensis",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:White-bellied_bustard_(Eupodotis_senegalensis_erlangeri)_male_(with_female)_Serengeti.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1095733"
+  }
+ },
+ "black-bellied-bustard": {
+  "sci": "Lissotis melanogaster",
+  "photo": {
+   "by": "Kesavamurthy N",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Black-bellied_bustard.jpg"
+  },
+  "audio": {
+   "by": "Bernard BOUSQUET",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1052028"
+  }
+ },
+ "great-white-pelican": {
+  "sci": "Pelecanus onocrotalus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Great_white_pelican_(Pelecanus_onocrotalus).jpg"
+  },
+  "audio": {
+   "by": "Bram Piot",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/343693"
+  }
+ },
+ "pink-backed-pelican": {
+  "sci": "Pelecanus rufescens",
+  "photo": {
+   "by": "Greg Hume",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Pink_backed_pelican_side_view.jpg"
+  },
+  "audio": {
+   "by": "Alain Malengreau",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/862719"
+  }
+ },
+ "little-grebe": {
+  "sci": "Tachybaptus ruficollis",
+  "photo": {
+   "by": "Andreas Trepte",
+   "licence": "CC BY-SA 2.5",
+   "src": "https://commons.wikimedia.org/wiki/File:Little_grebe_Zwergtaucher.jpg"
+  },
+  "audio": {
+   "by": "Bo Shunqi 薄顺奇",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1101785"
+  }
+ },
+ "great-cormorant": {
+  "sci": "Phalacrocorax carbo",
+  "photo": {
+   "by": "MPF",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:2021-05-05_Phalacrocorax_carbo_carbo,_Killingworth_Lake,_Northumberland_1-1.jpg"
+  },
+  "audio": {
+   "by": "Sonothèque ADVL",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1059525"
+  }
+ },
+ "long-tailed-cormorant": {
+  "sci": "Microcarbo africanus",
+  "photo": {
+   "by": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Cormor%C3%A1n_africano_(Microcarbo_africanus),_parque_nacional_de_Chobe,_Botsuana,_2018-07-28,_DD_48.jpg"
+  },
+  "audio": {
+   "by": "Sun Madakan",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/860402"
+  }
+ },
+ "black-crowned-night-heron": {
+  "sci": "Nycticorax nycticorax",
+  "photo": {
+   "by": "ramidos",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Nycticorax_nycticorax_457953189.jpg"
+  },
+  "audio": {
+   "by": "Philippe Grange",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1177915"
+  }
+ },
+ "cattle-egret": {
+  "sci": "Ardea ibis",
+  "photo": {
+   "by": "Kora27",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Kuhreiher_am_Strand_in_%C3%84gypten_9528BE.jpg"
+  },
+  "audio": null
+ },
+ "squacco-heron": {
+  "sci": "Ardeola ralloides",
+  "photo": {
+   "by": "Pierre Dalous",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Crabier_chevelu.jpg"
+  },
+  "audio": {
+   "by": "Bernard BOUSQUET",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1053361"
+  }
+ },
+ "striated-heron": {
+  "sci": "Butorides striata",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Striated_heron_(Butorides_striata_striata).JPG"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/703343"
+  }
+ },
+ "great-white-egret": {
+  "sci": "Ardea alba",
+  "photo": {
+   "by": "Chuck Homler",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Great_Egret_(Ardea_alba)_in_Breeding_Plumage,_Cape_May_County,_New_Jersey,_USA_(cropped).png"
+  },
+  "audio": {
+   "by": "Juan Pita-Romero Caamaño",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1198508"
+  }
+ },
+ "purple-heron": {
+  "sci": "Ardea purpurea",
+  "photo": {
+   "by": "Pierre Dalous",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Ardpur2_(cropped).jpg"
+  },
+  "audio": {
+   "by": "Martin St-Michel",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/227072"
+  }
+ },
+ "grey-heron": {
+  "sci": "Ardea cinerea",
+  "photo": {
+   "by": "Giacomo Cimino",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Il_pescatore_solitario.jpg"
+  },
+  "audio": {
+   "by": "Philippe Grange",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1178157"
+  }
+ },
+ "black-headed-heron": {
+  "sci": "Ardea melanocephala",
+  "photo": {
+   "by": "Yathin S Krishnappa",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:2009-black-headed-heron.jpg"
+  },
+  "audio": {
+   "by": "GABRIEL LEITE",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1197182"
+  }
+ },
+ "hamerkop": {
+  "sci": "Scopus umbretta",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Hamerkop_(Scopus_umbretta_umbretta)_2.jpg"
+  },
+  "audio": {
+   "by": "GABRIEL LEITE",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/810779"
+  }
+ },
+ "white-stork": {
+  "sci": "Ciconia ciconia",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:White_stork_(Ciconia_ciconia)_Bia%C5%82owieza.jpg"
+  },
+  "audio": {
+   "by": "Sonothèque ADVL",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/922887"
+  }
+ },
+ "yellow-billed-stork": {
+  "sci": "Mycteria ibis",
+  "photo": {
+   "by": "Marcusajohn63",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Yellow-billed_Stork.jpg"
+  },
+  "audio": {
+   "by": "Bram Piot",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/337857"
+  }
+ },
+ "black-stork": {
+  "sci": "Ciconia nigra",
+  "photo": {
+   "by": "Chris Eason",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Ciconia_nigra_-Kruger_National_Park-8.jpg"
+  },
+  "audio": {
+   "by": "Francesco Sottile",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/998350"
+  }
+ },
+ "abdims-stork": {
+  "sci": "Ciconia abdimii",
+  "photo": {
+   "by": "Gediminas",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Ciconia_abdimii_-London_Zoo-8a.jpg"
+  },
+  "audio": {
+   "by": "Sven Normant",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/980343"
+  }
+ },
+ "saddle-billed-stork": {
+  "sci": "Ephippiorhynchus senegalensis",
+  "photo": {
+   "by": "hyper7pro",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Ephippiorhynchus_senegalensis_-Kruger_National_Park,_Limpopo,_South_Africa-8.jpg"
+  },
+  "audio": null
+ },
+ "marabou-stork": {
+  "sci": "Leptoptilos crumenifer",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Marabou_stork_(Leptoptilos_crumenifer).jpg"
+  },
+  "audio": {
+   "by": "Aladdin",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/512519"
+  }
+ },
+ "african-sacred-ibis": {
+  "sci": "Threskiornis aethiopicus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Sacred_ibis_(Threskiornis_aethiopicus).jpg"
+  },
+  "audio": {
+   "by": "African Bioacoustics Community",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1016676"
+  }
+ },
+ "hadada-ibis": {
+  "sci": "Bostrychia hagedash",
+  "photo": {
+   "by": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Ibis_hadada_(Bostrychia_hagedash),_parque_nacional_de_Tarangire,_Tanzania,_2024-05-24,_DD_23.jpg"
+  },
+  "audio": {
+   "by": "François Morand",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1176337"
+  }
+ },
+ "glossy-ibis": {
+  "sci": "Plegadis falcinellus",
+  "photo": {
+   "by": "Chuck Homler, Focus On Wildlife",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Glossy_ibis.png"
+  },
+  "audio": {
+   "by": "Julien Birard",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1184127"
+  }
+ },
+ "african-spoonbill": {
+  "sci": "Platalea alba",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_spoonbill_(Platalea_alba).jpg"
+  },
+  "audio": {
+   "by": "Tony Archer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/611674"
+  }
+ },
+ "lesser-flamingo": {
+  "sci": "Phoeniconaias minor",
+  "photo": {
+   "by": "Sumita Roy Dutta",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Flock_of_Lesser_Flamingo_along_with_juvenile_near_Jamnagar_railway_stationDSCN1798_1.jpg"
+  },
+  "audio": {
+   "by": "Magnus Wadstein",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/772011"
+  }
+ },
+ "egyptian-goose": {
+  "sci": "Alopochen aegyptiaca",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Egyptian_goose_(Alopochen_aegyptiaca)_London.jpg"
+  },
+  "audio": {
+   "by": "Vandousselaere Patrick",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1197540"
+  }
+ },
+ "spur-winged-goose": {
+  "sci": "Plectropterus gambensis",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Spur-winged_goose_(Plectropterus_gambensis).jpg"
+  },
+  "audio": {
+   "by": "African Bioacoustics Community",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1173595"
+  }
+ },
+ "knob-billed-duck": {
+  "sci": "Sarkidiornis melanotos",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Knob-billed_duck_(Sarkidiornis_melanotos)_male.jpg"
+  },
+  "audio": {
+   "by": "vir joshi",
+   "licence": "CC BY-NC-SA 3.0",
+   "src": "https://xeno-canto.org/150138"
+  }
+ },
+ "white-faced-whistling-duck": {
+  "sci": "Dendrocygna viduata",
+  "photo": {
+   "by": "Richard Bartz, Munich Makro Freak",
+   "licence": "CC BY-SA 2.5",
+   "src": "https://commons.wikimedia.org/wiki/File:Dendrocygna_viduata_upright.jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1083140"
+  }
+ },
+ "red-billed-teal": {
+  "sci": "Anas erythrorhyncha",
+  "photo": {
+   "by": "Dick Daniels",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Red-billed_Pintail_(Anas_erythrorhyncha)_RWD1.jpg"
+  },
+  "audio": {
+   "by": "Lynette Rudman",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/649290"
+  }
+ },
+ "hottentot-teal": {
+  "sci": "Spatula hottentota",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Blue-billed_Teal_(Spatula_hottentota)_at_Marievale_Nature_Reserve,_Gauteng,_South_Africa_(21166898901).jpg"
+  },
+  "audio": {
+   "by": "Andrew Spencer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/210051"
+  }
+ },
+ "african-black-duck": {
+  "sci": "Anas sparsa",
+  "photo": {
+   "by": "Just chaos",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_Black_Duck.jpg"
+  },
+  "audio": {
+   "by": "Alan Collett",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/192184"
+  }
+ },
+ "yellow-billed-duck": {
+  "sci": "Anas undulata",
+  "photo": {
+   "by": "BS Thurner Hof",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Gelbschnabelente_Anas_undulata_0505273_Wikiausschnitt.jpg"
+  },
+  "audio": {
+   "by": "Bernard BOUSQUET",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1053126"
+  }
+ },
+ "black-kite": {
+  "sci": "Milvus migrans",
+  "photo": {
+   "by": "Andreas Trepte",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Schwarzmilan.jpg"
+  },
+  "audio": {
+   "by": "Jairam Vijayan",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://xeno-canto.org/881012"
+  }
+ },
+ "black-winged-kite": {
+  "sci": "Elanus caeruleus",
+  "photo": {
+   "by": "Tisha Mukherjee",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Black-winged_Kite_in_Tal_Chhapar_Sanctuary_November_2025_by_Tisha_Mukherjee_03.jpg"
+  },
+  "audio": {
+   "by": "Stanislas Wroza",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1134391"
+  }
+ },
+ "secretarybird": {
+  "sci": "Sagittarius serpentarius",
+  "photo": {
+   "by": "Sumeet Moghe",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Secretary_bird_Mara_for_WC.jpg"
+  },
+  "audio": {
+   "by": "Dawie de Swardt",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/518394"
+  }
+ },
+ "african-fish-eagle": {
+  "sci": "Haliaeetus vocifer",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_fish_eagle,_Haliaeetus_vocifer,_at_Chobe_National_Park,_Botswana_(33516612831).jpg"
+  },
+  "audio": {
+   "by": "András Schmidt",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/858665"
+  }
+ },
+ "white-backed-vulture": {
+  "sci": "Gyps africanus",
+  "photo": {
+   "by": "Yathin sk",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:2012-white-backed-vulture.jpg"
+  },
+  "audio": {
+   "by": "Ehren Eksteen",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/978231"
+  }
+ },
+ "ruppells-vulture": {
+  "sci": "Gyps rueppelli",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:R%C3%BCppell%27s_griffon_vulture_(Gyps_rueppelli_rueppelli)_Serengeti.jpg"
+  },
+  "audio": {
+   "by": "Alain Malengreau",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1093592"
+  }
+ },
+ "black-chested-snake-eagle": {
+  "sci": "Circaetus pectoralis",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Black-chested_snake-eagle_(Circaetus_pectoralis).jpg"
+  },
+  "audio": null
+ },
+ "brown-snake-eagle": {
+  "sci": "Circaetus cinereus",
+  "photo": {
+   "by": "Robert Muckley",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Brown_Snake_Eagle_(11914065625).jpg"
+  },
+  "audio": {
+   "by": "Donovan",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/863207"
+  }
+ },
+ "western-marsh-harrier": {
+  "sci": "Circus aeruginosus",
+  "photo": {
+   "by": "Stephan Sprinz",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:M%C3%A4nnliche_Rohrweihe_im_Flug_04.jpg"
+  },
+  "audio": {
+   "by": "Lars Edenius",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1133142"
+  }
+ },
+ "montagus-harrier": {
+  "sci": "Circus pygargus",
+  "photo": {
+   "by": "Hari K Patibanda",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Montagu%27s_harrier_male.jpg"
+  },
+  "audio": {
+   "by": "Esperanza Poveda",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1152386"
+  }
+ },
+ "pallid-harrier": {
+  "sci": "Circus macrourus",
+  "photo": {
+   "by": "Shiv's fotografia",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Pallid_harrier.jpg"
+  },
+  "audio": {
+   "by": "Jan Studecky",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/571877"
+  }
+ },
+ "eastern-chanting-goshawk": {
+  "sci": "Melierax poliopterus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Eastern_chanting_goshawk_(Melierax_poliopterus).jpg"
+  },
+  "audio": {
+   "by": "Oliver Fowler",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/881377"
+  }
+ },
+ "gabar-goshawk": {
+  "sci": "Micronisus gabar",
+  "photo": {
+   "by": "Lip Kee",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Gabar_Goshawk_(Micronisus_gabar).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/607156"
+  }
+ },
+ "african-goshawk": {
+  "sci": "Accipiter tachiro",
+  "photo": {
+   "by": "Dick Daniels",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_Goshawk_RWD2.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/690375"
+  }
+ },
+ "little-sparrowhawk": {
+  "sci": "Accipiter minullus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Little_sparrowhawk_(Accipiter_minullus)_01,_crop.jpg"
+  },
+  "audio": {
+   "by": "Dries Van de Loock",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/547985"
+  }
+ },
+ "black-sparrowhawk": {
+  "sci": "Accipiter melanoleucus",
+  "photo": {
+   "by": "Oggmus",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Black_Sparrowhawk_white_morph_2_x.jpg"
+  },
+  "audio": {
+   "by": "Valentijn Hermans",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/844133"
+  }
+ },
+ "african-harrier-hawk": {
+  "sci": "Polyboroides typus",
+  "photo": {
+   "by": "Jenny Varley",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Polyboroides_typus_-near_Sand_River_Selous,_Selous_Game_Reserve,_Tanzania-8,_crop.jpg"
+  },
+  "audio": {
+   "by": "François Morand",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1012176"
+  }
+ },
+ "european-honey-buzzard": {
+  "sci": "Pernis apivorus",
+  "photo": {
+   "by": "Andreas Trepte",
+   "licence": "CC BY-SA 2.5",
+   "src": "https://commons.wikimedia.org/wiki/File:Wespenbussard_European_honey_buzzard_Pernis_apivorus,_crop.jpg"
+  },
+  "audio": {
+   "by": "Sonothèque ADVL",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1175973"
+  }
+ },
+ "grasshopper-buzzard": {
+  "sci": "Butastur rufipennis",
+  "photo": {
+   "by": "Ron Knight",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Butastur_rufipennis_-Far_North_Region,_Cameroon-8.jpg"
+  },
+  "audio": {
+   "by": "selvino",
+   "licence": "CC BY-NC-SA 3.0",
+   "src": "https://xeno-canto.org/156395"
+  }
+ },
+ "augur-buzzard": {
+  "sci": "Buteo augur",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Augur_buzzard_(Buteo_augur).jpg"
+  },
+  "audio": {
+   "by": "Andrew Spencer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/267749"
+  }
+ },
+ "eurasian-buzzard": {
+  "sci": "Buteo buteo",
+  "photo": {
+   "by": "caroline legg",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Common_Buzzard_by_caroline_legg_(cropped).jpg"
+  },
+  "audio": {
+   "by": "Grégoire Chauvot",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/797481"
+  }
+ },
+ "tawny-eagle": {
+  "sci": "Aquila rapax",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Tawny_eagle_(Aquila_rapax)_Serengeti.jpg"
+  },
+  "audio": {
+   "by": "Oliver Fowler",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1044220"
+  }
+ },
+ "lesser-spotted-eagle": {
+  "sci": "Clanga pomarina",
+  "photo": {
+   "by": "Wolbrum avner",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:%D7%A2%D7%99%D7%98_%D7%97%D7%95%D7%A8%D7%A9.jpg"
+  },
+  "audio": {
+   "by": "Uku Paal",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1028980"
+  }
+ },
+ "african-hawk-eagle": {
+  "sci": "Aquila spilogaster",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_hawk-eagle_(Aquila_spilogaster).jpg"
+  },
+  "audio": {
+   "by": "Andrew Spencer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/267752"
+  }
+ },
+ "bateleur": {
+  "sci": "Terathopius ecaudatus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Bateleur_(Terathopius_ecaudatus)_male_Serengeti.jpg"
+  },
+  "audio": {
+   "by": "Vikram",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/940364"
+  }
+ },
+ "long-crested-eagle": {
+  "sci": "Lophaetus occipitalis",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Long-crested_eagle_(Lophaetus_occipitalis)_3.jpg"
+  },
+  "audio": {
+   "by": "Oliver Fowler",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/774255"
+  }
+ },
+ "martial-eagle": {
+  "sci": "Polemaetus bellicosus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Martial_eagle_(Polemaetus_bellicosus).jpg"
+  },
+  "audio": {
+   "by": "Kileo Jumah",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1148983"
+  }
+ },
+ "crowned-eagle": {
+  "sci": "Stephanoaetus coronatus",
+  "photo": {
+   "by": "Bernard DUPONT",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Crowned_Eagle_(Stephanoaetus_coronatus)_with_prey_..._(29591438981).jpg"
+  },
+  "audio": {
+   "by": "Louis A. Hansen",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/514294"
+  }
+ },
+ "common-kestrel": {
+  "sci": "Falco tinnunculus",
+  "photo": {
+   "by": "Andreas Trepte",
+   "licence": "CC BY-SA 2.5",
+   "src": "https://commons.wikimedia.org/wiki/File:Common_kestrel_falco_tinnunculus.jpg"
+  },
+  "audio": {
+   "by": "Sonothèque ADVL",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/816198"
+  }
+ },
+ "lesser-kestrel": {
+  "sci": "Falco naumanni",
+  "photo": {
+   "by": "Sumeet Moghe",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Lesser_Kestrel_(Male).jpg"
+  },
+  "audio": {
+   "by": "Martinez Nicolas",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1192097"
+  }
+ },
+ "bat-hawk": {
+  "sci": "Macheiramphus alcinus",
+  "photo": {
+   "by": "Johan van Rensburg",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:MacheiramphusAlcinus.jpg"
+  },
+  "audio": {
+   "by": "Mike Nelson",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/244201"
+  }
+ },
+ "african-hobby": {
+  "sci": "Falco cuvierii",
+  "photo": {
+   "by": "Aviceda",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_Hobby_bwindi_jan06.jpg"
+  },
+  "audio": {
+   "by": "Paul Lenrumé",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/710685"
+  }
+ },
+ "eurasian-hobby": {
+  "sci": "Falco subbuteo",
+  "photo": {
+   "by": "Shantanu Kuveskar",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Eurasian_hobby_(Falco_subbuteo)_by_Shantanu_Kuveskar.jpg"
+  },
+  "audio": {
+   "by": "Csont-Kelemen Mátyás",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/960301"
+  }
+ },
+ "amur-falcon": {
+  "sci": "Falco amurensis",
+  "photo": {
+   "by": "Sumeet Moghe",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Amur_Falcon_(male)_(vagrant).jpg"
+  },
+  "audio": {
+   "by": "Albert Lastukhin",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/266737"
+  }
+ },
+ "lanner-falcon": {
+  "sci": "Falco biarmicus",
+  "photo": {
+   "by": "Sannse",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Lanner_Falcon_800.jpg"
+  },
+  "audio": {
+   "by": "Stanislas Wroza",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1098041"
+  }
+ },
+ "helmeted-guineafowl": {
+  "sci": "Numida meleagris",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Reichenow%27s_helmeted_guineafowl_(Numida_meleagris_reichenowi)_Serengeti.jpg"
+  },
+  "audio": {
+   "by": "Kileo Jumah",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1149015"
+  }
+ },
+ "shelleys-francolin": {
+  "sci": "Scleroptila shelleyi",
+  "photo": {
+   "by": "John Gerrard Keulemans",
+   "licence": "Public domain",
+   "src": "https://commons.wikimedia.org/wiki/File:FrancolinusShelleyiKeulemans.jpg"
+  },
+  "audio": {
+   "by": "Oliver Fowler",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/934395"
+  }
+ },
+ "hildebrandts-spurfowl": {
+  "sci": "Pternistis hildebrandti",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Hildebrandt%27s_francolin_(Pternistis_hildebrandti).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/723662"
+  }
+ },
+ "crested-francolin": {
+  "sci": "Dendroperdix sephaena",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Crested_francolin_(Dendroperdix_sephaena_sephaena)_Kruger.jpg"
+  },
+  "audio": null
+ },
+ "yellow-necked-spurfowl": {
+  "sci": "Pternistis leucoscepus",
+  "photo": {
+   "by": "Christophe Eyquem",
+   "licence": "CC BY 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Francolin.jpg"
+  },
+  "audio": {
+   "by": "GABRIEL LEITE",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/811306"
+  }
+ },
+ "harlequin-quail": {
+  "sci": "Coturnix delegorguei",
+  "photo": {
+   "by": "Bernard DUPONT",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Harlequin_Quail_(Coturnix_delegorguei)_(6035291347),_crop1.jpg"
+  },
+  "audio": {
+   "by": "Paul Lenrumé",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/875618"
+  }
+ },
+ "common-buttonquail": {
+  "sci": "Turnix sylvaticus",
+  "photo": {
+   "by": "William Stephens",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Turnix_sylvaticus_64607517.jpg"
+  },
+  "audio": {
+   "by": "Lynette Rudman",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/405435"
+  }
+ },
+ "corncrake": {
+  "sci": "Crex crex",
+  "photo": {
+   "by": "Alpo Roikola",
+   "licence": "CC BY 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Ruisr%C3%A4%C3%A4kk%C3%A4.JPG"
+  },
+  "audio": {
+   "by": "Klas-Göran Strandberg",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1197029"
+  }
+ },
+ "black-crake": {
+  "sci": "Zapornia flavirostra",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Black_Crake_-_Uganda.jpg"
+  },
+  "audio": {
+   "by": "Kileo Jumah",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1149001"
+  }
+ },
+ "african-rail": {
+  "sci": "Rallus caerulescens",
+  "photo": {
+   "by": "Alan Manson",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_Rail_(Rallus_caerulescens).jpg"
+  },
+  "audio": {
+   "by": "Jaap van der Waarde",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/804041"
+  }
+ },
+ "red-knobbed-coot": {
+  "sci": "Fulica cristata",
+  "photo": {
+   "by": "shi zhao",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Fulica_cristata_-Cape_Town,_South_Africa_-adult-8.jpg"
+  },
+  "audio": {
+   "by": "African Bioacoustics Community",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1084453"
+  }
+ },
+ "common-moorhen": {
+  "sci": "Gallinula chloropus",
+  "photo": {
+   "by": "Alexis Lours",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Common_moorhen_(Gallinula_chloropus)_France.jpg"
+  },
+  "audio": {
+   "by": "Joost van Bruggen",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://xeno-canto.org/436938"
+  }
+ },
+ "spotted-thick-knee": {
+  "sci": "Burhinus capensis",
+  "photo": {
+   "by": "Maciej",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Dikkop_-_Burhinus_capensis,_crop.jpg"
+  },
+  "audio": {
+   "by": "African Bioacoustics Community",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1193111"
+  }
+ },
+ "temmincks-courser": {
+  "sci": "Cursorius temminckii",
+  "photo": {
+   "by": "Steve Garvie",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Temminck%27s_courser_-_Cursorius_temminckii.jpg"
+  },
+  "audio": {
+   "by": "Andrew Spencer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/210305"
+  }
+ },
+ "collared-pratincole": {
+  "sci": "Glareola pratincola",
+  "photo": {
+   "by": "ferran pestaña uploaded by benjli",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Glareola_pratincola_on_ground.jpg"
+  },
+  "audio": {
+   "by": "David Darrell-Lambert",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1152595"
+  }
+ },
+ "blacksmith-lapwing": {
+  "sci": "Vanellus armatus",
+  "photo": {
+   "by": "Yathin S Krishnappa",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Vanellus_armatus_-_Etosha_2014.jpg"
+  },
+  "audio": {
+   "by": "Nathan Mixon",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/950630"
+  }
+ },
+ "spur-winged-lapwing": {
+  "sci": "Vanellus spinosus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Spur-winged_lapwing_(Vanellus_spinosus)_in_flight.jpg"
+  },
+  "audio": {
+   "by": "He Wenjin/文进",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1073898"
+  }
+ },
+ "crowned-lapwing": {
+  "sci": "Vanellus coronatus",
+  "photo": {
+   "by": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Avefr%C3%ADa_coronada_(Vanellus_coronatus),_Santuario_de_Rinocerontes_Khama,_Botsuana,_2018-08-02,_DD_22.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/670603"
+  }
+ },
+ "black-winged-lapwing": {
+  "sci": "Vanellus melanopterus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Lesser_black-winged_lapwing_(Vanellus_melanopterus_minor)_Serengeti.jpg"
+  },
+  "audio": {
+   "by": "Andrew Spencer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/267434"
+  }
+ },
+ "senegal-lapwing": {
+  "sci": "Vanellus lugubris",
+  "photo": {
+   "by": "Greg Miles",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Senegal_Lapwing_-_Vanellus_lugubris.jpg"
+  },
+  "audio": {
+   "by": "Bernard BOUSQUET",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1052419"
+  }
+ },
+ "three-banded-plover": {
+  "sci": "Charadrius tricollaris",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Three-banded_plover_(Charadrius_tricollaris).jpg"
+  },
+  "audio": {
+   "by": "Tim Cockcroft",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/378030"
+  }
+ },
+ "ruff": {
+  "sci": "Calidris pugnax",
+  "photo": {
+   "by": "Arjan Haverkamp",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Philomachus_pugnax_-Diergaarde_Blijdorp-8c.jpg"
+  },
+  "audio": {
+   "by": "Stanislas Wroza",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1168400"
+  }
+ },
+ "common-sandpiper": {
+  "sci": "Actitis hypoleucos",
+  "photo": {
+   "by": "JJ Harrison",
+   "licence": "CC BY 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Actitis_hypoleucos_-_Laem_Pak_Bia.jpg"
+  },
+  "audio": {
+   "by": "Jochem verweij",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://xeno-canto.org/901773"
+  }
+ },
+ "wood-sandpiper": {
+  "sci": "Tringa glareola",
+  "photo": {
+   "by": "Imran Shah",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Wood_Sandpiper_(Tringa_glareola)_(32410516180)_(cropped).jpg"
+  },
+  "audio": {
+   "by": "Stanislas Wroza",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1168755"
+  }
+ },
+ "green-sandpiper": {
+  "sci": "Tringa ochropus",
+  "photo": {
+   "by": "Birds of Gilgit-Baltistan",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Green_Sandpiper_(Tringa_ochropus)_(54004981892)_(cropped).jpg"
+  },
+  "audio": {
+   "by": "Joost van Bruggen",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://xeno-canto.org/432903"
+  }
+ },
+ "common-greenshank": {
+  "sci": "Tringa nebularia",
+  "photo": {
+   "by": "Andreas Trepte",
+   "licence": "CC BY-SA 2.5",
+   "src": "https://commons.wikimedia.org/wiki/File:Common-Greenshank.jpg"
+  },
+  "audio": {
+   "by": "Paul Kelly",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1199656"
+  }
+ },
+ "common-snipe": {
+  "sci": "Gallinago gallinago",
+  "photo": {
+   "by": "TRinaud",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Common_snipe_(Gallinago_gallinago)_2022.jpg"
+  },
+  "audio": {
+   "by": "Christian Bøggild",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1192977"
+  }
+ },
+ "african-green-pigeon": {
+  "sci": "Treron calvus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_green_pigeon_(Treron_calvus_sharpei).jpg"
+  },
+  "audio": {
+   "by": "Louis A. Hansen",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/634106"
+  }
+ },
+ "eastern-bronze-naped-pigeon": {
+  "sci": "Columba delegorguei",
+  "photo": {
+   "by": "Alan Manson",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Delegorgues_Pigeon_(Columba_delegorguei)_in_tree.jpg"
+  },
+  "audio": {
+   "by": "Louis A. Hansen",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/516850"
+  }
+ },
+ "speckled-pigeon": {
+  "sci": "Columba guinea",
+  "photo": {
+   "by": "peterichman",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Specked_Pigeon_...Gambia_(32709456610).jpg"
+  },
+  "audio": {
+   "by": "Julien Birard",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1190066"
+  }
+ },
+ "african-olive-pigeon": {
+  "sci": "Columba arquatrix",
+  "photo": {
+   "by": "Christiaan Viljoen",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Columba_arquatrix_140351819.jpg"
+  },
+  "audio": {
+   "by": "Lynette Rudman",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/471447"
+  }
+ },
+ "emerald-spotted-wood-dove": {
+  "sci": "Turtur chalcospilos",
+  "photo": {
+   "by": "Bernard DUPONT",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Emerald-spotted_Wood_Dove_(Turtur_chalcospilos)_(31377518065),_crop.jpg"
+  },
+  "audio": {
+   "by": "James Bradley",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/396568"
+  }
+ },
+ "tambourine-dove": {
+  "sci": "Turtur tympanistria",
+  "photo": {
+   "by": "Alan Manson",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:2007_08_05_Tambourine_Dove.jpg"
+  },
+  "audio": {
+   "by": "Lynette Rudman",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/682448"
+  }
+ },
+ "namaqua-dove": {
+  "sci": "Oena capensis",
+  "photo": {
+   "by": "Lip Kee",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Oena_capensis_-near_Kambi_ya_Tembo,_Arusha,_Tanzania-8,_crop.jpg"
+  },
+  "audio": {
+   "by": "Stanislas Wroza",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/951388"
+  }
+ },
+ "ring-necked-dove": {
+  "sci": "Streptopelia capicola",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Ring-necked_dove_(Streptopelia_capicola_damarensis).jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1075222"
+  }
+ },
+ "red-eyed-dove": {
+  "sci": "Streptopelia semitorquata",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Red-eyed_dove_(Streptopelia_semitorquata).jpg"
+  },
+  "audio": {
+   "by": "Ranive",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/928674"
+  }
+ },
+ "laughing-dove": {
+  "sci": "Spilopelia senegalensis",
+  "photo": {
+   "by": "Giles Laurent",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:140_Laughing_dove_in_Twyfelfontein_Photo_by_Giles_Laurent.jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1083143"
+  }
+ },
+ "dusky-turtle-dove": {
+  "sci": "Streptopelia lugens",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Dusky_Turtle_Dove_-_Tanzania_2008-03-01_0094.jpg"
+  },
+  "audio": {
+   "by": "David Darrell-Lambert",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/879503"
+  }
+ },
+ "meyers-parrot": {
+  "sci": "Poicephalus meyeri",
+  "photo": {
+   "by": "Oce Eeco and Snowmanradio",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Poicephalus_meyeri_-Zimbabwe_-two-8-3c.jpg"
+  },
+  "audio": {
+   "by": "GABRIEL LEITE",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/810972"
+  }
+ },
+ "red-fronted-parrot": {
+  "sci": "Poicephalus gulielmi",
+  "photo": {
+   "by": "Graham and Snowmanradio",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Poicephalus_gulielmi_-Birds_of_Eden_-South_Africa-8a-3c.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/763305"
+  }
+ },
+ "hartlaubs-turaco": {
+  "sci": "Tauraco hartlaubi",
+  "photo": {
+   "by": "Daph Chloe (uploader)",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Tauraco_hartlaubi.jpg"
+  },
+  "audio": {
+   "by": "Ranive",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/957950"
+  }
+ },
+ "white-bellied-go-away-bird": {
+  "sci": "Corythaixoides leucogaster",
+  "photo": {
+   "by": "Yathin S Krishnappa",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:2009-white-bellied-goaway-bird.jpg"
+  },
+  "audio": null
+ },
+ "great-spotted-cuckoo": {
+  "sci": "Clamator glandarius",
+  "photo": {
+   "by": "Zeynel Cebeci",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Clamator_glandarius_(cropped_2).jpg"
+  },
+  "audio": {
+   "by": "Emin Yogurtcuoglu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1144937"
+  }
+ },
+ "jacobin-cuckoo": {
+  "sci": "Clamator jacobinus",
+  "photo": {
+   "by": "Bernard DUPONT",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Day_59_Jacobin_Cuckoo_(Clamator_jacobinus)_(53337720769).jpg"
+  },
+  "audio": {
+   "by": "He Wenjin",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1169093"
+  }
+ },
+ "levaillants-cuckoo": {
+  "sci": "Clamator levaillantii",
+  "photo": {
+   "by": "Lip Kee",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Clamator_levaillantii_(Levaillant%27s_Cuckoo),_crop.jpg"
+  },
+  "audio": {
+   "by": "Zsombor Károlyi",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1163391"
+  }
+ },
+ "african-cuckoo": {
+  "sci": "Cuculus gularis",
+  "photo": {
+   "by": "Maans Booysen, Birding Weto",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Cuculus_gularis,_mannetjie,_Pretoriuskop,_Birding_Weto,_a.jpg"
+  },
+  "audio": {
+   "by": "Dries Van de Loock",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/682084"
+  }
+ },
+ "common-cuckoo": {
+  "sci": "Cuculus canorus",
+  "photo": {
+   "by": "Andy Morffew",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Cuckoo_(51169010335).jpg"
+  },
+  "audio": {
+   "by": "Benoît Van Hecke",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://xeno-canto.org/546155"
+  }
+ },
+ "madagascar-cuckoo": {
+  "sci": "Cuculus rochii",
+  "photo": {
+   "by": "Heinonlein",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Cuculus_rochii.JPG"
+  },
+  "audio": {
+   "by": "Tal Fineberg",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1190931"
+  }
+ },
+ "red-chested-cuckoo": {
+  "sci": "Cuculus solitarius",
+  "photo": {
+   "by": "Giles Laurent",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:024_Red-chested_cuckoo_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "audio": {
+   "by": "David Tattersley",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1058732"
+  }
+ },
+ "black-cuckoo": {
+  "sci": "Cuculus clamosus",
+  "photo": {
+   "by": "Christiaan Viljoen",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Cuculus_clamosus_ssp._clamosus.jpg"
+  },
+  "audio": {
+   "by": "GABRIEL LEITE",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/810761"
+  }
+ },
+ "diederik-cuckoo": {
+  "sci": "Chrysococcyx caprius",
+  "photo": {
+   "by": "Johann Grobbelaar of GROB Images",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Chrysococcyx_caprius,_a,_Johann_Grobbelaar.jpg"
+  },
+  "audio": {
+   "by": "Bram Piot",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/294339"
+  }
+ },
+ "klaass-cuckoo": {
+  "sci": "Chrysococcyx klaas",
+  "photo": {
+   "by": "Alandmanson",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Cuckoo_Klaas%27s_2010_10_05_13_53_57.jpg"
+  },
+  "audio": {
+   "by": "François Morand",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1138547"
+  }
+ },
+ "african-emerald-cuckoo": {
+  "sci": "Chrysococcyx cupreus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Emerald_cuckoo_(Chrysococcyx_cupreus_insularum)_male_Sao_Tome.jpg"
+  },
+  "audio": {
+   "by": "GABRIEL LEITE",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/954343"
+  }
+ },
+ "white-browed-coucal": {
+  "sci": "Centropus superciliosus",
+  "photo": {
+   "by": "Timothy A. Gonsalves",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:White-browed_Coucal_Serengeti_Nov26_A7CR_17256.jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/976482"
+  }
+ },
+ "barn-owl": {
+  "sci": "Tyto alba",
+  "photo": {
+   "by": "Steven Ward",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Barn_Owl,_Lancashire.jpg"
+  },
+  "audio": {
+   "by": "Lionel Triboulin",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1198036"
+  }
+ },
+ "african-grass-owl": {
+  "sci": "Tyto capensis",
+  "photo": {
+   "by": "Hayleyk at English Wikipedia",
+   "licence": "Public domain",
+   "src": "https://commons.wikimedia.org/wiki/File:Grass_Owl_adult.jpg"
+  },
+  "audio": {
+   "by": "Dirk Human",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/312061"
+  }
+ },
+ "marsh-owl": {
+  "sci": "Asio capensis",
+  "photo": {
+   "by": "Josefito123",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Asio_capensis_(Buho_moro_-_Marsh_Owl),_Merga_Zerga,_Marruecos.jpg"
+  },
+  "audio": {
+   "by": "Jacob Lotz",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/315989"
+  }
+ },
+ "african-wood-owl": {
+  "sci": "Strix woodfordii",
+  "photo": {
+   "by": "Lip Kee Yap",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_Wood_Owl.jpg"
+  },
+  "audio": {
+   "by": "Rolf A. de By",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/410451"
+  }
+ },
+ "eurasian-scops-owl": {
+  "sci": "Otus scops",
+  "photo": {
+   "by": "Frank Vassen",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Scops_Owl_(Otus_scops),_Kalloni,_Lesvos,_Greece,_19.04.2015_(16773748434).jpg"
+  },
+  "audio": {
+   "by": "Lionel TRIBOULIN",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1011968"
+  }
+ },
+ "verreauxs-eagle-owl": {
+  "sci": "Bubo lacteus",
+  "photo": {
+   "by": "Yathin S Krishnappa",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:2012-giant-eagle-owl.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/811860"
+  }
+ },
+ "montane-nightjar": {
+  "sci": "Caprimulgus poliocephalus",
+  "photo": {
+   "by": "Allan Drewitt",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Montane_Nightjar.jpg"
+  },
+  "audio": {
+   "by": "David Moyer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/942594"
+  }
+ },
+ "sombre-nightjar": {
+  "sci": "Caprimulgus fraenatus",
+  "photo": {
+   "by": "Joseph Mochoge",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Sombre_Nightjar_JM.jpg"
+  },
+  "audio": {
+   "by": "Samuel Jones",
+   "licence": "CC BY-NC-SA 3.0",
+   "src": "https://xeno-canto.org/140548"
+  }
+ },
+ "little-swift": {
+  "sci": "Apus affinis",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Little_swift,_Apus_affinis,_at_Kruger_National_Park,_South_Africa,_crop.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/982333"
+  }
+ },
+ "white-rumped-swift": {
+  "sci": "Apus caffer",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:White-rumped_swift,_Apus_caffer,_at_Suikerbosrand_Nature_Reserve,_Gauteng,_South_Africa_(23057155930),_crop.jpg"
+  },
+  "audio": {
+   "by": "Tony Archer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/466641"
+  }
+ },
+ "alpine-swift": {
+  "sci": "Tachymarptis melba",
+  "photo": {
+   "by": "Lefteris Stavrakas",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:%CE%92%CE%BF%CF%85%CE%BD%CE%BF%CF%83%CF%84%CE%B1%CF%87%CF%84%CE%AC%CF%81%CE%B1_Alpine_Swift_Tachymarptis_melba.jpg"
+  },
+  "audio": {
+   "by": "Esperanza Poveda",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1161372"
+  }
+ },
+ "mottled-swift": {
+  "sci": "Tachymarptis aequatorialis",
+  "photo": {
+   "by": "opisska",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Mottled_Swift,_Akithi,_Kenya_1.jpg"
+  },
+  "audio": {
+   "by": "Bram Piot",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/333260"
+  }
+ },
+ "scarce-swift": {
+  "sci": "Schoutedenapus myoptilus",
+  "photo": {
+   "by": "markus lilje",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Schoutedenapus_myoptilus_9175019_(cropped).jpg"
+  },
+  "audio": {
+   "by": "Lars Lachmann",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/756806"
+  }
+ },
+ "african-palm-swift": {
+  "sci": "Cypsiurus parvus",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_palm_swifts_(Cypsiurus_parvus)_showing_them_around_their,_crop.jpg"
+  },
+  "audio": {
+   "by": "Lynette Rudman",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/522972"
+  }
+ },
+ "speckled-mousebird": {
+  "sci": "Colius striatus",
+  "photo": {
+   "by": "spacebirdy",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Colius_striatus_-_W%C3%BCstenhaus.jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1082070"
+  }
+ },
+ "blue-naped-mousebird": {
+  "sci": "Urocolius macrourus",
+  "photo": {
+   "by": "Doug Janson",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Urocolius_macrourus-20090110B.jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1075242"
+  }
+ },
+ "narina-trogon": {
+  "sci": "Apaloderma narina",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Narina_Trogon,_Apaloderma_narina_MALE_at_Lekgalameetse_Provincial_Reserve,_Limpopo,_South_Africa_(14654439002).jpg"
+  },
+  "audio": {
+   "by": "Dries Van de Loock",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/745581"
+  }
+ },
+ "pied-kingfisher": {
+  "sci": "Ceryle rudis",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Pied_kingfisher_(Ceryle_rudis_leucomelanurus)_male.jpg"
+  },
+  "audio": {
+   "by": "Rory Nefdt",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/195767"
+  }
+ },
+ "striped-kingfisher": {
+  "sci": "Halcyon chelicuti",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Striped_Kingfisher_-_Kenya_IMG_3214.jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1076976"
+  }
+ },
+ "grey-headed-kingfisher": {
+  "sci": "Halcyon leucocephala",
+  "photo": {
+   "by": "Giles Laurent",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:044_Grey-headed_kingfisher_at_Queen_Elizabeth_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/697680"
+  }
+ },
+ "giant-kingfisher": {
+  "sci": "Megaceryle maxima",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Giant_kingfisher_(Megaceryle_maxima)_male.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1065290"
+  }
+ },
+ "malachite-kingfisher": {
+  "sci": "Alcedo cristata",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Malachite_kingfisher_(Corythornis_cristatus_cristatus).jpg"
+  },
+  "audio": null
+ },
+ "little-bee-eater": {
+  "sci": "Merops pusillus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Little_bee-eater_(Merops_pusillus_argutus)_Namibia.jpg"
+  },
+  "audio": {
+   "by": "Tony Archer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/651027"
+  }
+ },
+ "cinnamon-chested-bee-eater": {
+  "sci": "Merops oreobates",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Cinnamon-chested_bee-eater_(Merops_oreobates).jpg"
+  },
+  "audio": {
+   "by": "James Bradley",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/364368"
+  }
+ },
+ "european-bee-eater": {
+  "sci": "Merops apiaster",
+  "photo": {
+   "by": "Andy Morffew",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Bee-eater_(19270331108).jpg"
+  },
+  "audio": {
+   "by": "Thierry THOMAS",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1175696"
+  }
+ },
+ "blue-cheeked-bee-eater": {
+  "sci": "Merops persicus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Blue-cheeked_bee-eater_(Merops_persicus_persicus)_Namibia.jpg"
+  },
+  "audio": {
+   "by": "Martin St-Michel",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/285484"
+  }
+ },
+ "northern-carmine-bee-eater": {
+  "sci": "Merops nubicus",
+  "photo": {
+   "by": "Luc Viatour",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Merops_nubicus_luc_viatour-crop.jpg"
+  },
+  "audio": {
+   "by": "Stein Ø. Nilsen",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/462427"
+  }
+ },
+ "broad-billed-roller": {
+  "sci": "Eurystomus glaucurus",
+  "photo": {
+   "by": "Frank Vassen",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Broad-billed_Roller,_Ankarafantsika,_Madagascar,_crop.jpg"
+  },
+  "audio": {
+   "by": "GABRIEL LEITE",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1194057"
+  }
+ },
+ "lilac-breasted-roller": {
+  "sci": "Coracias caudatus",
+  "photo": {
+   "by": "Giles Laurent",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:143_Lilac-breasted_roller_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "audio": {
+   "by": "He Wenjin",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1169799"
+  }
+ },
+ "purple-roller": {
+  "sci": "Coracias naevius",
+  "photo": {
+   "by": "Giles Laurent",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:150_Purple_roller_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "audio": {
+   "by": "Romuald Mikusek",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1041609"
+  }
+ },
+ "green-woodhoopoe": {
+  "sci": "Phoeniculus purpureus",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Green_Wood_Hoopoe,_Phoeniculus_purpureus,_at_Mapungubwe_National_Park,_Limpopo,_South_Africa_(29896946270).jpg"
+  },
+  "audio": {
+   "by": "JJSUN",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1178953"
+  }
+ },
+ "common-scimitarbill": {
+  "sci": "Rhinopomastus cyanomelas",
+  "photo": {
+   "by": "Steve Garvie",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Flickr_-_Rainbirder_-_Common_Scimitarbill_(Rhinopomastus_cyanomelas)_(cropped).jpg"
+  },
+  "audio": {
+   "by": "Tony Archer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/715835"
+  }
+ },
+ "african-hoopoe": {
+  "sci": "Upupa epops",
+  "photo": {
+   "by": "Greg Schechter",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Israel._Eurasian_Hoopoe_(6497645007).jpg"
+  },
+  "audio": {
+   "by": "Regina Eidner",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/917761"
+  }
+ },
+ "eurasian-hoopoe": {
+  "sci": "Upupa epops",
+  "photo": {
+   "by": "Greg Schechter",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Israel._Eurasian_Hoopoe_(6497645007).jpg"
+  },
+  "audio": {
+   "by": "Regina Eidner",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/917761"
+  }
+ },
+ "crowned-hornbill": {
+  "sci": "Lophoceros alboterminatus",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Crowned_hornbill,_KwaZulu-Natal,_South_Africa_.jpg"
+  },
+  "audio": {
+   "by": "James Bradley",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/444684"
+  }
+ },
+ "silvery-cheeked-hornbill": {
+  "sci": "Bycanistes brevis",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Silvery-cheeked_hornbills_(Bycanistes_brevis)_male_(left)_female_(right)_Arusha.jpg"
+  },
+  "audio": {
+   "by": "Frank shirima",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://xeno-canto.org/1163475"
+  }
+ },
+ "red-fronted-tinkerbird": {
+  "sci": "Pogoniulus pusillus uropygialis",
+  "photo": {
+   "by": "Brian Henderson",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Pogoniulus_uropygialis_-_Brian_Henderson_-_67264822,_crop.jpg"
+  },
+  "audio": {
+   "by": "Oliver Fowler",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/793459"
+  }
+ },
+ "red-fronted-barbet": {
+  "sci": "Tricholaema diademata",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Red-fronted_barbet_(Tricholaema_diademata).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/602924"
+  }
+ },
+ "darnauds-barbet": {
+  "sci": "Trachyphonus darnaudii",
+  "photo": {
+   "by": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Barbudo_capuchino_(Trachyphonus_darnaudii),_parque_nacional_de_Tarangire,_Tanzania,_2024-05-24,_DD_30.jpg"
+  },
+  "audio": {
+   "by": "Frank shirima",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://xeno-canto.org/1163461"
+  }
+ },
+ "greater-honeyguide": {
+  "sci": "Indicator indicator",
+  "photo": {
+   "by": "Dominic Sherony",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Greater_Honeyguide_(Indicator_indicator)_(45663851145),_crop.jpg"
+  },
+  "audio": {
+   "by": "GABRIEL LEITE",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/810967"
+  }
+ },
+ "scaly-throated-honeyguide": {
+  "sci": "Indicator variegatus",
+  "photo": {
+   "by": "Steve Garvie",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Flickr_-_Rainbirder_-_Scaly-throated_Honeyguide_(Indicator_variegatus).jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/976211"
+  }
+ },
+ "lesser-honeyguide": {
+  "sci": "Indicator minor",
+  "photo": {
+   "by": "Alan Manson",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:2007_09_22_Lesser_Honeyguide.jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/975914"
+  }
+ },
+ "brown-backed-honeybird": {
+  "sci": "Prodotiscus regulus",
+  "photo": {
+   "by": "Alan Manson",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Wahlberg%27s_Honeyguide_(Prodotiscus_regulus).jpg"
+  },
+  "audio": {
+   "by": "Bram Piot",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/342524"
+  }
+ },
+ "nubian-woodpecker": {
+  "sci": "Campethera nubica",
+  "photo": {
+   "by": "Brad Schram",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Campethera_nubica.jpg"
+  },
+  "audio": {
+   "by": "He Wenjin",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1169800"
+  }
+ },
+ "cardinal-woodpecker": {
+  "sci": "Dendropicos fuscescens",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Cardinal_Woodpecker_-_MALE,_Dendropicos_fuscescens_at_Pilanesberg_National_Park,_Northwest_Province,_South_Africa_(14905279159).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/723665"
+  }
+ },
+ "bearded-woodpecker": {
+  "sci": "Chloropicus namaquus",
+  "photo": {
+   "by": "AjitK332",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:BeardedWoodpecker_Maasai.jpg"
+  },
+  "audio": {
+   "by": "Ehren Eksteen",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/977986"
+  }
+ },
+ "eastern-grey-woodpecker": {
+  "sci": "Dendropicos spodocephalus",
+  "photo": {
+   "by": "Lip Kee",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Cardinal_Woodpecker_(Dendropicos_fuscescens)_(21152332345).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1142030"
+  }
+ },
+ "rufous-naped-lark": {
+  "sci": "Mirafra africana",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Serengeti_rufous-naped_lark_(Corypha_africana_tropicalis)_Serengeti.jpg"
+  },
+  "audio": {
+   "by": "Bernard BOUSQUET",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1063485"
+  }
+ },
+ "foxy-lark": {
+  "sci": "Calendulauda africanoides",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Fawn-coloured_lark_(Calendulauda_africanoides_africanoides)_2.jpg"
+  },
+  "audio": {
+   "by": "Dawie de Swardt",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1069356"
+  }
+ },
+ "red-capped-lark": {
+  "sci": "Calandrella cinerea",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Red-capped_lark,_Calandrella_cinerea,_at_Mapungubwe_National_Park,_Limpopo,_South_Africa_(23514690044).jpg"
+  },
+  "audio": {
+   "by": "Kileo Jumah",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1149005"
+  }
+ },
+ "fischers-sparrow-lark": {
+  "sci": "Eremopterix leucopareia",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Fisher%27s_Sparrow-Lark_-_Tanzania_2008-03-01_0063_(16759772588).jpg"
+  },
+  "audio": {
+   "by": "Thibaut Chansac",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/603158"
+  }
+ },
+ "rock-martin": {
+  "sci": "Ptyonoprogne fuligula",
+  "photo": {
+   "by": "Bernard DUPONT",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Rock_Martin_(Hirundo_fuligula)_(32682255041).jpg"
+  },
+  "audio": {
+   "by": "Cedric Mroczko",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/569590"
+  }
+ },
+ "sand-martin": {
+  "sci": "Riparia riparia",
+  "photo": {
+   "by": "Frank Vassen",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Sand_martin_(Riparia_riparia),_Guidel-Plage,_Brittany,_France_(19765483180).jpg"
+  },
+  "audio": {
+   "by": "Lars Edenius",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/568072"
+  }
+ },
+ "banded-martin": {
+  "sci": "Neophedina cincta",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Banded_martin,_or_banded_sand_martin,_Riparia_cincta,_at_Rietvlei_Nature_Reserve,_Gauteng,_South_Africa_(31326868871),_crop.jpg"
+  },
+  "audio": {
+   "by": "Raphaël Nussbaumer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/459468"
+  }
+ },
+ "northern-house-martin": {
+  "sci": "Delichon urbicum",
+  "photo": {
+   "by": "Andreas Trepte",
+   "licence": "CC BY-SA 2.5",
+   "src": "https://commons.wikimedia.org/wiki/File:Mehlschwalbe_Delichon_urbicum.jpg"
+  },
+  "audio": {
+   "by": "Grégoire Chauvot",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/815714"
+  }
+ },
+ "red-rumped-swallow": {
+  "sci": "Cecropis melanocrissus",
+  "photo": {
+   "by": "Peter Archdale",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Cecropis_melanocrissus,_Amboseli_NP,_Kenya_174121234.jpg"
+  },
+  "audio": null
+ },
+ "barn-swallow": {
+  "sci": "Hirundo rustica",
+  "photo": {
+   "by": "Andreas Trepte",
+   "licence": "CC BY-SA 2.5",
+   "src": "https://commons.wikimedia.org/wiki/File:Rauchschwalbe_Hirundo_rustica.jpg"
+  },
+  "audio": {
+   "by": "Olivier SWIFT",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1149071"
+  }
+ },
+ "angola-swallow": {
+  "sci": "Hirundo angolensis",
+  "photo": {
+   "by": "Maans Booysen, Birding Weto",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Hirundo_angolensis,_Munhango,_Birding_Weto,_a.jpg"
+  },
+  "audio": {
+   "by": "Stein Ø. Nilsen",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/452337"
+  }
+ },
+ "ethiopian-swallow": {
+  "sci": "Hirundo aethiopica",
+  "photo": {
+   "by": "Timothy A. Gonsalves",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Ethiopian_Swallow_Electric_Line_Fumba_Zanzibar_Nov26_A7CR_18265.jpg"
+  },
+  "audio": {
+   "by": "Andrew Spencer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/210023"
+  }
+ },
+ "wire-tailed-swallow": {
+  "sci": "Hirundo smithii",
+  "photo": {
+   "by": "Mahmadanesh",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Wire-tailed_swallow_-_Mahisagar_River,_Vadodara_2023-08-15_02.jpg"
+  },
+  "audio": {
+   "by": "Barry Edmonston",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/808566"
+  }
+ },
+ "black-saw-wing": {
+  "sci": "Psalidoprocne pristoptera",
+  "photo": {
+   "by": "Martin P Goodey",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Black_Saw-wing.jpg"
+  },
+  "audio": {
+   "by": "Martin St-Michel",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/236860"
+  }
+ },
+ "african-pied-wagtail": {
+  "sci": "Motacilla aguimp",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_pied_wagtail_(Motacilla_aguimp_vidua).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/658249"
+  }
+ },
+ "western-yellow-wagtail": {
+  "sci": "Motacilla flava",
+  "photo": {
+   "by": "Frebeck",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Wiesenschafstelze.JPG"
+  },
+  "audio": {
+   "by": "János Schadl",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1198910"
+  }
+ },
+ "yellow-throated-longclaw": {
+  "sci": "Macronyx croceus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Yellow-throated_longclaw_(Macronyx_croceus).jpg"
+  },
+  "audio": {
+   "by": "Matthew L. Brady",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1011803"
+  }
+ },
+ "rosy-throated-longclaw": {
+  "sci": "Macronyx ameliae",
+  "photo": {
+   "by": "Demetrius John Kessy",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Macronyx_ameliae_-East_Africa-8.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/777045"
+  }
+ },
+ "african-pipit": {
+  "sci": "Anthus cinnamomeus",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_Pipit,_Anthus_cinnamomeus_(I_presume)_(12388148433).jpg"
+  },
+  "audio": {
+   "by": "Alain Malengreau",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1046899"
+  }
+ },
+ "bush-pipit": {
+  "sci": "Anthus caffer",
+  "photo": {
+   "by": "Alandmanson",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Pipit_Bushveld_2014_10_18_MkhuzeGR_9249.jpg"
+  },
+  "audio": {
+   "by": "Niall Perrins",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/199337"
+  }
+ },
+ "plain-backed-pipit": {
+  "sci": "Anthus leucophrys",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Plain-backed_Pipit_-_Tanzania_0025_(16999610272).jpg"
+  },
+  "audio": {
+   "by": "Oliver Fowler",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/775327"
+  }
+ },
+ "red-throated-pipit": {
+  "sci": "Anthus cervinus",
+  "photo": {
+   "by": "Andreas Trepte",
+   "licence": "CC BY-SA 2.5",
+   "src": "https://commons.wikimedia.org/wiki/File:Red-throated_Pipit.jpg"
+  },
+  "audio": {
+   "by": "Julien Birard",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1191310"
+  }
+ },
+ "tree-pipit": {
+  "sci": "Anthus trivialis",
+  "photo": {
+   "by": "Imran Shah",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Tree_Pipit_(Anthus_trivialis)_(39760400431)_(cropped).jpg"
+  },
+  "audio": {
+   "by": "Walter Wallner",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1177598"
+  }
+ },
+ "black-cuckooshrike": {
+  "sci": "Campephaga flava",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Black_Cuckoo-Shrike_fem_-_Kenya_0322_(16840367358).jpg"
+  },
+  "audio": {
+   "by": "Ehren Eksteen",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/845531"
+  }
+ },
+ "common-bulbul": {
+  "sci": "Pycnonotus barbatus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Common_bulbul_(Pycnonotus_barbatus_barbatus).jpg"
+  },
+  "audio": {
+   "by": "Meena Haribal",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/608048"
+  }
+ },
+ "white-browed-robin-chat": {
+  "sci": "Cossypha heuglini",
+  "photo": {
+   "by": "Alan Manson",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:White-browed_Robin-Chat_(Cossypha_heuglini).jpg"
+  },
+  "audio": {
+   "by": "He Wenjin",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1168826"
+  }
+ },
+ "abyssinian-thrush": {
+  "sci": "Turdus abyssinicus",
+  "photo": {
+   "by": "Lip Kee",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Abyssinian_Thrush_(Turdus_abyssinicus)_(16341647185).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/801456"
+  }
+ },
+ "african-thrush": {
+  "sci": "Turdus pelios",
+  "photo": {
+   "by": "Tommy Andriollo",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Turdus_pelios_441663086.jpg"
+  },
+  "audio": {
+   "by": "Kiros Welegrima",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1105610"
+  }
+ },
+ "bare-eyed-thrush": {
+  "sci": "Turdus tephronotus",
+  "photo": {
+   "by": "John Lyakurwa",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Turdus_tephronotus_18652174.jpg"
+  },
+  "audio": {
+   "by": "Peter Ericsson",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/467122"
+  }
+ },
+ "rufous-tailed-rock-thrush": {
+  "sci": "Monticola saxatilis",
+  "photo": {
+   "by": "Pierre Dalous",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Monsax.jpg"
+  },
+  "audio": {
+   "by": "Thomas SIGNEAU",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://xeno-canto.org/917397"
+  }
+ },
+ "little-rock-thrush": {
+  "sci": "Monticola rufocinereus",
+  "photo": {
+   "by": "KrisMaes",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Monticola_rufocinereus.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/718375"
+  }
+ },
+ "northern-ant-eater-chat": {
+  "sci": "Myrmecocichla aethiops",
+  "photo": {
+   "by": "DickDaniels",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Northern_Anteater-Chat_RWD7.jpg"
+  },
+  "audio": {
+   "by": "Rory Nefdt",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/398329"
+  }
+ },
+ "northern-wheatear": {
+  "sci": "Oenanthe oenanthe",
+  "photo": {
+   "by": "Andreas Trepte",
+   "licence": "CC BY-SA 2.5",
+   "src": "https://commons.wikimedia.org/wiki/File:Steinschmaetzer_Northern_wheatear_male.jpg"
+  },
+  "audio": {
+   "by": "Sonothèque ADVL",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1182674"
+  }
+ },
+ "isabelline-wheatear": {
+  "sci": "Oenanthe isabellina",
+  "photo": {
+   "by": "Lip Kee Yap",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Isabelline_wheatear_(Oenanthe_isabellina)_male,_non-breeding.jpg"
+  },
+  "audio": {
+   "by": "Andrew Spencer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/266651"
+  }
+ },
+ "pied-wheatear": {
+  "sci": "Oenanthe pleschanka",
+  "photo": {
+   "by": "Ron Knight",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Pied_Wheatear_(Oenanthe_pleschanka)_(8079431820).jpg"
+  },
+  "audio": {
+   "by": "Jochem Verweij",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://xeno-canto.org/929263"
+  }
+ },
+ "thrush-nightingale": {
+  "sci": "Luscinia luscinia",
+  "photo": {
+   "by": "annikaml",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Luscinia_luscinia,_J%C3%B6nk%C3%B6ping,_Sweden_1.jpg"
+  },
+  "audio": {
+   "by": "Kevin Guille",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1105588"
+  }
+ },
+ "white-throated-robin": {
+  "sci": "Irania gutturalis",
+  "photo": {
+   "by": "AMROU-A",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:White-throated_robin.png"
+  },
+  "audio": {
+   "by": "Barry Edmonston",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/807594"
+  }
+ },
+ "common-redstart": {
+  "sci": "Phoenicurus phoenicurus",
+  "photo": {
+   "by": "Jerzy Strzelecki",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Phoenicurus_phoenicurus_08(js),_Lodz_(Poland).jpg"
+  },
+  "audio": {
+   "by": "Petter Westberg",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1197078"
+  }
+ },
+ "white-browed-scrub-robin": {
+  "sci": "Cercotrichas leucophrys",
+  "photo": {
+   "by": "Alandmanson",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Cercotrichas_leucophrys_2016_10_11_12_04_18_8926,_crop.jpg"
+  },
+  "audio": {
+   "by": "Rion Lerm",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://xeno-canto.org/442983"
+  }
+ },
+ "spotted-palm-thrush": {
+  "sci": "Cichladusa guttata",
+  "photo": {
+   "by": "Nigel Voaden",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Spotted_Morning-Thrush,_Lake_Manyara,_Tanzania_(8494811223).jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1073780"
+  }
+ },
+ "eurasian-reed-warbler": {
+  "sci": "Acrocephalus scirpaceus",
+  "photo": {
+   "by": "Jürgen Freisinger",
+   "licence": "CC BY 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:PleidelsheimerWiesentalTeichrohrsaenger.jpg"
+  },
+  "audio": {
+   "by": "David Darrell-Lambert",
+   "licence": "CC BY-NC 4.0",
+   "src": "https://xeno-canto.org/1157043"
+  }
+ },
+ "common-whitethroat": {
+  "sci": "Curruca communis",
+  "photo": {
+   "by": "Andreas Trepte",
+   "licence": "CC BY-SA 2.5",
+   "src": "https://commons.wikimedia.org/wiki/File:Common_Whitethroat.jpg"
+  },
+  "audio": {
+   "by": "Philippe_Grange",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1146976"
+  }
+ },
+ "eurasian-blackcap": {
+  "sci": "Sylvia atricapilla",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Eurasian_blackcap_(Sylvia_atricapilla)_male_Drenthe.jpg"
+  },
+  "audio": {
+   "by": "steve",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://xeno-canto.org/815301"
+  }
+ },
+ "buff-bellied-warbler": {
+  "sci": "Phyllolais pulchella",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Buff-bellied_Warbler_-_Kenya_IMG_4584_(17330229431).jpg"
+  },
+  "audio": {
+   "by": "Rory Nefdt",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/398909"
+  }
+ },
+ "willow-warbler": {
+  "sci": "Phylloscopus trochilus",
+  "photo": {
+   "by": "Andreas Trepte",
+   "licence": "CC BY-SA 2.5",
+   "src": "https://commons.wikimedia.org/wiki/File:Willow_Warbler_Phylloscopus_trochilus.jpg"
+  },
+  "audio": {
+   "by": "Noé Ferrari",
+   "licence": "CC BY 4.0",
+   "src": "https://xeno-canto.org/989893"
+  }
+ },
+ "red-faced-crombec": {
+  "sci": "Sylvietta whytii",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Red-faced_Crombec_-_Naivasha_Kenya_06_0870_(18645003524).jpg"
+  },
+  "audio": {
+   "by": "Bernard BOUSQUET",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1057445"
+  }
+ },
+ "yellow-bellied-eremomela": {
+  "sci": "Eremomela icteropygialis",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Yellow-bellied_eremomela,_Eremomela_icteropygialis,_at_Mapungubwe_National_Park,_Limpopo,_South_Africa_(17696689908),_crop.jpg"
+  },
+  "audio": {
+   "by": "Lynette Rudman",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/726754"
+  }
+ },
+ "brown-parisoma": {
+  "sci": "Curruca lugens",
+  "photo": {
+   "by": "Joseph Mochoge",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Brown_Parisoma_JM.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/760163"
+  }
+ },
+ "pectoral-patch-cisticola": {
+  "sci": "Cisticola brunnescens",
+  "photo": {
+   "by": "Brian Butcher",
+   "licence": "CC BY 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Pectoral_patch_cisticola2.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/982991"
+  }
+ },
+ "rattling-cisticola": {
+  "sci": "Cisticola chiniana",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Rattling_cisticola_(Cisticola_chiniana_victoria)_Serengeti.jpg"
+  },
+  "audio": {
+   "by": "GABRIEL LEITE",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/810898"
+  }
+ },
+ "tawny-flanked-prinia": {
+  "sci": "Prinia subflava",
+  "photo": {
+   "by": "Bernard DUPONT",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Tawny-flanked_Prinia_(Prinia_subflava)_(11465162445).jpg"
+  },
+  "audio": {
+   "by": "Bernard BOUSQUET",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1062495"
+  }
+ },
+ "grey-capped-warbler": {
+  "sci": "Eminia lepida",
+  "photo": {
+   "by": "Demetrius John Kessy",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Eminia_lepida_-East_Africa-8.jpg"
+  },
+  "audio": {
+   "by": "Kileo Jumah",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1149012"
+  }
+ },
+ "grey-backed-camaroptera": {
+  "sci": "Camaroptera brevicaudata",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Grey-backed_Camaroptera,_Camaroptera_brachyura,_at_Pilanesberg_National_Park,_South_Africa_(15808970908).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/901147"
+  }
+ },
+ "yellow-breasted-apalis": {
+  "sci": "Apalis flavida",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Yellow-breasted_apalis,_Apalis_flavida.jpg"
+  },
+  "audio": {
+   "by": "Bernard BOUSQUET",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1060140"
+  }
+ },
+ "white-eyed-slaty-flycatcher": {
+  "sci": "Melaenornis fischeri",
+  "photo": {
+   "by": "JerryFriedman",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Melaenornis_fischeri1.jpg"
+  },
+  "audio": {
+   "by": "Frank shirima",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://xeno-canto.org/1163474"
+  }
+ },
+ "southern-black-flycatcher": {
+  "sci": "Melaenornis pammelaina",
+  "photo": {
+   "by": "Alan Manson",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Southern_Black-Flycatcher_(Melaenornis_pammelaina).jpg"
+  },
+  "audio": {
+   "by": "Tony Archer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/463806"
+  }
+ },
+ "pale-flycatcher": {
+  "sci": "Bradornis pallidus",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Pale_Flycatcher_-_Kenya_IMG_4603_(19138559049).jpg"
+  },
+  "audio": null
+ },
+ "spotted-flycatcher": {
+  "sci": "Muscicapa striata",
+  "photo": {
+   "by": "Бусел В.А.",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Muscicapa_striata_%D0%BC%D1%83%D1%85%D0%BE%D0%BB%D0%BE%D0%B2%D0%BA%D0%B0_%D1%81%D1%96%D1%80%D0%B0.jpg"
+  },
+  "audio": {
+   "by": "Vandousselaere Patrick",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1191065"
+  }
+ },
+ "african-dusky-flycatcher": {
+  "sci": "Muscicapa adusta",
+  "photo": {
+   "by": "Becky Matsubara",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_Dusky_Flycatcher_(27544222234).jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/975062"
+  }
+ },
+ "chinspot-batis": {
+  "sci": "Batis molitor",
+  "photo": {
+   "by": "Alan Manson",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Batis_Chinspot_2010-01-16_Alan_Manson_KrugerNP.jpg"
+  },
+  "audio": {
+   "by": "Bram Piot",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/524182"
+  }
+ },
+ "african-paradise-flycatcher": {
+  "sci": "Terpsiphone viridis",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_Paradise_Flycatcher_-_Kenya_NH8O0536_(18822382274).jpg"
+  },
+  "audio": {
+   "by": "He Wenjin/文进",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1073962"
+  }
+ },
+ "rufous-chatterer": {
+  "sci": "Argya rubiginosa",
+  "photo": {
+   "by": "Steve Garvie",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Flickr_-_Rainbirder_-_Rufous_Chatterer_pair_(Turdoides_rubiginosus).jpg"
+  },
+  "audio": {
+   "by": "Peter Ericsson",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/467105"
+  }
+ },
+ "arrow-marked-babbler": {
+  "sci": "Turdoides jardineii",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Arrow-marked_Babbler,Turdoides_jardineii,_at_Hwange_National_Park,_Zimbabwe_(35097040664).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/844988"
+  }
+ },
+ "black-lored-babbler": {
+  "sci": "Turdoides sharpei",
+  "photo": {
+   "by": "Timothy A. Gonsalves",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Black-lored_Babbler_Kogatende_Serengeti_Nov26_A7CR_17185.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/982342"
+  }
+ },
+ "white-bellied-tit": {
+  "sci": "Melaniparus albiventris",
+  "photo": {
+   "by": "Dominic Sherony",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:White-bellied_Tit_(Melaniparus_albiventris).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/607577"
+  }
+ },
+ "kenya-white-eye": {
+  "sci": "Zosterops flavilateralis",
+  "photo": {
+   "by": "bukoba_steve",
+   "licence": "CC BY 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Zosterops_flavilateralis_-_bukoba_steve_-_247327063.jpeg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/681391"
+  }
+ },
+ "bronze-sunbird": {
+  "sci": "Nectarinia kilimensis",
+  "photo": {
+   "by": "Steve Garvie",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Bronze_Sunbird_(Nectarinia_kilimensis)_male.jpg"
+  },
+  "audio": {
+   "by": "Niall Perrins",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1184378"
+  }
+ },
+ "golden-winged-sunbird": {
+  "sci": "Drepanorhynchus reichenowi",
+  "photo": {
+   "by": "Steve Garvie",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Golden-winged_Sunbird_(Drepanorhynchus_reichenowi)_-Kenya.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/801439"
+  }
+ },
+ "green-headed-sunbird": {
+  "sci": "Cyanomitra verticalis",
+  "photo": {
+   "by": "Tom Tarrant",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Greenheadsunbird.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1052697"
+  }
+ },
+ "scarlet-chested-sunbird": {
+  "sci": "Chalcomitra senegalensis",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Scarlet-chested_sunbird,_Chalcomitra_senegalensis,_at_Lake_Chivero,_Harare,_Zimbabwe_-_male_(21247780653).jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/975919"
+  }
+ },
+ "amethyst-sunbird": {
+  "sci": "Chalcomitra amethystina",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Amethyst_sunbird,_Chalcomitra_amethystina,_male_at_Loodswaai,_Gauteng,_South_Africa._-_50613935926,_crop.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/617001"
+  }
+ },
+ "mariqua-sunbird": {
+  "sci": "Cinnyris mariquensis",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Marico_sunbird,_Cinnyris_mariquensis,_at_Marakele_National_Park,_Limpopo,_South_Africa_(31756233857).jpg"
+  },
+  "audio": {
+   "by": "Thibaut Chansac",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/862492"
+  }
+ },
+ "variable-sunbird": {
+  "sci": "Cinnyris venustus",
+  "photo": {
+   "by": "Yathin S Krishnappa",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:2009-variable-sunbird.jpg"
+  },
+  "audio": {
+   "by": "Kileo Jumah",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1148942"
+  }
+ },
+ "collared-sunbird": {
+  "sci": "Hedydipna collaris",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Collared_sunbird_(Hedydipna_collaris)_male.jpg"
+  },
+  "audio": {
+   "by": "Bernard BOUSQUET",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1060328"
+  }
+ },
+ "common-fiscal": {
+  "sci": "Lanius humeralis",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Northern_fiscal_(Lanius_humeralis_humeralis)_male_Arusha.jpg"
+  },
+  "audio": {
+   "by": "GABRIEL LEITE",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/810741"
+  }
+ },
+ "lesser-grey-shrike": {
+  "sci": "Lanius minor",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Lesser_grey_shrike_(Lanius_minor),_Kruger_National_Park,_South_Africa._-_52804244906.jpg"
+  },
+  "audio": {
+   "by": "Stanislas Wroza",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1134923"
+  }
+ },
+ "red-tailed-shrike": {
+  "sci": "Lanius phoenicuroides",
+  "photo": {
+   "by": "Jrrobinantony",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:0T4A6719.jpg"
+  },
+  "audio": {
+   "by": "Hsishu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1096347"
+  }
+ },
+ "red-backed-shrike": {
+  "sci": "Lanius collurio",
+  "photo": {
+   "by": "Antonios Tsaknakis",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Red-backed_shrike.jpg"
+  },
+  "audio": {
+   "by": "Sauro Giannerini",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1024825"
+  }
+ },
+ "tropical-boubou": {
+  "sci": "Laniarius major",
+  "photo": {
+   "by": "Nigel Voaden",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Tropical_Boubou,_Sakania,_DRC_(9436772164).jpg"
+  },
+  "audio": {
+   "by": "GABRIEL LEITE",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1197198"
+  }
+ },
+ "brubru": {
+  "sci": "Nilaus afer",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Brubru,_Nilaus_afer,_at_Pilanesberg_National_Park,_Northwest_Province,_South_Africa_(29688553686).jpg"
+  },
+  "audio": {
+   "by": "Kileo Jumah",
+   "licence": "CC0",
+   "src": "https://xeno-canto.org/1148939"
+  }
+ },
+ "slate-coloured-boubou": {
+  "sci": "Laniarius funebris",
+  "photo": {
+   "by": "D. Gordon E. Robertson",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Slate-colored_Boubou,_Serengeti.jpg"
+  },
+  "audio": {
+   "by": "Oliver Fowler",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1198189"
+  }
+ },
+ "black-backed-puffback": {
+  "sci": "Dryoscopus cubla",
+  "photo": {
+   "by": "Lip Kee",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:690V4679_-_Flickr_-_Lip_Kee,_crop.jpg"
+  },
+  "audio": {
+   "by": "Louis A. Hansen",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1070083"
+  }
+ },
+ "black-crowned-tchagra": {
+  "sci": "Tchagra senegalus",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Black-crowned_Tchagra,_Tchagra_senegala.jpg"
+  },
+  "audio": {
+   "by": "Marcin Sołowiej",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/964620"
+  }
+ },
+ "brown-crowned-tchagra": {
+  "sci": "Tchagra australis",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Brown-crowned_Tchagra.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/652329"
+  }
+ },
+ "orange-breasted-bushshrike": {
+  "sci": "Chlorophoneus sulfureopectus",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Orange-breasted_bushshrike,_Chlorophoneus_(Telophorus)_sulfureopectus,_at_Rust_de_Winter_Dam,_Limpopo,_South_Africa._(44707993594),_crop.jpg"
+  },
+  "audio": {
+   "by": "Alexander Schlatmann",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/748258"
+  }
+ },
+ "grey-headed-bushshrike": {
+  "sci": "Malaconotus blanchoti",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Grey-headed_Bushshrike_-_Meru_-_Kenya_06_8432-Edit_(19394799884),_crop.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/432642"
+  }
+ },
+ "northern-white-crowned-shrike": {
+  "sci": "Eurocephalus ruppelli",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:White-rumped_shrike_(Eurocephalus_ruppelli)_Serengeti.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/767574"
+  }
+ },
+ "white-crested-helmetshrike": {
+  "sci": "Prionops plumatus",
+  "photo": {
+   "by": "Bernard DUPONT",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:White-crested_Helmetshrike_(Prionops_plumatus)_(52112883125),_crop.jpg"
+  },
+  "audio": {
+   "by": "Alain Malengreau",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/862326"
+  }
+ },
+ "fork-tailed-drongo": {
+  "sci": "Dicrurus adsimilis",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Fork-tailed_drongo_(Dicrurus_adsimilis_adsimilis)_Kruger_2.jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1081968"
+  }
+ },
+ "cape-crow": {
+  "sci": "Corvus capensis",
+  "photo": {
+   "by": "Steve Nova",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Cape_crow.jpg"
+  },
+  "audio": {
+   "by": "Lars Lachmann",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/752986"
+  }
+ },
+ "pied-crow": {
+  "sci": "Corvus albus",
+  "photo": {
+   "by": "Frank Vassen",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Corvus_albus_-Etosha_National_Park,_Namibia-8.jpg"
+  },
+  "audio": {
+   "by": "Bernard BOUSQUET",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1056607"
+  }
+ },
+ "fan-tailed-raven": {
+  "sci": "Corvus rhipidurus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Fan-tailed_raven_(Corvus_rhipidurus).jpg"
+  },
+  "audio": {
+   "by": "Oscar Campbell",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/474458"
+  }
+ },
+ "eastern-black-headed-oriole": {
+  "sci": "Oriolus larvatus",
+  "photo": {
+   "by": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Orop%C3%A9ndola_enmascarada_(Oriolus_larvatus),_parque_nacional_Kruger,_Sud%C3%A1frica,_2018-07-25,_DD_29_(recortada).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/859107"
+  }
+ },
+ "eurasian-golden-oriole": {
+  "sci": "Oriolus oriolus",
+  "photo": {
+   "by": "Apatura1955",
+   "licence": "CC0",
+   "src": "https://commons.wikimedia.org/wiki/File:Rigogolo-(Oriolus_oriolus)_Lazio,_isola_di_Ventotene_(LT)_19.4.2024_(cropped).png"
+  },
+  "audio": {
+   "by": "Tahvo Repo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1189425"
+  }
+ },
+ "red-billed-oxpecker": {
+  "sci": "Buphagus erythrorynchus",
+  "photo": {
+   "by": "Gerrie van Vuuren",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Buphagus_erythrorhynchus00.jpg"
+  },
+  "audio": {
+   "by": "Thibaut Chansac",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/200771"
+  }
+ },
+ "yellow-billed-oxpecker": {
+  "sci": "Buphagus africanus",
+  "photo": {
+   "by": "Steve Garvie",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Flickr_-_Rainbirder_-_Yellow-billed_Oxpecker_(Buphagus_africanus).jpg"
+  },
+  "audio": {
+   "by": "Oliver Fowler",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/881553"
+  }
+ },
+ "red-winged-starling": {
+  "sci": "Onychognathus morio",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Red-winged_starling_(Onychognathus_morio_morio)_male_Mount_Sheba.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/728970"
+  }
+ },
+ "greater-blue-eared-starling": {
+  "sci": "Lamprotornis chalybaeus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Greater_blue-eared_starling_(Lamprotornis_chalybaeus_nordmanni)_Kruger.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/794135"
+  }
+ },
+ "ruppells-starling": {
+  "sci": "Lamprotornis purpuroptera",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:R%C3%BCppell%27s_starling_(Lamprotornis_purpuroptera_purpuroptera)_Serengeti.jpg"
+  },
+  "audio": null
+ },
+ "violet-backed-starling": {
+  "sci": "Cinnyricinclus leucogaster",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Violet-backed_starling_(Cinnyricinclus_leucogaster_verreauxi)_male.jpg"
+  },
+  "audio": {
+   "by": "Marna Buys",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1141195"
+  }
+ },
+ "superb-starling": {
+  "sci": "Lamprotornis superbus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Superb_starling_(Lamprotornis_superbus).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/603758"
+  }
+ },
+ "hildebrandts-starling": {
+  "sci": "Lamprotornis hildebrandti",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Hildebrandt%27s_starling_(Lamprotornis_hildebrandti)_Serengeti.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/694802"
+  }
+ },
+ "wattled-starling": {
+  "sci": "Creatophora cinerea",
+  "photo": {
+   "by": "Bernard DUPONT",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Wattled_Starling_(Creatophora_cinerea)_(6017306206),_crop.jpg"
+  },
+  "audio": {
+   "by": "Oliver Fowler",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/775135"
+  }
+ },
+ "kenya-rufous-sparrow": {
+  "sci": "Passer rufocinctus",
+  "photo": {
+   "by": "Lip Kee Yap",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Kenya_Rufous_Sparrow_(Passer_rufocinctus_rufocinctus).jpg"
+  },
+  "audio": {
+   "by": "Nathan Mixon",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/950623"
+  }
+ },
+ "chestnut-sparrow": {
+  "sci": "Passer eminibey",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Chestnut_Sparrow_-_Samburu_-_Kenya_S4E5378_(22800577126).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/635368"
+  }
+ },
+ "parrot-billed-sparrow": {
+  "sci": "Passer gongonensis",
+  "photo": {
+   "by": "Bjørn Christian Tørrissen",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Passer_gongonensis_Amboseli_1.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/862238"
+  }
+ },
+ "yellow-spotted-bush-sparrow": {
+  "sci": "Gymnoris pyrgita",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Yellow-spotted_Petronia_-_Kenya_-_Africa.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/692101"
+  }
+ },
+ "white-browed-sparrow-weaver": {
+  "sci": "Plocepasser mahali",
+  "photo": {
+   "by": "Valentina",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Plocepasser_mahali_-Baringo_Lake,_Kenya_-male-8.jpg"
+  },
+  "audio": {
+   "by": "Donovan Tye",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1198317"
+  }
+ },
+ "grey-capped-social-weaver": {
+  "sci": "Pseudonigrita arnaudi",
+  "photo": {
+   "by": "Bjørn Christian Tørrissen",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Pseudonigrita-arnaudi-Amboseli.JPG"
+  },
+  "audio": {
+   "by": "GABRIEL LEITE",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/811302"
+  }
+ },
+ "village-weaver": {
+  "sci": "Ploceus cucullatus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Village_weaver_(Ploceus_cucullatus_cucullatus)_male_with_leaf.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/583188"
+  }
+ },
+ "spectacled-weaver": {
+  "sci": "Ploceus ocularis",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Spectacled_weaver_(Ploceus_ocularis_ocularis)_male_Mbombela.jpg"
+  },
+  "audio": {
+   "by": "Martin St-Michel",
+   "licence": "CC BY-NC-SA 3.0",
+   "src": "https://xeno-canto.org/135737"
+  }
+ },
+ "spekes-weaver": {
+  "sci": "Ploceus spekei",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Speke%27s_weaver_(Ploceus_spekei).jpg"
+  },
+  "audio": {
+   "by": "Oliver Fowler",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/774588"
+  }
+ },
+ "baglafecht-weaver": {
+  "sci": "Ploceus baglafecht",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Baglafecht_Weaver_-_Tanzania_0106_(22850517295).jpg"
+  },
+  "audio": {
+   "by": "Guilherme Melo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/825135"
+  }
+ },
+ "chestnut-weaver": {
+  "sci": "Ploceus rubiginosus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Chestnut_weaver_(Ploceus_rubiginosus)_male.jpg"
+  },
+  "audio": {
+   "by": "Bram Piot",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/171590"
+  }
+ },
+ "holubs-golden-weaver": {
+  "sci": "Ploceus xanthops",
+  "photo": {
+   "by": "Lip Kee",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Holub%27s_golden_weaver_(Ploceus_xanthops)_(22561083782).jpg"
+  },
+  "audio": {
+   "by": "Nathan Mixon",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/950628"
+  }
+ },
+ "red-headed-weaver": {
+  "sci": "Anaplectes rubriceps",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Red-headed_Weaver,_Anaplectes_rubriceps_at_Marakele_National_Park,_Limpopo_Province,_South_Africa_(male_in_breeding_plumage)_(15679994373).jpg"
+  },
+  "audio": {
+   "by": "JJSUN",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1188515"
+  }
+ },
+ "red-billed-quelea": {
+  "sci": "Quelea quelea",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Red-billed_quelea_(Quelea_quelea_aethiopica)_male_breeding_plumage_yellow.jpg"
+  },
+  "audio": {
+   "by": "Marcin Sołowiej",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/960421"
+  }
+ },
+ "long-tailed-widowbird": {
+  "sci": "Euplectes progne",
+  "photo": {
+   "by": "Bernard DUPONT",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Long-tailed_Widowbird_(Euplectes_progne)_male_...._(46718360972).jpg"
+  },
+  "audio": {
+   "by": "Magnus Wadstein",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1184937"
+  }
+ },
+ "jacksons-widowbird": {
+  "sci": "Euplectes jacksoni",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Jackson%27s_Widowbird_-_Ngorongoro_-_Tanzania_0305_(22432180578).jpg"
+  },
+  "audio": null
+ },
+ "red-collared-widowbird": {
+  "sci": "Euplectes ardens",
+  "photo": {
+   "by": "Nigel Voaden",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Red-collared_Widowbird,_Sakania,_DR_Congo_(7147889925).jpg"
+  },
+  "audio": {
+   "by": "Rory Nefdt",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/247192"
+  }
+ },
+ "yellow-bishop": {
+  "sci": "Euplectes capensis",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Yellow_Bishop_-_Kenya_S4E8557_(22662474520).jpg"
+  },
+  "audio": {
+   "by": "Magnus Wadstein",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1101205"
+  }
+ },
+ "white-winged-widowbird": {
+  "sci": "Euplectes albonotatus",
+  "photo": {
+   "by": "Renke Rommerskirchen",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Spiegelwida.jpg"
+  },
+  "audio": {
+   "by": "Faansie Peacock",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/364551"
+  }
+ },
+ "red-cheeked-cordon-bleu": {
+  "sci": "Uraeginthus bengalus",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Red-cheeked_cordon-bleu_(Uraeginthus_bengalus_bengalus)_male.jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1073791"
+  }
+ },
+ "purple-grenadier": {
+  "sci": "Granatina ianthinogaster",
+  "photo": {
+   "by": "Bjørn Christian Tørrissen",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Uraeginthus-Ianthinogaster-Serengeti.JPG"
+  },
+  "audio": {
+   "by": "Bernard BOUSQUET",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/599697"
+  }
+ },
+ "red-billed-firefinch": {
+  "sci": "Lagonosticta senegala",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Red-billed_firefinch_(Lagonosticta_senegala_senegala)_male.jpg"
+  },
+  "audio": {
+   "by": "Joost van Bruggen",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/440441"
+  }
+ },
+ "yellow-bellied-waxbill": {
+  "sci": "Coccopygia quartinia",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Yellow-bellied_Waxbill_-_Mt.Kenya_NP_-_Kenya_S4E7308_(22595164179).jpg"
+  },
+  "audio": {
+   "by": "James Bradley",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/436653"
+  }
+ },
+ "common-waxbill": {
+  "sci": "Estrilda astrild",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Common_waxbill_(Estrilda_astrild_jagoensis).jpg"
+  },
+  "audio": {
+   "by": "Walter Wallner",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1155179"
+  }
+ },
+ "crimson-rumped-waxbill": {
+  "sci": "Estrilda rhodopyga",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Crimson-rumped_Waxbill_-_Kenya_0334_(22987577385).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/692090"
+  }
+ },
+ "grey-headed-silverbill": {
+  "sci": "Spermestes griseicapilla",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Grey-headed_Silverbill,_Samburu,_Kenya_S4E5260_(22973951312).jpg"
+  },
+  "audio": {
+   "by": "Andrew Spencer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/210036"
+  }
+ },
+ "quailfinch": {
+  "sci": "Ortygospiza fuscocrissa",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_quailfinch_(36874831052).jpg"
+  },
+  "audio": null
+ },
+ "bronze-mannikin": {
+  "sci": "Spermestes cucullata",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Bronze_mannikin_(Spermestes_cucullata_cucullata).jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/975922"
+  }
+ },
+ "black-and-white-mannikin": {
+  "sci": "Spermestes bicolor",
+  "photo": {
+   "by": "Bernard DUPONT",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Black-and-white_Mannikin_(Spermestes_bicolor)_(7699911414),_crop.jpg"
+  },
+  "audio": {
+   "by": "Jonathan Onongo",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1105353"
+  }
+ },
+ "pin-tailed-whydah": {
+  "sci": "Vidua macroura",
+  "photo": {
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Pin-tailed_whydah_(Vidua_macroura)_male_Sao_Tome.jpg"
+  },
+  "audio": {
+   "by": "Ranive",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/965496"
+  }
+ },
+ "straw-tailed-whydah": {
+  "sci": "Vidua fischeri",
+  "photo": {
+   "by": "KrisMaes",
+   "licence": "CC BY-SA 3.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Vidua_fischeri.jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/613504"
+  }
+ },
+ "village-indigobird": {
+  "sci": "Vidua chalybeata",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Village_indigobird,_Vidua_chalybeata,_at_Mapungubwe_National_Park,_Limpopo,_South_Africa_(male)_(17849716130).jpg"
+  },
+  "audio": {
+   "by": "Andrew Spencer",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/267755"
+  }
+ },
+ "brimstone-canary": {
+  "sci": "Crithagra sulphurata",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Brimstone_Canary_-_Uganda_H8O4066_(22647799309).jpg"
+  },
+  "audio": {
+   "by": "African Bioacoustics Community",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1183517"
+  }
+ },
+ "african-citril": {
+  "sci": "Crithagra citrinelloides",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:African_Citril_-_Naivasha_-_Kenya_06_9856_(22621619658).jpg"
+  },
+  "audio": {
+   "by": "Lars Lachmann",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/752966"
+  }
+ },
+ "reichenows-seedeater": {
+  "sci": "Crithagra reichenowi",
+  "photo": {
+   "by": "Francesco Veronesi",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Reichenow%27s_Seedeater_-_Kenya_IMG_3223_(22418794463).jpg"
+  },
+  "audio": {
+   "by": "isaac kilusu",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/601801"
+  }
+ },
+ "streaky-seedeater": {
+  "sci": "Crithagra striolata",
+  "photo": {
+   "by": "Nigel Voaden",
+   "licence": "CC BY-SA 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Streaky_Seedeater,_Ngorongoro_Crater_(8495906768).jpg"
+  },
+  "audio": {
+   "by": "François Morand",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/1053322"
+  }
+ },
+ "cinnamon-breasted-bunting": {
+  "sci": "Emberiza tahapisi",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Emberiza_tahapisi_by_Derek_Keats.jpg"
+  },
+  "audio": {
+   "by": "Rolf A. de By",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/410275"
+  }
+ },
+ "golden-breasted-bunting": {
+  "sci": "Emberiza flaviventris",
+  "photo": {
+   "by": "Derek Keats",
+   "licence": "CC BY 2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Emberiza_flaviventris_-Hluhluwe-Umfolozi_Game_Reserve,_South_Africa-8.jpg"
+  },
+  "audio": {
+   "by": "Martin St-Michel",
+   "licence": "CC BY-NC-SA 4.0",
+   "src": "https://xeno-canto.org/247378"
+  }
+ }
+}

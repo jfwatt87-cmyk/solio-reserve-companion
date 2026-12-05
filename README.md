@@ -51,7 +51,7 @@ just use the live demo URL above).
 
 On a desktop the app presents inside a phone frame with a pitch panel
 (handy for screen-sharing); on a phone or narrow window it goes full-screen.
-Useful URL params: `?skipWelcome` (skip the welcome screen), `?tab=drives`
+Useful URL params: `?skipWelcome` (skip the welcome screen), `?tab=birds`
 (open a specific tab).
 
 ## Deployment
