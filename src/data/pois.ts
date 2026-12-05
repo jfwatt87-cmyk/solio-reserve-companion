@@ -117,8 +117,9 @@ export const POIS: Poi[] = [
     nodeId: "choroa",
     blurb: "Central dam.",
   },
-  // Both toilets are read off Jen's revised artwork via warp+merc2px and proven on
-  // the live app (D102, artwork-v2-qa/poi-proof-pack).
+  // Middle Bridge is read off Jen's revised artwork via warp+merc2px (D102, artwork-v2-qa/poi-proof-pack).
+  // Cheetah Plain is where James stood at the real toilet with the phone on 5 Dec 2026 (-0.195117, 36.902866):
+  // the artwork had it 151 m too far south-south-west.
   {
     id: "toilet-middlebridge",
     name: "Toilet · Middle Bridge",
@@ -131,7 +132,7 @@ export const POIS: Poi[] = [
     id: "toilet-cheetahplain",
     name: "Toilet · Cheetah Plain",
     kind: "toilet",
-    pixel: { x: 833.4, y: 1777.4 },
+    pixel: { x: 839.7, y: 1758.4 },
     nodeId: "toilet-cheetahplain",
     blurb: "Toilet stop on the west side of Cheetah Plain.",
   },

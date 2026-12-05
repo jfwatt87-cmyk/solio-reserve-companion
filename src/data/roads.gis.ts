@@ -380,7 +380,7 @@ const RAW_NODES: RawNode[] = [
   { id: "kingfisher", pixel: { x: 958.4, y: 1047.5 } },
   { id: "yellowthorn", pixel: { x: 1584.0, y: 1247.6 } },
   { id: "toilet-middlebridge", pixel: { x: 1307.2, y: 1556.1 } },
-  { id: "toilet-cheetahplain", pixel: { x: 829.1, y: 1760.4 } },
+  { id: "toilet-cheetahplain", pixel: { x: 839.1, y: 1757.1 } },
 ];
 
 interface RawEdge {
@@ -2309,7 +2309,7 @@ const RAW_EDGES: RawEdge[] = [
     b: "toilet-cheetahplain",
     name: "",
     type: "dirt",
-    via: [{ x: 791.2, y: 1775.6 }, { x: 795.6, y: 1772.0 }, { x: 799.3, y: 1770.3 }, { x: 817.9, y: 1767.9 }, { x: 822.9, y: 1762.2 }],
+    via: [{ x: 791.2, y: 1775.6 }, { x: 795.6, y: 1772.0 }, { x: 799.3, y: 1770.3 }, { x: 817.9, y: 1767.9 }, { x: 822.9, y: 1762.2 }, { x: 837.5, y: 1758.0 }],
   },
   {
     a: "g103",
@@ -3590,7 +3590,7 @@ const RAW_EDGES: RawEdge[] = [
     b: "g217",
     name: "",
     type: "dirt",
-    via: [{ x: 837.5, y: 1758.0 }, { x: 840.7, y: 1756.2 }],
+    via: [{ x: 840.7, y: 1756.2 }],
   },
 ];
 

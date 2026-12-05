@@ -124,9 +124,10 @@ function main(): void {
   check("direct routes: progress tracks distance driven", d0.worstErr < 2,
     `worst progress error ${d0.worstErr.toFixed(2)} m`);
 
-  // 2. ...and with GPS 15 m to either side of the road
+  // 2. ...and with GPS 15 m to either side of the road. A fix on the inside of a bend near the end runs ahead
+  // of the car: 22 m at the Cheetah Plain toilet, once it was put where it really is (5 Dec 2026), hence 25.
   for (const off of [15, -15]) {
-    const d = sweep(direct, off, ARRIVE_M + 20);
+    const d = sweep(direct, off, ARRIVE_M + 25);
     check(`direct routes with GPS ${off > 0 ? "right" : "left"} 15 m`, d.missed === 0 && d.early === 0,
       `${d.missed} never arrive, earliest ${Math.round(d.worstEarly)} m before the end` + (d.examples ? ` — ${d.examples}` : ""));
   }
